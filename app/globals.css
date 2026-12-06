@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --burgundy: #641e2b;
-  --gold: #c5a46d;
-  --ivory: #f8f5ef;
-  --charcoal: #22201e;
-  --beige: #eae1d5;
+  --emerald: #073b32;
+  --forest: #124b3f;
+  --deep-emerald: #073b32;
+  --crimson: #581c2b;
+  --burgundy: #581c2b;
+  --gold: #b99555;
+  --champagne: #d2b77e;
+  --rose-gold: #e8d5ce;
+  --rose-champagne: #d5b7aa;
+  --ivory: #f3ebe5;
+  --beige: #e8d5ce;
+  --espresso: #241c19;
+  --warm-charcoal: #302723;
+  --charcoal: #241c19;
   --white: #ffffff;
-  --muted: #6b6560;
+  --muted: #7d6f68;
+  --muted-on-dark: #d5c4b4;
   --background: var(--ivory);
-  --foreground: var(--charcoal);
+  --foreground: var(--espresso);
 }
 
 @theme inline {
+  --color-emerald: var(--emerald);
+  --color-forest: var(--forest);
+  --color-deep-emerald: var(--deep-emerald);
+  --color-crimson: var(--crimson);
   --color-burgundy: var(--burgundy);
   --color-gold: var(--gold);
+  --color-champagne: var(--champagne);
+  --color-rose-gold: var(--rose-gold);
+  --color-rose-champagne: var(--rose-champagne);
   --color-ivory: var(--ivory);
-  --color-charcoal: var(--charcoal);
   --color-beige: var(--beige);
+  --color-espresso: var(--espresso);
+  --color-warm-charcoal: var(--warm-charcoal);
+  --color-charcoal: var(--charcoal);
   --color-muted: var(--muted);
+  --color-muted-on-dark: var(--muted-on-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-serif: var(--font-cormorant);
@@ -42,8 +62,8 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--burgundy) 25%, white);
-  color: var(--charcoal);
+  background: color-mix(in srgb, var(--rose-champagne) 45%, white);
+  color: var(--espresso);
 }
 
 h1,
@@ -52,7 +72,7 @@ h3,
 .font-display {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
 }
 
 a {
@@ -81,7 +101,80 @@ button {
 .gold-rule {
   height: 1px;
   width: 3.5rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  height: 1px;
+  width: 2.25rem;
+  background: color-mix(in srgb, var(--gold) 80%, transparent);
+}
+
+.ornament-diamond {
+  width: 0.35rem;
+  height: 0.35rem;
+  rotate: 45deg;
   background: var(--gold);
+}
+
+.jaali-pattern {
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--gold) 22%, transparent) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.arch-frame {
+  position: relative;
+}
+
+.arch-frame::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.heritage-border {
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.section-number {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.editorial-rounded {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.surface-dark {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.surface-emerald {
+  background: var(--emerald);
+  color: var(--ivory);
+}
+
+.surface-rose {
+  background: var(--rose-gold);
+  color: var(--espresso);
 }
 
 .scrollbar-hide {
@@ -98,11 +191,11 @@ button {
 }
 
 .image-zoom img {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .image-zoom:hover img {
-  transform: scale(1.05);
+  transform: scale(1.035);
 }
 
 @media (prefers-reduced-motion: reduce) {

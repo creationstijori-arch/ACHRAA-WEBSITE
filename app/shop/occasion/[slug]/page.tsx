@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ProductFilters } from "@/components/product/ProductFilters";
@@ -53,19 +54,42 @@ export default async function OccasionPage({
 
   return (
     <SiteShell>
-      <div className="container-luxury py-10 md:py-14">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Occasions" },
-            { label: occasion },
-          ]}
-        />
-        <ProductFilters
-          products={list}
-          title={`${occasion} Sarees`}
-          subtitle={category?.description}
-        />
+      {category?.image ? (
+        <section className="relative h-[40vh] min-h-[300px] overflow-hidden bg-espresso">
+          <Image
+            src={category.image}
+            alt={occasion}
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-espresso/55 via-espresso/15 to-transparent" />
+          <div className="absolute inset-0 z-[2] flex items-end">
+            <div className="container-luxury pb-10 text-center">
+              <p className="section-number">Occasion</p>
+              <h1 className="mt-3 font-display text-4xl tracking-[0.06em] text-champagne md:text-5xl">
+                {occasion} Sarees
+              </h1>
+            </div>
+          </div>
+        </section>
+      ) : null}
+      <div className="bg-ivory">
+        <div className="container-luxury py-10 md:py-14">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Occasions" },
+              { label: occasion },
+            ]}
+          />
+          <ProductFilters
+            products={list}
+            title={`${occasion} Sarees`}
+            subtitle={category?.description}
+          />
+        </div>
       </div>
     </SiteShell>
   );

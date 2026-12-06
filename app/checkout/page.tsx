@@ -212,7 +212,7 @@ function Field({
         {label}
       </span>
       {children}
-      {error ? <span className="mt-1 block text-xs text-burgundy">{error}</span> : null}
+      {error ? <span className="mt-1 block text-xs text-emerald">{error}</span> : null}
     </label>
   );
 }

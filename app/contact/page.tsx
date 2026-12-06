@@ -66,14 +66,14 @@ export default function ContactPage() {
               className="w-full border border-charcoal/15 bg-transparent px-3 py-3 text-sm outline-none"
               {...register("name")}
             />
-            {errors.name ? <p className="text-xs text-burgundy">{errors.name.message}</p> : null}
+            {errors.name ? <p className="text-xs text-emerald">{errors.name.message}</p> : null}
             <input
               placeholder="Email"
               className="w-full border border-charcoal/15 bg-transparent px-3 py-3 text-sm outline-none"
               {...register("email")}
             />
             {errors.email ? (
-              <p className="text-xs text-burgundy">{errors.email.message}</p>
+              <p className="text-xs text-emerald">{errors.email.message}</p>
             ) : null}
             <input
               placeholder="Mobile"
@@ -81,7 +81,7 @@ export default function ContactPage() {
               {...register("mobile")}
             />
             {errors.mobile ? (
-              <p className="text-xs text-burgundy">{errors.mobile.message}</p>
+              <p className="text-xs text-emerald">{errors.mobile.message}</p>
             ) : null}
             <textarea
               placeholder="How can we help?"
@@ -89,7 +89,7 @@ export default function ContactPage() {
               {...register("message")}
             />
             {errors.message ? (
-              <p className="text-xs text-burgundy">{errors.message.message}</p>
+              <p className="text-xs text-emerald">{errors.message.message}</p>
             ) : null}
             <Button type="submit">Send Message</Button>
             {isSubmitSuccessful ? (

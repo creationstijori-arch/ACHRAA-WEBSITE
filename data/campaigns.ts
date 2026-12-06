@@ -2,30 +2,30 @@ import type { Campaign, Testimonial } from "@/types";
 
 export const heroCampaigns: Campaign[] = [
   {
-    id: "art-of-elegance",
-    eyebrow: "Autumn Atelier 2026",
-    title: "THE ART OF INDIAN ELEGANCE",
-    subtitle: "Timeless drapes. Extraordinary craftsmanship.",
-    ctaPrimary: { label: "Explore Collection", href: "/collections/signature" },
-    ctaSecondary: { label: "Discover More", href: "/about" },
+    id: "indian-heritage",
+    eyebrow: "01 — Campaign",
+    title: "THE ART OF INDIAN HERITAGE",
+    subtitle: "An eternal expression of elegance.",
+    ctaPrimary: { label: "Discover the Collection", href: "/collections/signature" },
+    ctaSecondary: { label: "Explore Our Heritage", href: "/about" },
     image: "/images/hero-red-gold.jpg",
     mobileImage: "/images/hero-red-gold.jpg",
   },
   {
-    id: "bridal-night",
-    eyebrow: "Bridal Dreams",
-    title: "WOVEN FOR THE NIGHT",
-    subtitle: "Heirloom silks for wedding rituals and reception light.",
+    id: "palace-night",
+    eyebrow: "Bridal Atelier",
+    title: "WOVEN FOR ROYAL NIGHTS",
+    subtitle: "Heirloom silks for ceremonies lit by lanterns and devotion.",
     ctaPrimary: { label: "Shop Bridal", href: "/collections/bridal-dreams" },
-    ctaSecondary: { label: "View Lookbook", href: "/collections" },
+    ctaSecondary: { label: "Wedding Edit", href: "/shop/occasion/wedding" },
     image: "/images/hero-night.jpg",
     mobileImage: "/images/bridal-red.jpg",
   },
   {
-    id: "soft-modern",
-    eyebrow: "Contemporary Elegance",
-    title: "SOFT POWER IN SILK",
-    subtitle: "Modern pastels and luminous drapes for today’s Indian woman.",
+    id: "soft-courts",
+    eyebrow: "Contemporary Heirlooms",
+    title: "SILK FOR THE MODERN COURT",
+    subtitle: "Pastel luminosities and refined drapes for today's Indian woman.",
     ctaPrimary: {
       label: "Shop Contemporary",
       href: "/collections/contemporary-elegance",
@@ -37,24 +37,91 @@ export const heroCampaigns: Campaign[] = [
 ];
 
 export const signatureCampaign = {
-  eyebrow: "Signature Collection",
-  title: "HOUSE CODES OF HERITAGE",
+  eyebrow: "Signature",
+  title: "TIMELESS TREASURES. ETERNAL ELEGANCE.",
   subtitle:
-    "From Banarasi brocade to Kanjivaram temple borders, ACHRAA celebrates Indian craftsmanship through a modern luxury lens.",
+    "Emerald courts, antique gold borders and ceremonial silks curated as living heirlooms.",
   href: "/collections/signature",
   image: "/images/studio-plum.jpg",
 };
 
+export const royalCampaign = {
+  eyebrow: "Bridal & Occasion",
+  title: "TIMELESS BY TRADITION. ROYAL BY NATURE.",
+  subtitle:
+    "Wedding, bridal and festive sarees presented with cinematic architecture and antique gold light.",
+  href: "/collections/bridal-dreams",
+  image: "/images/bridal-red.jpg",
+};
+
 export const brandStory = {
-  heading: "WEAVING STORIES THROUGH GENERATIONS",
+  heading: "THE LEGACY OF ACHRAA",
+  subheading: "Craftsmanship passed through generations",
   paragraphs: [
-    "ACHRAA was founded on a belief that Indian sarees deserve the same editorial reverence as international couture. Every weave we curate carries the quiet authority of craft—handloom traditions refined for the contemporary wardrobe.",
-    "From the silk looms of Kanchipuram to the zari ateliers of Varanasi, our collections honour artisans whose knowledge travels through generations. We present these textiles with generous space, cinematic photography and considered storytelling.",
-    "Whether you seek a bridal Banarasi, a festive Kanjivaram or a lightweight everyday silk, ACHRAA is where heritage craftsmanship meets modern Indian fashion.",
+    "ACHRAA was imagined as a royal Indian fashion house—where Banarasi brocade, Kanjivaram temple borders and handloom poetry are presented with the reverence of international couture.",
+    "From the silk corridors of Kanchipuram to the zari ateliers of Varanasi, every piece carries the quiet authority of craft. We curate textiles the way a palace archives heirlooms: with light, space and storytelling.",
+    "Whether you seek a bridal silk, a festive Banarasi or a contemporary heirloom for everyday elegance, ACHRAA is where heritage becomes modern luxury.",
   ],
   image: "/images/loom.jpg",
   secondaryImage: "/images/wedding-ivory.jpg",
 };
+
+export const craftsmanshipStories = [
+  {
+    title: "The Loom as Architecture",
+    text: "Each handloom is a palace of threads—warp and weft engineered for drape, sheen and lasting structure.",
+    image: "/images/loom.jpg",
+  },
+  {
+    title: "Zari, Light and Shadow",
+    text: "Antique gold zari is composed to catch ceremonial light, echoing jharokha brilliance without excess.",
+    image: "/images/hero-red-gold.jpg",
+  },
+  {
+    title: "Regional Weaving Traditions",
+    text: "Banarasi, Kanjivaram, Chanderi and Bengal handloom stories are curated as distinct cultural dialects of silk.",
+    image: "/images/kanjivaram-yellow.jpg",
+  },
+];
+
+export const heritageCollections = [
+  {
+    name: "Banarasi Heritage",
+    tagline: "Brocade legends from Varanasi",
+    href: "/collections/banarasi-heritage",
+    image: "/images/studio-plum.jpg",
+  },
+  {
+    name: "Kanjivaram Royalty",
+    tagline: "Temple borders. Pure South silk.",
+    href: "/collections/royal-kanjivaram",
+    image: "/images/kanjivaram-yellow.jpg",
+  },
+  {
+    name: "Bengal Handloom",
+    tagline: "Ivory ceremony and crimson poetry",
+    href: "/shop/occasion/bridal",
+    image: "/images/wedding-ivory.jpg",
+  },
+  {
+    name: "Jamdani Stories",
+    tagline: "Airy motifs, whispered detail",
+    href: "/collections/festive-collection",
+    image: "/images/silk-teal.jpg",
+  },
+  {
+    name: "Chanderi Elegance",
+    tagline: "Translucent light for day rituals",
+    href: "/shop/fabric/chanderi",
+    image: "/images/silk-lavender.jpg",
+  },
+  {
+    name: "Contemporary Heirlooms",
+    tagline: "Modern courts. Enduring craft.",
+    href: "/collections/contemporary-elegance",
+    image: "/images/silk-pink.jpg",
+  },
+];
 
 export const testimonials: Testimonial[] = [
   {
@@ -62,7 +129,7 @@ export const testimonials: Testimonial[] = [
     name: "Ananya Mehra",
     location: "Mumbai",
     quote:
-      "The Banarasi I wore for my sister’s wedding felt like couture—rich without being heavy, and photographed beautifully.",
+      "The Banarasi I wore for my sister’s wedding felt like couture—rich without being heavy, and photographed like a palace editorial.",
     rating: 5,
   },
   {
@@ -78,7 +145,7 @@ export const testimonials: Testimonial[] = [
     name: "Ritika Banerjee",
     location: "Kolkata",
     quote:
-      "I found a soft coral linen-silk for festive evenings. Elegant, breathable and unmistakably premium.",
+      "I found a soft coral linen-silk for festive evenings. Elegant, breathable and unmistakably royal in spirit.",
     rating: 5,
   },
 ];
@@ -106,26 +173,26 @@ export const faqItems = [
   {
     question: "Where can I buy premium Banarasi sarees online?",
     answer:
-      "ACHRAA offers a curated selection of premium Banarasi silk sarees online for Indian customers, featuring antique zari, floral butis and wedding-ready brocade. Browse the Banarasi Heritage collection for detailed fabric notes and craftsmanship stories.",
+      "ACHRAA offers a curated selection of premium Banarasi silk sarees online for Indian customers, featuring antique zari, floral butis and wedding-ready brocade.",
   },
   {
     question: "What are the different types of silk sarees?",
     answer:
-      "Popular silk saree types include Banarasi silk from Varanasi, Kanjivaram silk from Tamil Nadu, Tussar silk, Chanderi, Tissue silk and Raw silk. Each differs in texture, sheen, border language and occasion suitability.",
+      "Popular silk saree types include Banarasi silk from Varanasi, Kanjivaram silk from Tamil Nadu, Tussar silk, Chanderi, Tissue silk and Raw silk.",
   },
   {
     question: "Which saree is suitable for Indian weddings?",
     answer:
-      "For Indian weddings, choose rich Banarasi or Kanjivaram silks with gold zari, structured borders and ceremonial colours such as red, maroon, ivory and deep jewel tones. Bridal and Wedding collections at ACHRAA are curated specifically for ceremonies and receptions.",
+      "For Indian weddings, choose rich Banarasi or Kanjivaram silks with gold zari, structured borders and ceremonial colours such as crimson, ivory and deep jewel tones.",
   },
   {
     question: "How do I choose a saree for festive occasions?",
     answer:
-      "For festive occasions, look for luminous colours, medium-weight silks and decorative borders that photograph well under evening light. Festive Collection and Party Wear edits balance comfort with celebration-ready detailing.",
+      "For festive occasions, look for luminous colours, medium-weight silks and decorative borders that photograph well under evening light.",
   },
   {
     question: "What makes Kanjivaram silk sarees special?",
     answer:
-      "Kanjivaram silk sarees are prized for dense mulberry silk, contrast borders, temple motifs and durable gold zari. Their structure and colour depth make them enduring choices for South Indian weddings and grand festive rituals.",
+      "Kanjivaram silk sarees are prized for dense mulberry silk, contrast borders, temple motifs and durable gold zari.",
   },
 ];

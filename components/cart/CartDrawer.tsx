@@ -78,7 +78,7 @@ export function CartDrawer() {
                               <Link
                                 href={`/products/${product.slug}`}
                                 onClick={close}
-                                className="font-display text-lg leading-tight hover:text-burgundy"
+                                className="font-display text-lg leading-tight hover:text-emerald"
                               >
                                 {product.name}
                               </Link>
@@ -86,7 +86,7 @@ export function CartDrawer() {
                             </div>
                             <button
                               type="button"
-                              className="text-xs text-muted hover:text-burgundy"
+                              className="text-xs text-muted hover:text-emerald"
                               onClick={() => removeItem(item.productId, item.color)}
                             >
                               Remove
@@ -146,7 +146,7 @@ export function CartDrawer() {
                     <span>{formatINR(subtotal)}</span>
                   </div>
                   {discount > 0 ? (
-                    <div className="flex justify-between text-burgundy">
+                    <div className="flex justify-between text-emerald">
                       <span>Savings</span>
                       <span>-{formatINR(discount)}</span>
                     </div>

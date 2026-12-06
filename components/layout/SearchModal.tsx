@@ -75,7 +75,7 @@ export function SearchModal() {
                     setQuery("");
                     close();
                   }}
-                  className="flex items-center justify-between border-b border-charcoal/10 py-4 transition hover:text-burgundy"
+                  className="flex items-center justify-between border-b border-charcoal/10 py-4 transition hover:text-emerald"
                 >
                   <div>
                     <p className="font-display text-xl">{product.name}</p>
@@ -93,7 +93,7 @@ export function SearchModal() {
                   setQuery("");
                   close();
                 }}
-                className="mt-8 inline-flex text-[11px] tracking-[0.2em] uppercase text-burgundy"
+                className="mt-8 inline-flex text-[11px] tracking-[0.2em] uppercase text-emerald"
               >
                 View all results
               </Link>

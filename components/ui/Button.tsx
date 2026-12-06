@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "light" | "dark";
+type Variant = "primary" | "secondary" | "ghost" | "light" | "dark" | "gold";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-burgundy text-ivory hover:bg-[#531823] border border-burgundy",
+    "bg-emerald text-ivory hover:bg-forest border border-emerald",
   secondary:
-    "bg-transparent text-charcoal border border-charcoal/30 hover:border-charcoal",
-  ghost: "bg-transparent text-charcoal hover:text-burgundy",
+    "bg-transparent text-espresso border border-espresso/25 hover:border-gold hover:text-gold",
+  ghost: "bg-transparent text-espresso hover:text-gold",
   light:
-    "bg-transparent text-ivory border border-ivory/70 hover:bg-ivory hover:text-charcoal",
-  dark: "bg-charcoal text-ivory hover:bg-burgundy border border-charcoal",
+    "bg-transparent text-ivory border border-ivory/65 hover:bg-ivory hover:text-espresso",
+  dark: "bg-espresso text-ivory hover:bg-warm-charcoal border border-espresso",
+  gold: "bg-transparent text-champagne border border-gold/70 hover:bg-gold hover:text-espresso",
 };
 
 type ButtonProps = {
@@ -34,7 +35,7 @@ export function Button({
   disabled,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 px-7 py-3 text-[11px] tracking-[0.22em] uppercase transition-colors duration-300 disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 px-7 py-3 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300 disabled:opacity-50",
     variants[variant],
     className,
   );

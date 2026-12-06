@@ -30,8 +30,8 @@ export const collections: Collection[] = [
   },
   {
     slug: "contemporary-elegance",
-    name: "Contemporary Elegance",
-    tagline: "Minimal silhouettes, modern colour stories",
+    name: "Contemporary Heirlooms",
+    tagline: "Modern courts. Enduring craft.",
     description:
       "A curated edit of contemporary luxury sarees in pastel silks, soft organza and refined drapes for cocktail evenings and elevated everyday wear.",
     image: "/images/silk-lavender.jpg",
@@ -65,10 +65,10 @@ export const collections: Collection[] = [
   },
   {
     slug: "signature",
-    name: "Signature Collection",
-    tagline: "The ACHRAA house codes",
+    name: "The Royal Collection",
+    tagline: "House codes of ACHRAA",
     description:
-      "Our signature saree collection captures the ACHRAA aesthetic—heritage weaves, modern photography and enduring Indian elegance.",
+      "Our signature saree collection captures the ACHRAA aesthetic—heritage weaves, cinematic photography and enduring Indian elegance.",
     image: "/images/hero-red-gold.jpg",
   },
 ];

@@ -1,20 +1,26 @@
 import { getNewArrivals } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 export function NewArrivals() {
-  const products = getNewArrivals().slice(0, 8);
+  const products = getNewArrivals().slice(0, 6);
 
   return (
-    <section className="bg-beige/40 py-20 md:py-28">
+    <section className="bg-rose-gold/55 py-20 md:py-28">
       <div className="container-luxury">
-        <SectionHeading
-          eyebrow="New Arrivals"
-          title="Fresh Weaves of the Season"
-          subtitle="Premium silk sarees newly curated for weddings, festive evenings and modern everyday elegance."
-        />
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <p className="section-number">05 — Product Experience</p>
+          <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-emerald md:text-5xl">
+            A TREASURE TO CHERISH
+          </h2>
+          <div className="ornament-rule mt-6">
+            <span className="ornament-diamond" />
+          </div>
+          <p className="mt-5 text-sm text-muted md:text-base">
+            Warm champagne ivory, beautiful photography and refined product information.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

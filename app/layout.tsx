@@ -22,7 +22,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Luxury Indian Sarees`,
+    default: `${SITE.name} | Royal Indian Luxury Sarees`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: SITE.locale,
     siteName: SITE.name,
-    title: `${SITE.name} | Luxury Indian Sarees`,
+    title: `${SITE.name} | Royal Indian Luxury Sarees`,
     description: SITE.description,
     url: SITE.url,
     images: [{ url: "/images/hero-red-gold.jpg", width: 1200, height: 1600 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} | Luxury Indian Sarees`,
+    title: `${SITE.name} | Royal Indian Luxury Sarees`,
     description: SITE.description,
     images: ["/images/hero-red-gold.jpg"],
   },

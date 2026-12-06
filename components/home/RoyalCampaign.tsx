@@ -1,0 +1,38 @@
+import Image from "next/image";
+import { royalCampaign } from "@/data/campaigns";
+import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+
+export function RoyalCampaign() {
+  return (
+    <section className="relative overflow-hidden bg-espresso py-24 text-center text-ivory md:py-32">
+      <div className="absolute inset-0">
+        <Image
+          src={royalCampaign.image}
+          alt=""
+          fill
+          className="object-cover opacity-45"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/45" />
+      </div>
+      <div className="container-narrow relative">
+        <Reveal>
+          <p className="section-number">{royalCampaign.eyebrow}</p>
+          <h2 className="mt-5 font-display text-4xl tracking-[0.06em] text-champagne md:text-6xl text-balance">
+            {royalCampaign.title}
+          </h2>
+          <div className="ornament-rule mt-6">
+            <span className="ornament-diamond" />
+          </div>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-ivory/85 md:text-base">
+            {royalCampaign.subtitle}
+          </p>
+          <Button href={royalCampaign.href} variant="gold" className="mt-8">
+            Explore Bridal
+          </Button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

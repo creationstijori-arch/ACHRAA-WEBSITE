@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { fadeUp } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -22,19 +21,10 @@ export function Reveal({
   return (
     <motion.div
       className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={{
-        hidden: fadeUp.hidden,
-        visible: {
-          ...fadeUp.visible,
-          transition: {
-            ...fadeUp.visible.transition,
-            delay,
-          },
-        },
-      }}
+      initial={{ opacity: 0.01, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>

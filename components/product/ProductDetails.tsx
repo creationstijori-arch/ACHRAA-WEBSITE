@@ -87,7 +87,7 @@ export function ProductDetails({ product }: { product: Product }) {
             {product.originalPrice ? (
               <p className="text-muted line-through">{formatINR(product.originalPrice)}</p>
             ) : null}
-            {discount ? <p className="text-sm text-burgundy">Save {discount}%</p> : null}
+            {discount ? <p className="text-sm text-emerald">Save {discount}%</p> : null}
           </div>
           <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
             {product.description}

@@ -20,13 +20,19 @@ export default async function SearchPage({
 
   return (
     <SiteShell>
-      <div className="container-luxury py-10 md:py-14">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
-        <ProductFilters
-          products={results}
-          title={q ? `Results for “${q}”` : "Search"}
-          subtitle="Find premium silk sarees by fabric, occasion, colour story or collection."
-        />
+      <div className="bg-espresso">
+        <div className="container-luxury py-10 md:py-14">
+          <Breadcrumbs
+            tone="dark"
+            items={[{ label: "Home", href: "/" }, { label: "Search" }]}
+          />
+          <ProductFilters
+            tone="dark"
+            products={results}
+            title={q ? `Results for “${q}”` : "Search"}
+            subtitle="Find premium silk sarees by fabric, occasion, colour story or collection."
+          />
+        </div>
       </div>
     </SiteShell>
   );

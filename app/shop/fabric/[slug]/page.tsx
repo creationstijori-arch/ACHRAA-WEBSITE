@@ -51,19 +51,21 @@ export default async function FabricPage({
 
   return (
     <SiteShell>
-      <div className="container-luxury py-10 md:py-14">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Fabrics" },
-            { label: fabric },
-          ]}
-        />
-        <ProductFilters
-          products={list}
-          title={`${fabric} Sarees`}
-          subtitle={`Premium ${fabric.toLowerCase()} sarees selected for Indian weddings, festive evenings and contemporary wardrobes.`}
-        />
+      <div className="bg-ivory">
+        <div className="container-luxury py-10 md:py-14">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Fabrics" },
+              { label: fabric },
+            ]}
+          />
+          <ProductFilters
+            products={list}
+            title={`${fabric} Sarees`}
+            subtitle={`Premium ${fabric.toLowerCase()} sarees selected for Indian weddings, festive evenings and contemporary wardrobes.`}
+          />
+        </div>
       </div>
     </SiteShell>
   );

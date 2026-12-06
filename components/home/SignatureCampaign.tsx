@@ -1,47 +1,37 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { signatureCampaign } from "@/data/campaigns";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function SignatureCampaign() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-40, 40]);
-
   return (
-    <section ref={ref} className="relative h-[75vh] min-h-[520px] overflow-hidden bg-charcoal">
-      <motion.div style={{ y }} className="absolute inset-0 scale-110">
+    <section className="relative overflow-hidden bg-burgundy py-24 text-ivory md:py-32">
+      <div className="absolute inset-0">
         <Image
           src={signatureCampaign.image}
-          alt={signatureCampaign.title}
+          alt=""
           fill
-          className="object-cover"
+          className="object-cover opacity-50"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-charcoal/55" />
-      </motion.div>
-      <div className="relative z-10 flex h-full items-center">
-        <div className="container-luxury max-w-2xl text-ivory">
-          <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-            {signatureCampaign.eyebrow}
-          </p>
-          <h2 className="mt-4 font-display text-4xl md:text-6xl text-balance">
+        <div className="absolute inset-0 bg-gradient-to-r from-burgundy/85 via-burgundy/70 to-espresso/55" />
+      </div>
+      <div className="container-narrow relative text-center">
+        <Reveal>
+          <p className="section-number text-champagne">04 — Signature Campaign</p>
+          <h2 className="mt-5 font-display text-4xl tracking-[0.06em] text-champagne md:text-6xl text-balance">
             {signatureCampaign.title}
           </h2>
-          <p className="mt-5 text-sm leading-relaxed text-ivory/85 md:text-base">
+          <div className="ornament-rule mt-6">
+            <span className="ornament-diamond" />
+          </div>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-ivory/80 md:text-base">
             {signatureCampaign.subtitle}
           </p>
-          <Button href={signatureCampaign.href} variant="light" className="mt-8">
+          <Button href={signatureCampaign.href} variant="gold" className="mt-8">
             Enter Signature
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

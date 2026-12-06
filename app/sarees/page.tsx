@@ -14,18 +14,20 @@ export const metadata = createMetadata({
 export default function SareesPage() {
   return (
     <SiteShell>
-      <div className="container-luxury py-10 md:py-14">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Sarees" },
-          ]}
-        />
-        <ProductFilters
-          products={products}
-          title="All Sarees"
-          subtitle="A complete edit of luxury Indian sarees—filter by fabric, occasion, colour and price."
-        />
+      <div className="bg-ivory">
+        <div className="container-luxury py-10 md:py-14">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Sarees" },
+            ]}
+          />
+          <ProductFilters
+            products={products}
+            title="All Sarees"
+            subtitle="A complete edit of luxury Indian sarees—filter by fabric, occasion, colour and price."
+          />
+        </div>
       </div>
     </SiteShell>
   );

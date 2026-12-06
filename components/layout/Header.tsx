@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { announcement, navigation } from "@/data/navigation";
+import { primaryNavLeft, primaryNavRight } from "@/data/primary-nav";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { useCartStore } from "@/store/cart-store";
@@ -21,103 +22,193 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
   const wishlistCount = useWishlistStore((s) => s.ids.length);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!transparent) return;
+    const update = () => setScrolled(window.scrollY > 36);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [transparent]);
 
   const solid = !transparent || scrolled || Boolean(activeMenu);
+  const overlay = transparent && !solid;
+  const lightChrome = solid && !transparent;
+  const ink = lightChrome ? "text-emerald" : "text-champagne";
+  const mutedInk = lightChrome ? "text-emerald/80" : "text-champagne/90";
 
   return (
     <>
-      <div className="bg-burgundy px-4 py-2 text-center text-[10px] tracking-[0.18em] uppercase text-ivory md:text-[11px]">
-        {announcement}
-      </div>
-      <header
+      <div
         className={cn(
-          "sticky top-0 z-50 transition-colors duration-500",
-          solid ? "bg-ivory/95 text-charcoal backdrop-blur-md" : "bg-transparent text-ivory",
+          "z-50 w-full",
+          transparent ? "fixed inset-x-0 top-0" : "sticky top-0",
         )}
       >
-        <div className="container-luxury relative">
-          <div className="grid h-16 grid-cols-3 items-center md:h-20">
-            <div className="flex items-center gap-3 md:gap-5">
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={openMenu}
-                className="md:hidden"
+        <div
+          className={cn(
+            "px-4 py-2 text-center text-[10px] tracking-[0.2em] uppercase md:text-[11px]",
+            "bg-espresso text-champagne",
+          )}
+        >
+          {announcement}
+        </div>
+
+        <header
+          className={cn(
+            "relative transition-[background-color,color,border-color,backdrop-filter] duration-300 ease-out",
+            overlay && "border-b border-transparent bg-transparent text-champagne",
+            solid &&
+              !transparent &&
+              "border-b border-gold/25 bg-ivory/95 text-emerald backdrop-blur-md",
+            solid &&
+              transparent &&
+              "border-b border-gold/20 bg-espresso/95 text-champagne backdrop-blur-md",
+          )}
+        >
+          {overlay ? (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-espresso/70 via-espresso/25 to-transparent"
+            />
+          ) : null}
+
+          <div className="container-luxury relative">
+            {/* Mobile / tablet bar */}
+            <div className={cn("grid h-16 grid-cols-[1fr_auto_1fr] items-center lg:hidden", ink)}>
+              <div className="flex items-center gap-3">
+                <button type="button" aria-label="Open menu" onClick={openMenu}>
+                  <Menu className="h-5 w-5" strokeWidth={1.4} />
+                </button>
+                <button type="button" aria-label="Search" onClick={openSearch}>
+                  <Search className="h-5 w-5" strokeWidth={1.4} />
+                </button>
+              </div>
+              <Link
+                href="/"
+                aria-label="ACHRAA home"
+                className={cn(
+                  "font-display text-[1.55rem] tracking-[0.36em]",
+                  lightChrome ? "text-emerald" : "text-champagne",
+                )}
               >
-                <Menu className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={openMenu}
-                className="hidden md:inline-flex"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-              <button type="button" aria-label="Search" onClick={openSearch}>
-                <Search className="h-5 w-5" />
-              </button>
+                ACHRAA
+              </Link>
+              <div className="flex items-center justify-end gap-3">
+                <Link href="/wishlist" aria-label="Wishlist" className="relative">
+                  <Heart className="h-5 w-5" strokeWidth={1.4} />
+                  {wishlistCount > 0 ? (
+                    <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-espresso">
+                      {wishlistCount}
+                    </span>
+                  ) : null}
+                </Link>
+                <button type="button" aria-label="Shopping bag" onClick={openCart} className="relative">
+                  <ShoppingBag className="h-5 w-5" strokeWidth={1.4} />
+                  {cartCount > 0 ? (
+                    <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-espresso">
+                      {cartCount}
+                    </span>
+                  ) : null}
+                </button>
+              </div>
             </div>
 
-            <Link
-              href="/"
-              className="justify-self-center font-display text-2xl tracking-[0.28em] md:text-3xl"
-            >
-              ACHRAA
-            </Link>
+            {/* Desktop DIVANI-inspired bar */}
+            <div className="hidden h-[4.75rem] items-center justify-between gap-4 lg:flex">
+              <div className={cn("flex min-w-[140px] items-center gap-5", ink)}>
+                <button
+                  type="button"
+                  className={cn("text-[11px] tracking-[0.18em] uppercase", mutedInk)}
+                  aria-label="Currency India INR"
+                >
+                  INR
+                </button>
+                <button type="button" aria-label="Search" onClick={openSearch}>
+                  <Search className="h-4 w-4" strokeWidth={1.4} />
+                </button>
+                <button type="button" aria-label="Open menu" onClick={openMenu}>
+                  <Menu className="h-4 w-4" strokeWidth={1.4} />
+                </button>
+              </div>
 
-            <div className="flex items-center justify-end gap-3 md:gap-5">
-              <Link href="/wishlist" aria-label="Wishlist" className="relative">
-                <Heart className="h-5 w-5" />
-                {wishlistCount > 0 ? (
-                  <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[10px] text-ivory">
-                    {wishlistCount}
-                  </span>
-                ) : null}
-              </Link>
-              <Link href="/account" aria-label="Account" className="hidden sm:inline-flex">
-                <User className="h-5 w-5" />
-              </Link>
-              <button
-                type="button"
-                aria-label="Shopping bag"
-                onClick={openCart}
-                className="relative"
-              >
-                <ShoppingBag className="h-5 w-5" />
-                {cartCount > 0 ? (
-                  <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[10px] text-ivory">
-                    {cartCount}
-                  </span>
-                ) : null}
-              </button>
-            </div>
-          </div>
-
-          <nav className="hidden border-t border-current/10 lg:block">
-            <ul className="flex items-center justify-center gap-7 py-3">
-              {navigation.map((item) => (
-                <li key={item.label}>
+              <nav className="flex flex-1 items-center justify-end gap-6 pr-8">
+                {primaryNavLeft.map((item) => (
                   <Link
+                    key={item.href}
                     href={item.href}
-                    className="text-[11px] tracking-[0.18em] uppercase transition hover:text-gold"
-                    onMouseEnter={() => setActiveMenu(item.label)}
+                    className={cn(
+                      "text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
+                      mutedInk,
+                    )}
+                    onMouseEnter={() => {
+                      const match = navigation.find((n) => n.href === item.href || n.label === item.label);
+                      setActiveMenu(match?.label ?? null);
+                    }}
                   >
                     {item.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                ))}
+              </nav>
 
-          <MegaMenu active={activeMenu} onClose={() => setActiveMenu(null)} />
-        </div>
-      </header>
+              <Link
+                href="/"
+                aria-label="ACHRAA home"
+                className={cn(
+                  "shrink-0 px-4 font-display text-[2rem] tracking-[0.38em]",
+                  lightChrome ? "text-emerald" : "text-champagne",
+                  overlay && "drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]",
+                )}
+              >
+                ACHRAA
+              </Link>
+
+              <nav className="flex flex-1 items-center justify-start gap-6 pl-8">
+                {primaryNavRight.map((item) => (
+                  <Link
+                    key={item.href + item.label}
+                    href={item.href}
+                    className={cn(
+                      "text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
+                      mutedInk,
+                    )}
+                    onMouseEnter={() => {
+                      const match = navigation.find((n) => n.href === item.href || n.label === item.label);
+                      setActiveMenu(match?.label ?? null);
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="flex min-w-[140px] items-center justify-end gap-5">
+                <Link href="/wishlist" aria-label="Wishlist" className="relative">
+                  <Heart className="h-4 w-4" strokeWidth={1.4} />
+                  {wishlistCount > 0 ? (
+                    <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-espresso">
+                      {wishlistCount}
+                    </span>
+                  ) : null}
+                </Link>
+                <Link href="/account" aria-label="Account">
+                  <User className="h-4 w-4" strokeWidth={1.4} />
+                </Link>
+                <button type="button" aria-label="Shopping bag" onClick={openCart} className="relative">
+                  <ShoppingBag className="h-4 w-4" strokeWidth={1.4} />
+                  {cartCount > 0 ? (
+                    <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-espresso">
+                      {cartCount}
+                    </span>
+                  ) : null}
+                </button>
+              </div>
+            </div>
+
+            <MegaMenu active={activeMenu} onClose={() => setActiveMenu(null)} />
+          </div>
+        </header>
+      </div>
+
+      {transparent ? <div className="pointer-events-none h-0 w-full" aria-hidden /> : null}
       <MobileNav />
     </>
   );

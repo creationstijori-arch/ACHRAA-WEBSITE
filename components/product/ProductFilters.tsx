@@ -4,24 +4,23 @@ import { useMemo, useState } from "react";
 import type { Product } from "@/types";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
 import { SlidersHorizontal, X } from "lucide-react";
 
 type SortKey = "popularity" | "newest" | "price-asc" | "price-desc";
 
-const fabrics = Array.from(
-  new Set([
-    "Banarasi Silk",
-    "Kanjivaram Silk",
-    "Chanderi",
-    "Tussar Silk",
-    "Organza",
-    "Georgette",
-    "Linen",
-    "Cotton Silk",
-    "Tissue Silk",
-    "Raw Silk",
-  ]),
-);
+const fabrics = [
+  "Banarasi Silk",
+  "Kanjivaram Silk",
+  "Chanderi",
+  "Tussar Silk",
+  "Organza",
+  "Georgette",
+  "Linen",
+  "Cotton Silk",
+  "Tissue Silk",
+  "Raw Silk",
+];
 
 const occasions = [
   "Wedding",
@@ -37,10 +36,12 @@ export function ProductFilters({
   products,
   title,
   subtitle,
+  tone = "light",
 }: {
   products: Product[];
   title: string;
   subtitle?: string;
+  tone?: "light" | "dark";
 }) {
   const [sort, setSort] = useState<SortKey>("popularity");
   const [fabric, setFabric] = useState<string[]>([]);
@@ -48,6 +49,7 @@ export function ProductFilters({
   const [color, setColor] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(60000);
   const [open, setOpen] = useState(false);
+  const dark = tone === "dark";
 
   const colors = useMemo(() => {
     const map = new Map<string, string>();
@@ -82,7 +84,7 @@ export function ProductFilters({
   const FilterPanel = (
     <div className="space-y-8">
       <div>
-        <h3 className="text-[11px] tracking-[0.22em] uppercase">Price</h3>
+        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Price</h3>
         <input
           type="range"
           min={5000}
@@ -90,21 +92,26 @@ export function ProductFilters({
           step={1000}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="mt-4 w-full accent-burgundy"
+          className="mt-4 w-full accent-gold"
         />
-        <p className="mt-2 text-sm text-muted">Up to ₹{maxPrice.toLocaleString("en-IN")}</p>
+        <p className={cn("mt-2 text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
+          Up to ₹{maxPrice.toLocaleString("en-IN")}
+        </p>
       </div>
 
       <div>
-        <h3 className="text-[11px] tracking-[0.22em] uppercase">Fabric</h3>
+        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Fabric</h3>
         <div className="mt-3 space-y-2">
           {fabrics.map((item) => (
-            <label key={item} className="flex items-center gap-3 text-sm">
+            <label
+              key={item}
+              className={cn("flex items-center gap-3 text-sm", dark ? "text-champagne" : "")}
+            >
               <input
                 type="checkbox"
                 checked={fabric.includes(item)}
                 onChange={() => toggle(item, fabric, setFabric)}
-                className="accent-burgundy"
+                className="accent-gold"
               />
               {item}
             </label>
@@ -113,15 +120,18 @@ export function ProductFilters({
       </div>
 
       <div>
-        <h3 className="text-[11px] tracking-[0.22em] uppercase">Occasion</h3>
+        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Occasion</h3>
         <div className="mt-3 space-y-2">
           {occasions.map((item) => (
-            <label key={item} className="flex items-center gap-3 text-sm">
+            <label
+              key={item}
+              className={cn("flex items-center gap-3 text-sm", dark ? "text-champagne" : "")}
+            >
               <input
                 type="checkbox"
                 checked={occasion.includes(item)}
                 onChange={() => toggle(item, occasion, setOccasion)}
-                className="accent-burgundy"
+                className="accent-gold"
               />
               {item}
             </label>
@@ -130,7 +140,7 @@ export function ProductFilters({
       </div>
 
       <div>
-        <h3 className="text-[11px] tracking-[0.22em] uppercase">Colour</h3>
+        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Colour</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {colors.map(([name, hex]) => (
             <button
@@ -139,7 +149,7 @@ export function ProductFilters({
               title={name}
               onClick={() => toggle(name, color, setColor)}
               className={`h-7 w-7 rounded-full border-2 ${
-                color.includes(name) ? "border-charcoal" : "border-transparent"
+                color.includes(name) ? "border-gold" : "border-transparent"
               }`}
               style={{ backgroundColor: hex }}
             />
@@ -150,11 +160,23 @@ export function ProductFilters({
   );
 
   return (
-    <div>
+    <div className={cn(dark && "text-ivory")}>
       <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-display text-4xl md:text-5xl">{title}</h1>
-          {subtitle ? <p className="mt-3 max-w-2xl text-muted">{subtitle}</p> : null}
+          <p className="section-number">Collection</p>
+          <h1
+            className={cn(
+              "mt-3 font-display text-4xl tracking-[0.04em] md:text-5xl",
+              dark ? "text-champagne" : "text-espresso",
+            )}
+          >
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className={cn("mt-3 max-w-2xl", dark ? "text-muted-on-dark" : "text-muted")}>
+              {subtitle}
+            </p>
+          ) : null}
           <p className="mt-3 text-[11px] tracking-[0.18em] uppercase text-gold">
             {filtered.length} pieces
           </p>
@@ -163,16 +185,29 @@ export function ProductFilters({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-2 border border-charcoal/20 px-4 py-2 text-[11px] tracking-[0.18em] uppercase md:hidden"
+            className={cn(
+              "inline-flex items-center gap-2 border px-4 py-2 text-[11px] tracking-[0.18em] uppercase md:hidden",
+              dark ? "border-gold/30 text-champagne" : "border-espresso/20",
+            )}
           >
             <SlidersHorizontal className="h-4 w-4" /> Filters
           </button>
-          <label className="text-[11px] tracking-[0.18em] uppercase text-muted">
+          <label
+            className={cn(
+              "text-[11px] tracking-[0.18em] uppercase",
+              dark ? "text-muted-on-dark" : "text-muted",
+            )}
+          >
             Sort
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="ml-3 border border-charcoal/15 bg-transparent px-3 py-2 text-charcoal"
+              className={cn(
+                "ml-3 border px-3 py-2",
+                dark
+                  ? "border-gold/25 bg-transparent text-champagne"
+                  : "border-espresso/15 bg-transparent text-espresso",
+              )}
             >
               <option value="popularity">Popularity</option>
               <option value="newest">Newest</option>
@@ -183,11 +218,11 @@ export function ProductFilters({
         </div>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
+      <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">{FilterPanel}</aside>
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
           {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} tone={tone} />
           ))}
         </div>
       </div>
@@ -196,19 +231,19 @@ export function ProductFilters({
         <div className="fixed inset-0 z-[70] md:hidden">
           <button
             type="button"
-            className="absolute inset-0 bg-charcoal/50"
+            className="absolute inset-0 bg-espresso/60"
             aria-label="Close filters"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-ivory p-6">
+          <div className="absolute inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-espresso p-6 text-ivory">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-display text-2xl">Filters</h2>
+              <h2 className="font-display text-2xl text-champagne">Filters</h2>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close">
                 <X className="h-5 w-5" />
               </button>
             </div>
             {FilterPanel}
-            <Button className="mt-8 w-full" onClick={() => setOpen(false)}>
+            <Button className="mt-8 w-full" variant="gold" onClick={() => setOpen(false)}>
               Show {filtered.length} results
             </Button>
           </div>

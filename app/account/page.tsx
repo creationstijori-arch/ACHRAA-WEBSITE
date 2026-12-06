@@ -39,7 +39,7 @@ export default function AccountPage() {
           <div className="mt-6 flex gap-4 text-[11px] tracking-[0.18em] uppercase">
             <button
               type="button"
-              className={mode === "login" ? "text-burgundy" : "text-muted"}
+              className={mode === "login" ? "text-emerald" : "text-muted"}
               onClick={() => {
                 setMode("login");
                 reset();
@@ -49,7 +49,7 @@ export default function AccountPage() {
             </button>
             <button
               type="button"
-              className={mode === "register" ? "text-burgundy" : "text-muted"}
+              className={mode === "register" ? "text-emerald" : "text-muted"}
               onClick={() => {
                 setMode("register");
                 reset();
@@ -77,7 +77,7 @@ export default function AccountPage() {
                 {...register("email")}
               />
               {errors.email ? (
-                <p className="mt-1 text-xs text-burgundy">{errors.email.message}</p>
+                <p className="mt-1 text-xs text-emerald">{errors.email.message}</p>
               ) : null}
             </div>
             <div>
@@ -88,7 +88,7 @@ export default function AccountPage() {
                 {...register("password")}
               />
               {errors.password ? (
-                <p className="mt-1 text-xs text-burgundy">{errors.password.message}</p>
+                <p className="mt-1 text-xs text-emerald">{errors.password.message}</p>
               ) : null}
             </div>
             <Button type="submit" className="w-full">

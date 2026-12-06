@@ -18,39 +18,35 @@ export function MegaMenu({
     <AnimatePresence>
       {item?.featured ? (
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
+          exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-x-0 top-full z-40 border-t border-charcoal/10 bg-ivory shadow-xl"
+          className="absolute inset-x-0 top-full z-40 border-t border-gold/20 bg-espresso text-ivory shadow-2xl"
           onMouseLeave={onClose}
         >
-          <div className="container-luxury grid gap-8 py-10 md:grid-cols-[1.1fr_1fr_1fr]">
+          <div className="container-luxury grid gap-8 py-10 md:grid-cols-[1fr_1fr_1fr]">
             <div>
-              <p className="text-[11px] tracking-[0.24em] uppercase text-gold">
-                {item.label}
-              </p>
-              <h3 className="mt-3 font-display text-3xl">Curated for the season</h3>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                Explore editorial collections of Banarasi, bridal and contemporary sarees
-                selected for Indian celebrations and modern wardrobes.
+              <p className="section-number">{item.label}</p>
+              <h3 className="mt-3 font-display text-3xl text-champagne">Curated Worlds</h3>
+              <div className="ornament-rule mt-5 justify-start">
+                <span className="ornament-diamond" />
+              </div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-on-dark">
+                Explore royal Banarasi, bridal and contemporary heirloom sarees presented as
+                cinematic fashion campaigns.
               </p>
               <Link
                 href={item.href}
                 onClick={onClose}
-                className="mt-6 inline-flex text-[11px] tracking-[0.2em] uppercase text-burgundy"
+                className="mt-6 inline-flex text-[11px] tracking-[0.2em] uppercase text-gold"
               >
                 Shop {item.label}
               </Link>
             </div>
             {item.featured.map((feature) => (
-              <Link
-                key={feature.href}
-                href={feature.href}
-                onClick={onClose}
-                className="group"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden bg-beige image-zoom">
+              <Link key={feature.href} href={feature.href} onClick={onClose} className="group">
+                <div className="relative aspect-[4/5] overflow-hidden editorial-rounded image-zoom">
                   <Image
                     src={feature.image}
                     alt={feature.title}
@@ -58,8 +54,9 @@ export function MegaMenu({
                     className="object-cover"
                     sizes="280px"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent" />
                 </div>
-                <p className="mt-4 text-[11px] tracking-[0.2em] uppercase group-hover:text-burgundy">
+                <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-champagne transition group-hover:text-gold">
                   {feature.title}
                 </p>
               </Link>

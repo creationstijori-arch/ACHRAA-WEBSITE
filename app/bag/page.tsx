@@ -58,7 +58,7 @@ export default function BagPage() {
                         <div>
                           <Link
                             href={`/products/${product.slug}`}
-                            className="font-display text-2xl hover:text-burgundy"
+                            className="font-display text-2xl hover:text-emerald"
                           >
                             {product.name}
                           </Link>
@@ -92,7 +92,7 @@ export default function BagPage() {
                         </div>
                         <button
                           type="button"
-                          className="text-xs uppercase tracking-[0.16em] text-muted hover:text-burgundy"
+                          className="text-xs uppercase tracking-[0.16em] text-muted hover:text-emerald"
                           onClick={() => removeItem(item.productId, item.color)}
                         >
                           Remove
@@ -112,7 +112,7 @@ export default function BagPage() {
                   <span>{formatINR(subtotal)}</span>
                 </div>
                 {discount > 0 ? (
-                  <div className="flex justify-between text-burgundy">
+                  <div className="flex justify-between text-emerald">
                     <span>Discount</span>
                     <span>-{formatINR(discount)}</span>
                   </div>

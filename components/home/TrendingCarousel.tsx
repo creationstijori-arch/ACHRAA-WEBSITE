@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getTrendingProducts } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function TrendingCarousel() {
   const products = getTrendingProducts();
@@ -18,22 +17,21 @@ export function TrendingCarousel() {
   };
 
   return (
-    <section className="bg-ivory py-20 md:py-28">
+    <section className="bg-ivory py-20 text-espresso md:py-28">
       <div className="container-luxury">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <SectionHeading
-            className="mb-0"
-            align="left"
-            eyebrow="Trending Now"
-            title="Most Desired Drapes"
-            subtitle="Pieces our clients are choosing for weddings, festive evenings and signature celebrations."
-          />
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div>
+            <p className="section-number">08 — Heritage Gallery</p>
+            <h2 className="mt-3 font-display text-4xl tracking-[0.05em] text-emerald md:text-5xl">
+              Most Desired Drapes
+            </h2>
+          </div>
           <div className="hidden shrink-0 gap-2 md:flex">
             <button
               type="button"
               aria-label="Scroll left"
               onClick={() => scrollBy(-1)}
-              className="flex h-10 w-10 items-center justify-center border border-charcoal/20"
+              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -41,7 +39,7 @@ export function TrendingCarousel() {
               type="button"
               aria-label="Scroll right"
               onClick={() => scrollBy(1)}
-              className="flex h-10 w-10 items-center justify-center border border-charcoal/20"
+              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -50,7 +48,7 @@ export function TrendingCarousel() {
 
         <div
           ref={scroller}
-          className="scrollbar-hide flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory"
+          className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
         >
           {products.map((product) => (
             <div key={product.id} className="w-[260px] shrink-0 snap-start md:w-[300px]">

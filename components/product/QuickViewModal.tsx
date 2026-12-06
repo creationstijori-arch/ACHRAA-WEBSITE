@@ -135,7 +135,7 @@ export function QuickViewModal() {
                   setColorOverride(null);
                   close();
                 }}
-                className="mt-6 inline-block text-[11px] tracking-[0.18em] uppercase text-burgundy"
+                className="mt-6 inline-block text-[11px] tracking-[0.18em] uppercase text-emerald"
               >
                 View product page
               </Link>

@@ -27,9 +27,9 @@ export function slugify(value: string): string {
 
 export const SITE = {
   name: "ACHRAA",
-  tagline: "The Art of Indian Elegance",
+  tagline: "An Eternal Legacy of Elegance",
   description:
-    "ACHRAA is a luxury Indian saree house offering premium Banarasi, Kanjivaram, bridal and contemporary silk sarees for women across India.",
+    "ACHRAA is a royal Indian luxury saree house celebrating Banarasi, Kanjivaram, bridal and heritage silk craftsmanship through an international editorial lens.",
   url: "https://www.achraa.com",
   locale: "en_IN",
   currency: "INR",
