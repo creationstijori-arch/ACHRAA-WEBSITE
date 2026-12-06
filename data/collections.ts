@@ -1,0 +1,78 @@
+import type { Collection } from "@/types";
+
+export const collections: Collection[] = [
+  {
+    slug: "banarasi-heritage",
+    name: "Banarasi Heritage",
+    tagline: "Gold-threaded legends from Varanasi",
+    description:
+      "Discover premium Banarasi silk sarees woven with antique zari, floral butis and timeless brocade motifs for weddings and festive celebrations across India.",
+    image: "/images/studio-plum.jpg",
+    featured: true,
+  },
+  {
+    slug: "bridal-dreams",
+    name: "Bridal Dreams",
+    tagline: "Ceremony-ready drapes of devotion",
+    description:
+      "Explore bridal sarees crafted for Indian weddings—rich silks, ornate borders and heirloom jewellery-ready styling for the modern bride.",
+    image: "/images/bridal-red.jpg",
+    featured: true,
+  },
+  {
+    slug: "royal-kanjivaram",
+    name: "Royal Kanjivaram",
+    tagline: "Temple borders. Pure South silk.",
+    description:
+      "Shop Kanjivaram silk sarees with temple borders, contrast pallus and luminous mulberry silk—ideal for wedding rituals and grand festive evenings.",
+    image: "/images/kanjivaram-yellow.jpg",
+    featured: true,
+  },
+  {
+    slug: "contemporary-elegance",
+    name: "Contemporary Elegance",
+    tagline: "Minimal silhouettes, modern colour stories",
+    description:
+      "A curated edit of contemporary luxury sarees in pastel silks, soft organza and refined drapes for cocktail evenings and elevated everyday wear.",
+    image: "/images/silk-lavender.jpg",
+    featured: true,
+  },
+  {
+    slug: "festive-collection",
+    name: "Festive Collection",
+    tagline: "Celebrate in colour and craft",
+    description:
+      "Festive sarees designed for Diwali, Navratri, Eid and family gatherings—lightweight sheen, vivid hues and occasion-ready detailing.",
+    image: "/images/silk-teal.jpg",
+    featured: true,
+  },
+  {
+    slug: "designer-sarees",
+    name: "Designer Sarees",
+    tagline: "Artisan couture for the modern woman",
+    description:
+      "Designer sarees that blend Indian craftsmanship with editorial fashion—statement pallus, couture embellishment and runway-inspired drapes.",
+    image: "/images/silk-pink.jpg",
+    featured: true,
+  },
+  {
+    slug: "new-arrivals",
+    name: "New Arrivals",
+    tagline: "Fresh weaves for the season",
+    description:
+      "Browse the latest luxury sarees at ACHRAA—new Banarasi, Kanjivaram, bridal and contemporary pieces curated for Indian fashion lovers.",
+    image: "/images/hero-blush.jpg",
+  },
+  {
+    slug: "signature",
+    name: "Signature Collection",
+    tagline: "The ACHRAA house codes",
+    description:
+      "Our signature saree collection captures the ACHRAA aesthetic—heritage weaves, modern photography and enduring Indian elegance.",
+    image: "/images/hero-red-gold.jpg",
+  },
+];
+
+export function getCollection(slug: string) {
+  return collections.find((collection) => collection.slug === slug);
+}

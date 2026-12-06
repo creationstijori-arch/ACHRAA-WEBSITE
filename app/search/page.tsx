@@ -1,0 +1,33 @@
+import { SiteShell } from "@/components/layout/SiteShell";
+import { ProductFilters } from "@/components/product/ProductFilters";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { searchProducts } from "@/data/products";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Search Sarees",
+  description: "Search ACHRAA for Banarasi, bridal, Kanjivaram and contemporary luxury sarees.",
+  path: "/search",
+});
+
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q = "" } = await searchParams;
+  const results = searchProducts(q);
+
+  return (
+    <SiteShell>
+      <div className="container-luxury py-10 md:py-14">
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
+        <ProductFilters
+          products={results}
+          title={q ? `Results for “${q}”` : "Search"}
+          subtitle="Find premium silk sarees by fabric, occasion, colour story or collection."
+        />
+      </div>
+    </SiteShell>
+  );
+}

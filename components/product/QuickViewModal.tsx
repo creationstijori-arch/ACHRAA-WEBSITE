@@ -1,0 +1,148 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useUiStore } from "@/store/ui-store";
+import { useCartStore } from "@/store/cart-store";
+import { formatINR } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
+import { useEffect, useState } from "react";
+
+export function QuickViewModal() {
+  const product = useUiStore((s) => s.quickViewProduct);
+  const close = useUiStore((s) => s.closeQuickView);
+  const addItem = useCartStore((s) => s.addItem);
+  const [colorOverride, setColorOverride] = useState<string | null>(null);
+  const color = colorOverride ?? product?.colors[0]?.name ?? "";
+
+  useEffect(() => {
+    if (!product) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [product, close]);
+
+  return (
+    <AnimatePresence>
+      {product ? (
+        <motion.div
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <button
+            type="button"
+            aria-label="Close quick view"
+            className="absolute inset-0 bg-charcoal/55"
+            onClick={() => {
+              setColorOverride(null);
+              close();
+            }}
+          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Quick view ${product.name}`}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-hidden bg-ivory md:grid-cols-2"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setColorOverride(null);
+                close();
+              }}
+              className="absolute right-4 top-4 z-10 text-charcoal"
+              aria-label="Close"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="relative min-h-[320px] bg-beige">
+              <Image
+                src={product.images[0]}
+                alt={product.name}
+                fill
+                className="object-cover"
+                sizes="(max-width:768px) 100vw, 50vw"
+              />
+            </div>
+            <div className="overflow-y-auto p-6 md:p-10">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-gold">
+                {product.fabric}
+              </p>
+              <h2 className="mt-2 font-display text-3xl">{product.name}</h2>
+              <p className="mt-3 text-lg">{formatINR(product.price)}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                {product.shortDescription}
+              </p>
+
+              <div className="mt-6">
+                <p className="text-[11px] tracking-[0.18em] uppercase text-muted">
+                  Colour — {color}
+                </p>
+                <div className="mt-3 flex gap-2">
+                  {product.colors.map((c) => (
+                    <button
+                      key={c.name}
+                      type="button"
+                      aria-label={c.name}
+                      onClick={() => setColorOverride(c.name)}
+                      className={`h-7 w-7 rounded-full border-2 ${
+                        color === c.name ? "border-charcoal" : "border-transparent"
+                      }`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  onClick={() => {
+                    addItem(product.id, color || product.colors[0].name);
+                    setColorOverride(null);
+                    close();
+                  }}
+                >
+                  Add to Bag
+                </Button>
+                <Button
+                  href={`/products/${product.slug}`}
+                  variant="secondary"
+                  onClick={() => {
+                    setColorOverride(null);
+                    close();
+                  }}
+                >
+                  Full Details
+                </Button>
+              </div>
+
+              <Link
+                href={`/products/${product.slug}`}
+                onClick={() => {
+                  setColorOverride(null);
+                  close();
+                }}
+                className="mt-6 inline-block text-[11px] tracking-[0.18em] uppercase text-burgundy"
+              >
+                View product page
+              </Link>
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
