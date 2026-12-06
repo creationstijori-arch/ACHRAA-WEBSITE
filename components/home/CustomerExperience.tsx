@@ -42,7 +42,14 @@ export function CustomerExperience() {
 
         <div className="mt-16">
           <p className="mb-6 text-center text-[11px] tracking-[0.28em] uppercase text-gold">
-            Instagram Atelier
+            <a
+              href="https://www.instagram.com/achraa.pvt.ltd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-maroon transition-colors"
+            >
+              Instagram Atelier
+            </a>
           </p>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-6">
             {gallery.map((src, index) => (

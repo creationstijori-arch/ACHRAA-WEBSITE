@@ -92,7 +92,7 @@ export function organizationJsonLd() {
       addressLocality: "Mumbai",
     },
     sameAs: [
-      "https://www.instagram.com/achraa",
+      "https://www.instagram.com/achraa.pvt.ltd/",
       "https://www.pinterest.com/achraa",
       "https://www.facebook.com/achraa",
     ],

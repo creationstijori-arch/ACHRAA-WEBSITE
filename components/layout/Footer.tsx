@@ -97,7 +97,7 @@ export function Footer() {
             ))}
           </ul>
           <div className="mt-8 flex items-center gap-4">
-            <a href="https://instagram.com" aria-label="Instagram" className="hover:text-gold">
+            <a href="https://www.instagram.com/achraa.pvt.ltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-gold">
               <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.5">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
