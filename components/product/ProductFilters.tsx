@@ -5,6 +5,7 @@ import type { Product } from "@/types";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { SlidersHorizontal, X } from "lucide-react";
 
 type SortKey = "popularity" | "newest" | "price-asc" | "price-desc";
@@ -50,6 +51,7 @@ export function ProductFilters({
   const [maxPrice, setMaxPrice] = useState(60000);
   const [open, setOpen] = useState(false);
   const dark = tone === "dark";
+  const { formatPrice } = useFormatPrice();
 
   const colors = useMemo(() => {
     const map = new Map<string, string>();
@@ -95,7 +97,7 @@ export function ProductFilters({
           className="mt-4 w-full accent-gold"
         />
         <p className={cn("mt-2 text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
-          Up to ₹{maxPrice.toLocaleString("en-IN")}
+          Up to {formatPrice(maxPrice)}
         </p>
       </div>
 

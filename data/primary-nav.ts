@@ -2,10 +2,12 @@ export const primaryNav = [
   { label: "New Arrivals", href: "/collections/new-arrivals" },
   { label: "Sarees", href: "/sarees" },
   { label: "Collections", href: "/collections" },
-  { label: "Heritage", href: "/about" },
   { label: "Bridal", href: "/collections/bridal-dreams" },
+  { label: "Heritage", href: "/about" },
+  { label: "Privilege", href: "/privilege" },
   { label: "About ACHRAA", href: "/about" },
 ] as const;
 
-export const primaryNavLeft = primaryNav.slice(0, 3);
-export const primaryNavRight = primaryNav.slice(3);
+/** Balanced desktop split — Privilege stays next to About ACHRAA without crowding. */
+export const primaryNavLeft = primaryNav.slice(0, 4);
+export const primaryNavRight = primaryNav.slice(4);

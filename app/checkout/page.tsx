@@ -9,7 +9,11 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/store/cart-store";
 import { getProductById } from "@/data/products";
-import { formatINR, INDIAN_STATES } from "@/lib/utils";
+import { INDIAN_STATES } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { useActiveRegion } from "@/store/region-store";
+import { getShippingQuoteINR } from "@/lib/commerce/shipping";
+import type { RegionCode } from "@/types/commerce";
 
 const schema = z.object({
   fullName: z.string().min(2, "Enter your full name"),
@@ -31,6 +35,9 @@ export default function CheckoutPage() {
   const subtotal = useCartStore((s) => s.subtotal());
   const clearCart = useCartStore((s) => s.clearCart);
   const [placed, setPlaced] = useState(false);
+  const { formatPrice, isIndicative, rateLabel } = useFormatPrice();
+  const region = useActiveRegion();
+  const shipping = getShippingQuoteINR(region.code as RegionCode, subtotal);
 
   const {
     register,
@@ -168,6 +175,9 @@ export default function CheckoutPage() {
 
             <aside className="h-fit border border-charcoal/10 bg-beige/30 p-6">
               <h2 className="font-display text-2xl">Order Summary</h2>
+              <p className="mt-2 text-xs tracking-[0.14em] uppercase text-gold">
+                {region.flag} {region.name} · {region.currency}
+              </p>
               <ul className="mt-5 space-y-4 text-sm">
                 {lines.map((line) =>
                   line ? (
@@ -175,17 +185,39 @@ export default function CheckoutPage() {
                       <span>
                         {line.product.name} × {line.quantity}
                       </span>
-                      <span>{formatINR(line.product.price * line.quantity)}</span>
+                      <span>{formatPrice(line.product.price * line.quantity)}</span>
                     </li>
                   ) : null,
                 )}
               </ul>
+              <div className="mt-4 flex justify-between text-sm text-muted">
+                <span>Shipping</span>
+                <span>
+                  {!shipping.supported
+                    ? "Unavailable"
+                    : shipping.chargeINR === 0
+                      ? "Complimentary"
+                      : formatPrice(shipping.chargeINR ?? 0)}
+                </span>
+              </div>
+              {shipping.customsNotice ? (
+                <p className="mt-3 text-xs leading-relaxed text-muted">{shipping.customsNotice}</p>
+              ) : null}
+              {isIndicative ? (
+                <p className="mt-3 text-xs text-burgundy">{rateLabel}</p>
+              ) : null}
               <div className="mt-6 flex justify-between border-t border-charcoal/10 pt-4">
                 <span>Grand total</span>
-                <span className="font-medium">{formatINR(subtotal)}</span>
+                <span className="font-medium">
+                  {formatPrice(subtotal + (shipping.supported ? shipping.chargeINR ?? 0 : 0))}
+                </span>
               </div>
-              <Button type="submit" className="mt-6 w-full">
-                Place Order
+              <Button
+                type="submit"
+                className="mt-6 w-full"
+                disabled={!shipping.supported}
+              >
+                {shipping.supported ? "Place Order" : "Shipping Unavailable"}
               </Button>
             </aside>
           </form>

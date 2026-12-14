@@ -6,9 +6,11 @@ import { Heart, Minus, Plus } from "lucide-react";
 import type { Product } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
-import { discountPercent, formatINR } from "@/lib/utils";
+import { discountPercent } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useCartStore } from "@/store/cart-store";
 import { useWishlistStore } from "@/store/wishlist-store";
+import { useActiveRegion } from "@/store/region-store";
 import { products } from "@/data/products";
 
 export function ProductDetails({ product }: { product: Product }) {
@@ -22,6 +24,8 @@ export function ProductDetails({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const wished = useWishlistStore((s) => s.has(product.id));
+  const { formatPrice, isIndicative, rateLabel } = useFormatPrice();
+  const region = useActiveRegion();
   const discount = discountPercent(product.price, product.originalPrice);
 
   const recommendations = useMemo(
@@ -83,12 +87,17 @@ export function ProductDetails({ product }: { product: Product }) {
           <p className="text-[11px] tracking-[0.22em] uppercase text-gold">{product.fabric}</p>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">{product.name}</h1>
           <div className="mt-4 flex items-center gap-3">
-            <p className="text-xl">{formatINR(product.price)}</p>
+            <p className="text-xl">{formatPrice(product.price)}</p>
             {product.originalPrice ? (
-              <p className="text-muted line-through">{formatINR(product.originalPrice)}</p>
+              <p className="text-muted line-through">{formatPrice(product.originalPrice)}</p>
             ) : null}
             {discount ? <p className="text-sm text-emerald">Save {discount}%</p> : null}
           </div>
+          {isIndicative ? (
+            <p className="mt-2 text-xs text-muted">
+              {region.name} · {rateLabel}
+            </p>
+          ) : null}
           <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
             {product.description}
           </p>
@@ -217,7 +226,7 @@ export function ProductDetails({ product }: { product: Product }) {
           className="w-full"
           onClick={() => addItem(product.id, color || product.colors[0].name, quantity)}
         >
-          Add to Bag · {formatINR(product.price)}
+          Add to Bag · {formatPrice(product.price)}
         </Button>
       </div>
     </div>

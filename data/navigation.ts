@@ -210,6 +210,7 @@ export const footerLinks = {
   ],
   help: [
     { label: "Shipping Policy", href: "/shipping" },
+    { label: "International Shopping", href: "/international-shopping" },
     { label: "Returns & Exchange", href: "/returns" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & Conditions", href: "/terms" },

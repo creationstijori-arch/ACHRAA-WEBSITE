@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useUiStore } from "@/store/ui-store";
 import { useCartStore } from "@/store/cart-store";
-import { formatINR } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { Button } from "@/components/ui/Button";
 import { useEffect, useState } from "react";
 
@@ -14,6 +14,7 @@ export function QuickViewModal() {
   const product = useUiStore((s) => s.quickViewProduct);
   const close = useUiStore((s) => s.closeQuickView);
   const addItem = useCartStore((s) => s.addItem);
+  const { formatPrice } = useFormatPrice();
   const [colorOverride, setColorOverride] = useState<string | null>(null);
   const color = colorOverride ?? product?.colors[0]?.name ?? "";
 
@@ -82,7 +83,7 @@ export function QuickViewModal() {
                 {product.fabric}
               </p>
               <h2 className="mt-2 font-display text-3xl">{product.name}</h2>
-              <p className="mt-3 text-lg">{formatINR(product.price)}</p>
+              <p className="mt-3 text-lg">{formatPrice(product.price)}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {product.shortDescription}
               </p>

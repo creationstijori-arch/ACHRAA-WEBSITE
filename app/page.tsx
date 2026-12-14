@@ -9,6 +9,7 @@ import { ShopByOccasion } from "@/components/home/ShopByOccasion";
 import { RoyalCampaign } from "@/components/home/RoyalCampaign";
 import { TrendingCarousel } from "@/components/home/TrendingCarousel";
 import { CustomerExperience } from "@/components/home/CustomerExperience";
+import { PrivilegePromo } from "@/components/membership/PrivilegePromo";
 import { Newsletter } from "@/components/home/Newsletter";
 import { createMetadata } from "@/lib/seo";
 
@@ -38,6 +39,7 @@ export default function HomePage() {
       <ShopByOccasion />
       <RoyalCampaign />
       <TrendingCarousel />
+      <PrivilegePromo />
       <CustomerExperience />
       <Newsletter />
     </SiteShell>

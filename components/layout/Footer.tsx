@@ -5,7 +5,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { footerLinks } from "@/data/navigation";
+import { privilegeFooterLinks } from "@/data/membership";
 import { Button } from "@/components/ui/Button";
+import { useActiveRegion } from "@/store/region-store";
+import { useUiStore } from "@/store/ui-store";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email address"),
@@ -20,12 +23,14 @@ export function Footer() {
     reset,
     formState: { errors, isSubmitSuccessful },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  const region = useActiveRegion();
+  const openSelector = useUiStore((s) => s.openRegionSelector);
 
   return (
     <footer className="relative mt-auto overflow-hidden bg-emerald text-ivory">
       <div className="jaali-pattern absolute inset-0 opacity-20" aria-hidden />
-      <div className="container-luxury relative grid gap-12 py-16 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
-        <div>
+      <div className="container-luxury relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="sm:col-span-2 xl:col-span-1">
           <p className="font-display text-3xl tracking-[0.28em] text-champagne">ACHRAA</p>
           <div className="ornament-rule mt-4 justify-start">
             <span className="ornament-diamond" />
@@ -76,9 +81,47 @@ export function Footer() {
             </ul>
           </div>
         ))}
+
+        <div>
+          <p className="text-[11px] tracking-[0.2em] uppercase text-gold">ACHRAA Privilege</p>
+          <ul className="mt-4 space-y-3 text-sm text-muted-on-dark">
+            {privilegeFooterLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-champagne">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-[11px] tracking-[0.2em] uppercase text-gold">International Shopping</p>
+          <ul className="mt-4 space-y-3 text-sm text-muted-on-dark">
+            <li>
+              Current Region: {region.flag} {region.name}
+            </li>
+            <li>Currency: {region.currency}</li>
+            <li>
+              <button type="button" onClick={openSelector} className="hover:text-champagne">
+                Change Region
+              </button>
+            </li>
+            <li>
+              <Link href="/international-shopping" className="hover:text-champagne">
+                International Shipping
+              </Link>
+            </li>
+            <li>
+              <Link href="/shipping" className="hover:text-champagne">
+                Delivery Information
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
       <div className="relative border-t border-gold/20 py-5 text-center text-xs text-muted-on-dark">
-        © {new Date().getFullYear()} ACHRAA. India / INR
+        © {new Date().getFullYear()} ACHRAA. {region.name} / {region.currency}
       </div>
     </footer>
   );

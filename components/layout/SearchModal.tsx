@@ -6,11 +6,12 @@ import { Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useUiStore } from "@/store/ui-store";
 import { searchProducts } from "@/data/products";
-import { formatINR } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 
 export function SearchModal() {
   const open = useUiStore((s) => s.isSearchOpen);
   const close = useUiStore((s) => s.closeSearch);
+  const { formatPrice } = useFormatPrice();
   const [query, setQuery] = useState("");
   const activeQuery = open ? query : "";
 
@@ -81,7 +82,7 @@ export function SearchModal() {
                     <p className="font-display text-xl">{product.name}</p>
                     <p className="mt-1 text-sm text-muted">{product.fabric}</p>
                   </div>
-                  <p className="text-sm">{formatINR(product.price)}</p>
+                  <p className="text-sm">{formatPrice(product.price)}</p>
                 </Link>
               ))}
             </div>

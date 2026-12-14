@@ -2,22 +2,27 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { announcement, navigation } from "@/data/navigation";
 import { primaryNavLeft, primaryNavRight } from "@/data/primary-nav";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { PrivilegeMegaMenu } from "@/components/membership/PrivilegeMegaMenu";
 import { useCartStore } from "@/store/cart-store";
 import { useUiStore } from "@/store/ui-store";
 import { useWishlistStore } from "@/store/wishlist-store";
+import { useActiveRegion } from "@/store/region-store";
 import { cn } from "@/lib/utils";
 
 export function Header({ transparent = false }: { transparent?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [privilegeOpen, setPrivilegeOpen] = useState(false);
   const openMenu = useUiStore((s) => s.openMenu);
   const openSearch = useUiStore((s) => s.openSearch);
+  const openRegionSelector = useUiStore((s) => s.openRegionSelector);
   const openCart = useCartStore((s) => s.openCart);
+  const activeRegion = useActiveRegion();
   const cartCount = useCartStore((s) => s.itemCount());
   const wishlistCount = useWishlistStore((s) => s.ids.length);
 
@@ -29,7 +34,13 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
     return () => window.removeEventListener("scroll", update);
   }, [transparent]);
 
-  const solid = !transparent || scrolled || Boolean(activeMenu);
+  const closePrivilege = () => setPrivilegeOpen(false);
+  const togglePrivilege = () => {
+    setActiveMenu(null);
+    setPrivilegeOpen((open) => !open);
+  };
+
+  const solid = !transparent || scrolled || Boolean(activeMenu) || privilegeOpen;
   const overlay = transparent && !solid;
   const lightChrome = solid && !transparent;
   const ink = lightChrome ? "text-emerald" : "text-champagne";
@@ -81,6 +92,14 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                 <button type="button" aria-label="Search" onClick={openSearch}>
                   <Search className="h-5 w-5" strokeWidth={1.4} />
                 </button>
+                <button
+                  type="button"
+                  className="text-[11px] tracking-[0.18em] uppercase"
+                  aria-label={`Shopping region ${activeRegion.name} ${activeRegion.currency}`}
+                  onClick={openRegionSelector}
+                >
+                  {activeRegion.currency}
+                </button>
               </div>
               <Link
                 href="/"
@@ -118,9 +137,10 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                 <button
                   type="button"
                   className={cn("text-[11px] tracking-[0.18em] uppercase", mutedInk)}
-                  aria-label="Currency India INR"
+                  aria-label={`Shopping region ${activeRegion.name} ${activeRegion.currency}`}
+                  onClick={openRegionSelector}
                 >
-                  INR
+                  {activeRegion.currency}
                 </button>
                 <button type="button" aria-label="Search" onClick={openSearch}>
                   <Search className="h-4 w-4" strokeWidth={1.4} />
@@ -140,6 +160,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                       mutedInk,
                     )}
                     onMouseEnter={() => {
+                      closePrivilege();
                       const match = navigation.find((n) => n.href === item.href || n.label === item.label);
                       setActiveMenu(match?.label ?? null);
                     }}
@@ -157,27 +178,56 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                   lightChrome ? "text-emerald" : "text-champagne",
                   overlay && "drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]",
                 )}
+                onClick={closePrivilege}
               >
                 ACHRAA
               </Link>
 
               <nav className="flex flex-1 items-center justify-start gap-6 pl-8">
-                {primaryNavRight.map((item) => (
-                  <Link
-                    key={item.href + item.label}
-                    href={item.href}
-                    className={cn(
-                      "text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
-                      mutedInk,
-                    )}
-                    onMouseEnter={() => {
-                      const match = navigation.find((n) => n.href === item.href || n.label === item.label);
-                      setActiveMenu(match?.label ?? null);
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {primaryNavRight.map((item) =>
+                  item.label === "Privilege" ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      aria-expanded={privilegeOpen}
+                      aria-haspopup="dialog"
+                      className={cn(
+                        "inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
+                        privilegeOpen ? "text-gold" : mutedInk,
+                      )}
+                      onClick={togglePrivilege}
+                      onMouseEnter={() => setActiveMenu(null)}
+                    >
+                      Privilege
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 transition-transform duration-300",
+                          privilegeOpen && "rotate-180",
+                        )}
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
+                    </button>
+                  ) : (
+                    <Link
+                      key={item.href + item.label}
+                      href={item.href}
+                      className={cn(
+                        "text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
+                        mutedInk,
+                      )}
+                      onMouseEnter={() => {
+                        closePrivilege();
+                        const match = navigation.find(
+                          (n) => n.href === item.href || n.label === item.label,
+                        );
+                        setActiveMenu(match?.label ?? null);
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  ),
+                )}
               </nav>
 
               <div className="flex min-w-[140px] items-center justify-end gap-5">
@@ -203,8 +253,12 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
               </div>
             </div>
 
-            <MegaMenu active={activeMenu} onClose={() => setActiveMenu(null)} />
+            <MegaMenu
+              active={privilegeOpen ? null : activeMenu}
+              onClose={() => setActiveMenu(null)}
+            />
           </div>
+          <PrivilegeMegaMenu open={privilegeOpen} onClose={closePrivilege} />
         </header>
       </div>
 

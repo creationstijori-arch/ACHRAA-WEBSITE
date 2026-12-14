@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Eye } from "lucide-react";
 import type { Product } from "@/types";
-import { discountPercent, formatINR, cn } from "@/lib/utils";
+import { discountPercent, cn } from "@/lib/utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { useUiStore } from "@/store/ui-store";
 
@@ -18,6 +19,7 @@ export function ProductCard({
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const hasWishlist = useWishlistStore((s) => s.has(product.id));
   const openQuickView = useUiStore((s) => s.openQuickView);
+  const { formatPrice } = useFormatPrice();
   const discount = discountPercent(product.price, product.originalPrice);
   const dark = tone === "dark";
 
@@ -99,10 +101,10 @@ export function ProductCard({
           </Link>
         </h3>
         <div className={cn("flex items-center gap-2 text-sm", dark ? "text-ivory/85" : "")}>
-          <span className="font-medium">{formatINR(product.price)}</span>
+          <span className="font-medium">{formatPrice(product.price)}</span>
           {product.originalPrice ? (
             <span className={cn("line-through", dark ? "text-muted-on-dark" : "text-muted")}>
-              {formatINR(product.originalPrice)}
+              {formatPrice(product.originalPrice)}
             </span>
           ) : null}
         </div>
