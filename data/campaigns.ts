@@ -1,15 +1,16 @@
 import type { Campaign, Testimonial } from "@/types";
+import { campaignImages, editorialImages } from "@/data/image-assets";
 
 export const heroCampaigns: Campaign[] = [
   {
     id: "indian-heritage",
     eyebrow: "01 — Campaign",
-    title: "THE ART OF INDIAN HERITAGE",
+    title: "THE ART OF\nINDIAN HERITAGE",
     subtitle: "An eternal expression of elegance.",
     ctaPrimary: { label: "Discover the Collection", href: "/collections/signature" },
     ctaSecondary: { label: "Explore Our Heritage", href: "/about" },
-    image: "/images/hero-red-gold.jpg",
-    mobileImage: "/images/hero-red-gold.jpg",
+    image: campaignImages.hero01,
+    mobileImage: campaignImages.hero01,
   },
   {
     id: "palace-night",
@@ -18,8 +19,8 @@ export const heroCampaigns: Campaign[] = [
     subtitle: "Heirloom silks for ceremonies lit by lanterns and devotion.",
     ctaPrimary: { label: "Shop Bridal", href: "/collections/bridal-dreams" },
     ctaSecondary: { label: "Wedding Edit", href: "/shop/occasion/wedding" },
-    image: "/images/hero-night.jpg",
-    mobileImage: "/images/bridal-red.jpg",
+    image: campaignImages.hero02,
+    mobileImage: campaignImages.bridal,
   },
   {
     id: "soft-courts",
@@ -31,8 +32,8 @@ export const heroCampaigns: Campaign[] = [
       href: "/collections/contemporary-elegance",
     },
     ctaSecondary: { label: "New Arrivals", href: "/collections/new-arrivals" },
-    image: "/images/hero-blush.jpg",
-    mobileImage: "/images/silk-pink.jpg",
+    image: campaignImages.hero03,
+    mobileImage: campaignImages.collectionNew,
   },
 ];
 
@@ -42,7 +43,7 @@ export const signatureCampaign = {
   subtitle:
     "Emerald courts, antique gold borders and ceremonial silks curated as living heirlooms.",
   href: "/collections/signature",
-  image: "/images/studio-plum.jpg",
+  image: campaignImages.signature,
 };
 
 export const royalCampaign = {
@@ -51,7 +52,7 @@ export const royalCampaign = {
   subtitle:
     "Wedding, bridal and festive sarees presented with cinematic architecture and antique gold light.",
   href: "/collections/bridal-dreams",
-  image: "/images/bridal-red.jpg",
+  image: campaignImages.bridal,
 };
 
 export const brandStory = {
@@ -62,25 +63,25 @@ export const brandStory = {
     "From the silk corridors of Kanchipuram to the zari ateliers of Varanasi, every piece carries the quiet authority of craft. We curate textiles the way a palace archives heirlooms: with light, space and storytelling.",
     "Whether you seek a bridal silk, a festive Banarasi or a contemporary heirloom for everyday elegance, ACHRAA is where heritage becomes modern luxury.",
   ],
-  image: "/images/loom.jpg",
-  secondaryImage: "/images/wedding-ivory.jpg",
+  image: campaignImages.brandStory,
+  secondaryImage: campaignImages.brandSecondary,
 };
 
 export const craftsmanshipStories = [
   {
     title: "The Loom as Architecture",
     text: "Each handloom is a palace of threads—warp and weft engineered for drape, sheen and lasting structure.",
-    image: "/images/loom.jpg",
+    image: editorialImages.craftLoom,
   },
   {
     title: "Zari, Light and Shadow",
     text: "Antique gold zari is composed to catch ceremonial light, echoing jharokha brilliance without excess.",
-    image: "/images/hero-red-gold.jpg",
+    image: editorialImages.craftZari,
   },
   {
     title: "Regional Weaving Traditions",
     text: "Banarasi, Kanjivaram, Chanderi and Bengal handloom stories are curated as distinct cultural dialects of silk.",
-    image: "/images/kanjivaram-yellow.jpg",
+    image: editorialImages.craftRegions,
   },
 ];
 
@@ -89,37 +90,37 @@ export const heritageCollections = [
     name: "Banarasi Heritage",
     tagline: "Brocade legends from Varanasi",
     href: "/collections/banarasi-heritage",
-    image: "/images/studio-plum.jpg",
+    image: campaignImages.heritageBanarasi,
   },
   {
     name: "Kanjivaram Royalty",
     tagline: "Temple borders. Pure South silk.",
     href: "/collections/royal-kanjivaram",
-    image: "/images/kanjivaram-yellow.jpg",
+    image: campaignImages.heritageKanjivaram,
   },
   {
     name: "Bengal Handloom",
     tagline: "Ivory ceremony and crimson poetry",
     href: "/shop/occasion/bridal",
-    image: "/images/wedding-ivory.jpg",
+    image: campaignImages.heritageBengal,
   },
   {
     name: "Jamdani Stories",
     tagline: "Airy motifs, whispered detail",
     href: "/collections/festive-collection",
-    image: "/images/silk-teal.jpg",
+    image: campaignImages.heritageJamdani,
   },
   {
     name: "Chanderi Elegance",
     tagline: "Translucent light for day rituals",
     href: "/shop/fabric/chanderi",
-    image: "/images/silk-lavender.jpg",
+    image: campaignImages.heritageChanderi,
   },
   {
     name: "Contemporary Heirlooms",
     tagline: "Modern courts. Enduring craft.",
     href: "/collections/contemporary-elegance",
-    image: "/images/silk-pink.jpg",
+    image: campaignImages.heritageContemporary,
   },
 ];
 

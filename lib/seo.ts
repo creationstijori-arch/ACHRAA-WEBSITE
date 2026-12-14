@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/utils";
 import type { Collection, Product } from "@/types";
 
-const defaultOgImage = `${SITE.url}/images/hero-red-gold.jpg`;
+const defaultOgImage = `${SITE.url}/images/campaign/hero-banarasi-palace-v2.jpg`;
 
 export function createMetadata({
   title,
@@ -82,7 +82,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: SITE.name,
     url: SITE.url,
-    logo: `${SITE.url}/images/hero-red-gold.jpg`,
+    logo: `${SITE.url}/images/campaign/hero-banarasi-palace-v2.jpg`,
     description: SITE.description,
     email: SITE.email,
     telephone: SITE.phone,

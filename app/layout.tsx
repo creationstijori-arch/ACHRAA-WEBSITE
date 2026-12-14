@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     title: `${SITE.name} | Royal Indian Luxury Sarees`,
     description: SITE.description,
     url: SITE.url,
-    images: [{ url: "/images/hero-red-gold.jpg", width: 1200, height: 1600 }],
+    images: [{ url: "/images/campaign/hero-banarasi-palace-v2.jpg", width: 2400, height: 1600 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} | Royal Indian Luxury Sarees`,
     description: SITE.description,
-    images: ["/images/hero-red-gold.jpg"],
+    images: ["/images/campaign/hero-banarasi-palace-v2.jpg"],
   },
   robots: {
     index: true,

@@ -53,6 +53,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Clip horizontal shutter travel without breaking ScrollTrigger pins on <main>.
+   (overflow on an ancestor of pin:true elements breaks position:fixed pins;
+    we use pinType:"transform" + body-level clip instead.) */
+html.cinematic-scroll,
+html.cinematic-scroll body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

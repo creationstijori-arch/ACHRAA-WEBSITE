@@ -1,4 +1,5 @@
 import type { Category, NavItem } from "@/types";
+import { campaignImages } from "@/data/image-assets";
 
 export const announcement =
   "Complimentary shipping across India on orders above ₹7,999 · Easy 7-day exchange";
@@ -11,12 +12,12 @@ export const navigation: NavItem[] = [
       {
         title: "Season Edit",
         href: "/collections/new-arrivals",
-        image: "/images/hero-blush.jpg",
+        image: campaignImages.navSeason,
       },
       {
         title: "Signature Silks",
         href: "/collections/signature",
-        image: "/images/hero-red-gold.jpg",
+        image: campaignImages.navSignature,
       },
     ],
   },
@@ -27,12 +28,12 @@ export const navigation: NavItem[] = [
       {
         title: "All Sarees",
         href: "/sarees",
-        image: "/images/silk-teal.jpg",
+        image: campaignImages.navSilk,
       },
       {
         title: "Silk Edit",
         href: "/collections/royal-kanjivaram",
-        image: "/images/kanjivaram-yellow.jpg",
+        image: campaignImages.heritageKanjivaram,
       },
     ],
   },
@@ -43,12 +44,12 @@ export const navigation: NavItem[] = [
       {
         title: "Wedding Guest",
         href: "/shop/occasion/wedding",
-        image: "/images/wedding-ivory.jpg",
+        image: campaignImages.navWedding,
       },
       {
         title: "Bridal Couture",
         href: "/collections/bridal-dreams",
-        image: "/images/bridal-red.jpg",
+        image: campaignImages.navBridal,
       },
     ],
   },
@@ -59,12 +60,12 @@ export const navigation: NavItem[] = [
       {
         title: "Bridal Dreams",
         href: "/collections/bridal-dreams",
-        image: "/images/hero-night.jpg",
+        image: campaignImages.navBridal,
       },
       {
         title: "Reception Ready",
         href: "/shop/occasion/special-occasion",
-        image: "/images/studio-plum.jpg",
+        image: campaignImages.navReception,
       },
     ],
   },
@@ -75,12 +76,12 @@ export const navigation: NavItem[] = [
       {
         title: "Banarasi Silk",
         href: "/collections/banarasi-heritage",
-        image: "/images/studio-plum.jpg",
+        image: campaignImages.heritageBanarasi,
       },
       {
         title: "Kanjivaram Silk",
         href: "/collections/royal-kanjivaram",
-        image: "/images/kanjivaram-yellow.jpg",
+        image: campaignImages.heritageKanjivaram,
       },
     ],
   },
@@ -91,12 +92,12 @@ export const navigation: NavItem[] = [
       {
         title: "Heritage Brocade",
         href: "/collections/banarasi-heritage",
-        image: "/images/studio-plum.jpg",
+        image: campaignImages.heritageBanarasi,
       },
       {
         title: "Festive Banarasi",
         href: "/collections/festive-collection",
-        image: "/images/silk-teal.jpg",
+        image: campaignImages.collectionFestive,
       },
     ],
   },
@@ -107,12 +108,12 @@ export const navigation: NavItem[] = [
       {
         title: "Designer Edit",
         href: "/collections/designer-sarees",
-        image: "/images/silk-pink.jpg",
+        image: campaignImages.collectionDesigner,
       },
       {
         title: "Contemporary",
         href: "/collections/contemporary-elegance",
-        image: "/images/silk-lavender.jpg",
+        image: campaignImages.heritageContemporary,
       },
     ],
   },
@@ -123,12 +124,12 @@ export const navigation: NavItem[] = [
       {
         title: "Festive Lights",
         href: "/collections/festive-collection",
-        image: "/images/silk-teal.jpg",
+        image: campaignImages.collectionFestive,
       },
       {
         title: "Party Wear",
         href: "/shop/occasion/party-wear",
-        image: "/images/everyday-coral.jpg",
+        image: campaignImages.heritageJamdani,
       },
     ],
   },
@@ -139,12 +140,12 @@ export const navigation: NavItem[] = [
       {
         title: "View All Collections",
         href: "/collections",
-        image: "/images/hero-red-gold.jpg",
+        image: campaignImages.collectionSignature,
       },
       {
         title: "Shop by Occasion",
         href: "/shop/occasion/wedding",
-        image: "/images/bridal-red.jpg",
+        image: campaignImages.bridal,
       },
     ],
   },
@@ -157,7 +158,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/wedding",
     description:
       "Wedding sarees for ceremonies, receptions and family celebrations—rich silks, gold detailing and occasion-ready drapes.",
-    image: "/images/wedding-ivory.jpg",
+    image: campaignImages.navWedding,
   },
   {
     slug: "festive",
@@ -165,7 +166,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/festive",
     description:
       "Festive sarees in luminous colours for Diwali, Navratri and family gatherings across India.",
-    image: "/images/silk-teal.jpg",
+    image: campaignImages.collectionFestive,
   },
   {
     slug: "party-wear",
@@ -173,7 +174,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/party-wear",
     description:
       "Party wear sarees with contemporary silhouettes, soft sheen and cocktail-ready elegance.",
-    image: "/images/silk-pink.jpg",
+    image: campaignImages.heritageContemporary,
   },
   {
     slug: "office-wear",
@@ -181,7 +182,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/office-wear",
     description:
       "Refined office wear sarees in breathable fabrics and polished neutrals for everyday professionalism.",
-    image: "/images/silk-lavender.jpg",
+    image: campaignImages.heritageChanderi,
   },
   {
     slug: "everyday-elegance",
@@ -189,7 +190,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/everyday-elegance",
     description:
       "Lightweight everyday sarees for modern Indian women who want comfort with quiet luxury.",
-    image: "/images/everyday-coral.jpg",
+    image: campaignImages.collectionNew,
   },
   {
     slug: "special-occasion",
@@ -197,7 +198,7 @@ export const occasions: Category[] = [
     href: "/shop/occasion/special-occasion",
     description:
       "Special occasion sarees for engagements, receptions and milestone celebrations.",
-    image: "/images/hero-night.jpg",
+    image: campaignImages.navReception,
   },
 ];
 
