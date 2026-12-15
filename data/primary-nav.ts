@@ -3,7 +3,7 @@ export const primaryNav = [
   { label: "Sarees", href: "/sarees" },
   { label: "Collections", href: "/collections" },
   { label: "Bridal", href: "/collections/bridal-dreams" },
-  { label: "Heritage", href: "/about" },
+  { label: "Heritage", href: "/heritage" },
   { label: "Privilege", href: "/privilege" },
   { label: "About ACHRAA", href: "/about" },
 ] as const;

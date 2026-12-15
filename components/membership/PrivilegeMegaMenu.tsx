@@ -244,7 +244,7 @@ export function PrivilegeMegaMenu({
           <motion.button
             type="button"
             aria-label="Close Privilege menu"
-            className="fixed inset-0 z-[55] bg-espresso/35"
+            className="fixed inset-x-0 bottom-0 top-[6.75rem] z-[55] bg-espresso/35 md:top-[7.25rem]"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

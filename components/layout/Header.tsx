@@ -82,7 +82,8 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
             />
           ) : null}
 
-          <div className="container-luxury relative">
+          {/* Keep primary nav above Privilege backdrop so About ACHRAA stays clickable */}
+          <div className="container-luxury relative z-[70]">
             {/* Mobile / tablet bar */}
             <div className={cn("grid h-16 grid-cols-[1fr_auto_1fr] items-center lg:hidden", ink)}>
               <div className="flex items-center gap-3">
@@ -213,7 +214,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                       key={item.href + item.label}
                       href={item.href}
                       className={cn(
-                        "text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
+                        "relative z-[70] text-[11px] tracking-[0.18em] uppercase transition hover:text-gold",
                         mutedInk,
                       )}
                       onMouseEnter={() => {
@@ -222,6 +223,10 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
                           (n) => n.href === item.href || n.label === item.label,
                         );
                         setActiveMenu(match?.label ?? null);
+                      }}
+                      onClick={() => {
+                        closePrivilege();
+                        setActiveMenu(null);
                       }}
                     >
                       {item.label}
