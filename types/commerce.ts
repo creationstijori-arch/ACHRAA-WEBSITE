@@ -7,7 +7,8 @@ export type CurrencyCode =
   | "AUD"
   | "SGD"
   | "SAR"
-  | "EUR";
+  | "EUR"
+  | "JPY";
 
 export type RegionCode =
   | "IN"
@@ -19,7 +20,11 @@ export type RegionCode =
   | "SG"
   | "SA"
   | "FR"
-  | "DE";
+  | "DE"
+  | "IT"
+  | "JP"
+  | "BR"
+  | "ZA";
 
 export interface CurrencyDefinition {
   code: CurrencyCode;

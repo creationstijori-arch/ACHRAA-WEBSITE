@@ -20,6 +20,7 @@ export const MOCK_EXCHANGE_RATES: ExchangeRateTable = {
     SGD: 0.0158,
     SAR: 0.045,
     EUR: 0.011,
+    JPY: 1.8,
   },
 };
 

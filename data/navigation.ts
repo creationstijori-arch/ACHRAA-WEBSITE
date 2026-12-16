@@ -221,5 +221,6 @@ export const footerLinks = {
     { label: "Bridal Collection", href: "/collections/bridal-dreams" },
     { label: "Banarasi Heritage", href: "/collections/banarasi-heritage" },
     { label: "All Sarees", href: "/sarees" },
+    { label: "Bulk Order", href: "/bulk-order" },
   ],
 };

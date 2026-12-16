@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { getMembershipTierById, privilegeProgramme } from "@/data/membership";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useActiveRegion } from "@/store/region-store";
+import { syncMembershipToServer } from "@/lib/bulk/sync-membership-client";
 import { useAuthStore } from "@/store/auth-store";
 import { useMembershipStore } from "@/store/membership-store";
 import type { MembershipTierId } from "@/types/membership";
@@ -74,6 +75,11 @@ function CheckoutContent() {
           onClick={() => {
             selectPlan(tier.id);
             activate(tier.id);
+            void syncMembershipToServer({
+              email,
+              status: "active",
+              tier: tier.id,
+            });
             router.push("/account");
           }}
         >

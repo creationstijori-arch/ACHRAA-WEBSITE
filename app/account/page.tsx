@@ -74,6 +74,20 @@ function AccountContent() {
           Signed in as {name} · {email}
         </p>
 
+        <section className="mt-10 border border-gold/30 bg-ivory p-6 md:p-8">
+          <p className="section-number">Bulk Orders</p>
+          <h2 className="mt-3 font-display text-3xl text-espresso">My Bulk Enquiries</h2>
+          <p className="mt-3 text-sm text-muted">
+            Track quotations, approve details and follow confirmed bulk orders.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/account/bulk">View Enquiries</Button>
+            <Button href="/bulk-order" variant="secondary">
+              New Bulk Enquiry
+            </Button>
+          </div>
+        </section>
+
         <section className="mt-10 border border-gold/30 bg-rose-gold/35 p-6 md:p-8">
           <p className="section-number">ACHRAA Privilege</p>
           {activeTier && membership.status === "active" ? (
