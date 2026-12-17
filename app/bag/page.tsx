@@ -7,21 +7,50 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/store/cart-store";
 import { getProductById } from "@/data/products";
-import { formatINR } from "@/lib/utils";
+import { useCartMerchandiseTotals } from "@/hooks/useCartMerchandiseTotals";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { useActiveRegion } from "@/store/region-store";
+import { formatShippingEstimate, getShippingQuoteINR } from "@/lib/commerce/shipping";
+import { getMembershipTierById } from "@/data/membership";
+import { useMembershipStore } from "@/store/membership-store";
+import type { RegionCode } from "@/types/commerce";
 import { Minus, Plus } from "lucide-react";
 
 export default function BagPage() {
-  const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
-  const subtotal = useCartStore((s) => s.subtotal());
-  const discount = useCartStore((s) => s.discount());
+  const { items, merchandiseSubtotalINR, catalogueDiscountINR } = useCartMerchandiseTotals();
+  const { formatPrice, formatMerchandisePrice, isIndicative, rateLabel } = useFormatPrice();
+  const region = useActiveRegion();
+  const membershipTier = useMembershipStore((s) => s.tier);
+  const membershipStatus = useMembershipStore((s) => s.status);
+  const vipFree =
+    membershipStatus === "active" &&
+    Boolean(membershipTier && getMembershipTierById(membershipTier)?.freeDeliveryEligible);
+
+  const shipping = getShippingQuoteINR(region.code as RegionCode, merchandiseSubtotalINR, {
+    vipFreeDeliveryEligible: vipFree,
+  });
+  const shippingLabel = !shipping.supported
+    ? "Unavailable"
+    : shipping.chargeINR === 0
+      ? "Complimentary"
+      : formatPrice(shipping.chargeINR ?? 0);
+  const deliveryLabel =
+    formatShippingEstimate(shipping.estimate) ?? (region.domestic ? "3–6 days" : "See checkout");
+  // Shipping is never multiplied — only merchandise uses the international rule.
+  const grandTotal =
+    merchandiseSubtotalINR + (shipping.supported ? (shipping.chargeINR ?? 0) : 0);
 
   return (
     <SiteShell>
       <div className="container-luxury py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shopping Bag" }]} />
         <h1 className="font-display text-4xl md:text-5xl">Shopping Bag</h1>
+        <p className="mt-2 text-xs tracking-[0.14em] uppercase text-gold">
+          {region.flag} {region.name} · {region.currency}
+          {!region.domestic ? " · International merchandise pricing" : ""}
+        </p>
 
         {items.length === 0 ? (
           <div className="mt-16 max-w-lg">
@@ -66,13 +95,14 @@ export default function BagPage() {
                             {product.fabric} · {item.color}
                           </p>
                         </div>
-                        <p>{formatINR(product.price * item.quantity)}</p>
+                        <p>{formatMerchandisePrice(product.price * item.quantity)}</p>
                       </div>
                       <div className="mt-4 flex items-center gap-4">
                         <div className="inline-flex items-center border border-charcoal/15">
                           <button
                             type="button"
                             className="px-3 py-2"
+                            aria-label="Decrease quantity"
                             onClick={() =>
                               updateQuantity(item.productId, item.color, item.quantity - 1)
                             }
@@ -83,6 +113,7 @@ export default function BagPage() {
                           <button
                             type="button"
                             className="px-3 py-2"
+                            aria-label="Increase quantity"
                             onClick={() =>
                               updateQuantity(item.productId, item.color, item.quantity + 1)
                             }
@@ -109,25 +140,38 @@ export default function BagPage() {
               <div className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted">Subtotal</span>
-                  <span>{formatINR(subtotal)}</span>
+                  <span>{formatPrice(merchandiseSubtotalINR)}</span>
                 </div>
-                {discount > 0 ? (
+                {catalogueDiscountINR > 0 ? (
                   <div className="flex justify-between text-emerald">
-                    <span>Discount</span>
-                    <span>-{formatINR(discount)}</span>
+                    <span>Catalogue savings</span>
+                    <span>-{formatPrice(catalogueDiscountINR)}</span>
                   </div>
                 ) : null}
                 <div className="flex justify-between text-muted">
-                  <span>Estimated delivery</span>
-                  <span>3–6 days</span>
+                  <span>Shipping</span>
+                  <span>{shippingLabel}</span>
                 </div>
+                <div className="flex justify-between text-muted">
+                  <span>Estimated delivery</span>
+                  <span className="max-w-[55%] text-right">{deliveryLabel}</span>
+                </div>
+                {shipping.customsNotice ? (
+                  <p className="text-xs leading-relaxed text-muted">{shipping.customsNotice}</p>
+                ) : null}
+                {isIndicative ? (
+                  <p className="text-xs text-burgundy">{rateLabel}</p>
+                ) : null}
                 <div className="flex justify-between border-t border-charcoal/10 pt-3 text-base">
                   <span>Grand total</span>
-                  <span className="font-medium">{formatINR(subtotal)}</span>
+                  <span className="font-medium">{formatPrice(grandTotal)}</span>
                 </div>
               </div>
-              <Button href="/checkout" className="mt-6 w-full">
-                Proceed to Checkout
+              <Button
+                href={shipping.supported ? "/checkout" : "/international-shopping"}
+                className="mt-6 w-full"
+              >
+                {shipping.supported ? "Proceed to Checkout" : "Shipping Unavailable"}
               </Button>
             </aside>
           </div>

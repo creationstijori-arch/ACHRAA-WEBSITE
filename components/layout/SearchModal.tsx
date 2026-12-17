@@ -11,7 +11,7 @@ import { useFormatPrice } from "@/hooks/useFormatPrice";
 export function SearchModal() {
   const open = useUiStore((s) => s.isSearchOpen);
   const close = useUiStore((s) => s.closeSearch);
-  const { formatPrice } = useFormatPrice();
+  const { formatMerchandisePrice } = useFormatPrice();
   const [query, setQuery] = useState("");
   const activeQuery = open ? query : "";
 
@@ -82,7 +82,7 @@ export function SearchModal() {
                     <p className="font-display text-xl">{product.name}</p>
                     <p className="mt-1 text-sm text-muted">{product.fabric}</p>
                   </div>
-                  <p className="text-sm">{formatPrice(product.price)}</p>
+                  <p className="text-sm">{formatMerchandisePrice(product.price)}</p>
                 </Link>
               ))}
             </div>

@@ -8,7 +8,10 @@ export type Fabric =
   | "Linen"
   | "Cotton Silk"
   | "Tissue Silk"
-  | "Raw Silk";
+  | "Raw Silk"
+  | "Begumpuri"
+  | "Jamdani"
+  | "Handloom";
 
 export type Occasion =
   | "Wedding"
@@ -27,7 +30,9 @@ export type CollectionSlug =
   | "festive-collection"
   | "designer-sarees"
   | "new-arrivals"
-  | "signature";
+  | "signature"
+  | "begumpuri-sarees"
+  | "jamdani";
 
 export interface ProductColor {
   name: string;

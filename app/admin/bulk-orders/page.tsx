@@ -270,6 +270,9 @@ export default function AdminBulkOrdersPage() {
             <h1 className="font-display text-3xl">Bulk Orders</h1>
           </div>
           <div className="flex flex-wrap gap-3">
+            <Link href="/admin/pricing" className="text-xs tracking-[0.16em] uppercase text-champagne/70">
+              International Pricing
+            </Link>
             <Link href="/bulk-order" className="text-xs tracking-[0.16em] uppercase text-champagne/70">
               Public Page
             </Link>

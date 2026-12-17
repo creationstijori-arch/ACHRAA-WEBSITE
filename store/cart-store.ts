@@ -71,11 +71,13 @@ export const useCartStore = create<CartState>()(
         })),
       clearCart: () => set({ items: [] }),
       itemCount: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
+      /** Catalogue INR subtotal only — use useCartMerchandiseTotals for selling prices. */
       subtotal: () =>
         get().items.reduce((sum, item) => {
           const product = getProductById(item.productId);
           return sum + (product?.price ?? 0) * item.quantity;
         }, 0),
+      /** Catalogue list-price savings in INR — scale via merchandise helpers for display. */
       discount: () =>
         get().items.reduce((sum, item) => {
           const product = getProductById(item.productId);

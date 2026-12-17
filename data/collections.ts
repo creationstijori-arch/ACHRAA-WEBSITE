@@ -57,6 +57,24 @@ export const collections: Collection[] = [
     featured: true,
   },
   {
+    slug: "begumpuri-sarees",
+    name: "Begumpuri Sarees",
+    tagline: "Checked handloom poetry from Bengal",
+    description:
+      "Discover Begumpuri sarees at ACHRAA—refined check patterns, geometric borders and traditional tassel finishing presented as distinct colourways for everyday elegance and festive gatherings.",
+    image: "/images/products/begumpuri/noir-ruby-01.jpg",
+    featured: true,
+  },
+  {
+    slug: "jamdani",
+    name: "Jamdani Sarees",
+    tagline: "The Art of Bengal's Timeless Handloom Poetry",
+    description:
+      "Discover Jamdani sarees at ACHRAA—delicate motifs, botanical pallus and soft colour stories presented for intimate celebrations and refined everyday elegance.",
+    image: campaignImages.heritageJamdani,
+    featured: true,
+  },
+  {
     slug: "new-arrivals",
     name: "New Arrivals",
     tagline: "Fresh weaves for the season",

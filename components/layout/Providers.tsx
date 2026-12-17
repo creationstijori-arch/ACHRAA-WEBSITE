@@ -3,6 +3,7 @@
 import { QuickViewModal } from "@/components/product/QuickViewModal";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchModal } from "@/components/layout/SearchModal";
+import { PricingSettingsHydrator } from "@/components/commerce/PricingSettingsHydrator";
 import { RegionSelector } from "@/components/commerce/RegionSelector";
 import { WelcomeRegionGate } from "@/components/commerce/WelcomeRegionGate";
 
@@ -13,6 +14,7 @@ import { WelcomeRegionGate } from "@/components/commerce/WelcomeRegionGate";
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <WelcomeRegionGate>
+      <PricingSettingsHydrator />
       {children}
       <CartDrawer />
       <QuickViewModal />

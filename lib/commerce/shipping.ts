@@ -1,5 +1,17 @@
 import { getRegion } from "@/data/regions";
-import type { RegionCode } from "@/types/commerce";
+import type { RegionCode, ShippingEstimate } from "@/types/commerce";
+
+export function formatShippingEstimate(estimate: ShippingEstimate | null | undefined) {
+  if (!estimate) return null;
+  if (estimate.minBusinessDays <= 0 && estimate.maxBusinessDays <= 0) {
+    return estimate.note || null;
+  }
+  const range =
+    estimate.minBusinessDays === estimate.maxBusinessDays
+      ? `${estimate.minBusinessDays} business days`
+      : `${estimate.minBusinessDays}–${estimate.maxBusinessDays} business days`;
+  return estimate.note ? `${range} · ${estimate.note}` : range;
+}
 
 export function getShippingQuoteINR(
   regionCode: RegionCode,

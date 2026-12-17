@@ -6,18 +6,17 @@ import { Minus, Plus, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCartStore } from "@/store/cart-store";
 import { getProductById } from "@/data/products";
+import { useCartMerchandiseTotals } from "@/hooks/useCartMerchandiseTotals";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { Button } from "@/components/ui/Button";
 
 export function CartDrawer() {
   const isOpen = useCartStore((s) => s.isOpen);
   const close = useCartStore((s) => s.closeCart);
-  const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
-  const subtotal = useCartStore((s) => s.subtotal());
-  const discount = useCartStore((s) => s.discount());
-  const { formatPrice } = useFormatPrice();
+  const { items, merchandiseSubtotalINR, catalogueDiscountINR } = useCartMerchandiseTotals();
+  const { formatPrice, formatMerchandisePrice } = useFormatPrice();
 
   return (
     <AnimatePresence>
@@ -128,7 +127,7 @@ export function CartDrawer() {
                               </button>
                             </div>
                             <p className="text-sm">
-                              {formatPrice(product.price * item.quantity)}
+                              {formatMerchandisePrice(product.price * item.quantity)}
                             </p>
                           </div>
                         </div>
@@ -144,12 +143,12 @@ export function CartDrawer() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted">Subtotal</span>
-                    <span>{formatPrice(subtotal)}</span>
+                    <span>{formatPrice(merchandiseSubtotalINR)}</span>
                   </div>
-                  {discount > 0 ? (
+                  {catalogueDiscountINR > 0 ? (
                     <div className="flex justify-between text-emerald">
                       <span>Savings</span>
-                      <span>-{formatPrice(discount)}</span>
+                      <span>-{formatPrice(catalogueDiscountINR)}</span>
                     </div>
                   ) : null}
                   <div className="flex justify-between text-xs text-muted">
@@ -158,7 +157,7 @@ export function CartDrawer() {
                   </div>
                   <div className="flex justify-between border-t border-charcoal/10 pt-3 text-base">
                     <span>Grand total</span>
-                    <span className="font-medium">{formatPrice(subtotal)}</span>
+                    <span className="font-medium">{formatPrice(merchandiseSubtotalINR)}</span>
                   </div>
                 </div>
                 <div className="mt-5 grid gap-3">

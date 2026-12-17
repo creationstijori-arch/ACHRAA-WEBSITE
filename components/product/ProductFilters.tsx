@@ -13,6 +13,9 @@ type SortKey = "popularity" | "newest" | "price-asc" | "price-desc";
 const fabrics = [
   "Banarasi Silk",
   "Kanjivaram Silk",
+  "Begumpuri",
+  "Jamdani",
+  "Handloom",
   "Chanderi",
   "Tussar Silk",
   "Organza",
@@ -51,7 +54,7 @@ export function ProductFilters({
   const [maxPrice, setMaxPrice] = useState(60000);
   const [open, setOpen] = useState(false);
   const dark = tone === "dark";
-  const { formatPrice } = useFormatPrice();
+  const { formatMerchandisePrice } = useFormatPrice();
 
   const colors = useMemo(() => {
     const map = new Map<string, string>();
@@ -97,7 +100,7 @@ export function ProductFilters({
           className="mt-4 w-full accent-gold"
         />
         <p className={cn("mt-2 text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
-          Up to {formatPrice(maxPrice)}
+          Up to {formatMerchandisePrice(maxPrice)}
         </p>
       </div>
 
@@ -222,11 +225,34 @@ export function ProductFilters({
 
       <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">{FilterPanel}</aside>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} tone={tone} />
-          ))}
-        </div>
+        {filtered.length === 0 ? (
+          <div
+            className={cn(
+              "flex min-h-[240px] flex-col items-center justify-center border border-dashed px-6 py-16 text-center",
+              dark ? "border-gold/25" : "border-espresso/15",
+            )}
+          >
+            <p
+              className={cn(
+                "font-display text-2xl tracking-[0.04em]",
+                dark ? "text-champagne" : "text-espresso",
+              )}
+            >
+              No sarees to display
+            </p>
+            <p className={cn("mt-3 max-w-md text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
+              {products.length === 0
+                ? "This collection is being curated. Please explore other ACHRAA weaves or return soon."
+                : "No pieces match the selected filters. Adjust colour, price or fabric to continue browsing."}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+            {filtered.map((product) => (
+              <ProductCard key={product.id} product={product} tone={tone} />
+            ))}
+          </div>
+        )}
       </div>
 
       {open ? (

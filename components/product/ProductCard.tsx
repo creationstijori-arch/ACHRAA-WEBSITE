@@ -19,7 +19,7 @@ export function ProductCard({
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const hasWishlist = useWishlistStore((s) => s.has(product.id));
   const openQuickView = useUiStore((s) => s.openQuickView);
-  const { formatPrice } = useFormatPrice();
+  const { formatMerchandisePrice } = useFormatPrice();
   const discount = discountPercent(product.price, product.originalPrice);
   const dark = tone === "dark";
 
@@ -101,10 +101,10 @@ export function ProductCard({
           </Link>
         </h3>
         <div className={cn("flex items-center gap-2 text-sm", dark ? "text-ivory/85" : "")}>
-          <span className="font-medium">{formatPrice(product.price)}</span>
+          <span className="font-medium">{formatMerchandisePrice(product.price)}</span>
           {product.originalPrice ? (
             <span className={cn("line-through", dark ? "text-muted-on-dark" : "text-muted")}>
-              {formatPrice(product.originalPrice)}
+              {formatMerchandisePrice(product.originalPrice)}
             </span>
           ) : null}
         </div>
