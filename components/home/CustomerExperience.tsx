@@ -1,13 +1,12 @@
 import Image from "next/image";
 import { brandHighlights, testimonials } from "@/data/campaigns";
 import { products } from "@/data/products";
-import { Reveal } from "@/components/ui/Reveal";
 
 export function CustomerExperience() {
   const gallery = products.slice(0, 6).map((p) => p.images[0]);
 
   return (
-    <section className="bg-ivory py-20 md:py-28">
+    <section className="bg-ivory section-y">
       <div className="container-luxury">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="section-number">09 — Atelier Voices</p>
@@ -20,17 +19,15 @@ export function CustomerExperience() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.06}>
-              <blockquote className="h-full border border-gold/30 bg-rose-gold/50 p-8">
-                <p className="font-display text-2xl leading-snug text-espresso">
-                  “{item.quote}”
-                </p>
-                <footer className="mt-6 text-sm text-muted">
-                  <span className="text-emerald">{item.name}</span> · {item.location}
-                </footer>
-              </blockquote>
-            </Reveal>
+          {testimonials.map((item) => (
+            <blockquote key={item.id} className="h-full border border-gold/30 bg-rose-gold/50 p-8">
+              <p className="font-display text-2xl leading-snug text-espresso">
+                “{item.quote}”
+              </p>
+              <footer className="mt-6 text-sm text-muted">
+                <span className="text-emerald">{item.name}</span> · {item.location}
+              </footer>
+            </blockquote>
           ))}
         </div>
 
@@ -49,7 +46,10 @@ export function CustomerExperience() {
           </p>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-6">
             {gallery.map((src, index) => (
-              <div key={src} className="relative aspect-square overflow-hidden editorial-rounded image-zoom">
+              <div
+                key={src}
+                className="relative aspect-square overflow-hidden editorial-rounded image-zoom bg-beige"
+              >
                 <Image
                   src={src}
                   alt={`ACHRAA fashion gallery image ${index + 1}`}

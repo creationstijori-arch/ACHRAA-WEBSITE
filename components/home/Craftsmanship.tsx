@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Craftsmanship() {
   return (
-    <section className="bg-ivory py-20 md:py-28 [background-image:linear-gradient(180deg,#F3EBE5_0%,#E8D5CE_100%)]">
+    <section className="bg-ivory section-y [background-image:linear-gradient(180deg,var(--ivory)_0%,var(--rose-gold)_100%)]">
       <div className="container-luxury">
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <p className="section-number">06 — The Art of Weaving</p>

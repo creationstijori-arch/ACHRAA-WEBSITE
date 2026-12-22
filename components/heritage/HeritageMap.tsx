@@ -2,12 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { textileCentres, type TextileCentre } from "@/data/heritage";
 import { cn } from "@/lib/utils";
 
 export function HeritageMap() {
-  const reduce = useReducedMotion();
   const [activeId, setActiveId] = useState(textileCentres[0]?.id ?? "santipur");
   const active: TextileCentre =
     textileCentres.find((centre) => centre.id === activeId) ?? textileCentres[0];
@@ -98,37 +96,31 @@ export function HeritageMap() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.article
-          key={active.id}
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="border border-gold/25 bg-beige/30 p-6 md:p-8"
-        >
-          <p className="text-[11px] tracking-[0.2em] uppercase text-gold">{active.region}</p>
-          <h3 className="mt-3 font-display text-3xl text-emerald md:text-4xl">{active.name}</h3>
-          <p className="mt-2 font-display text-lg italic text-burgundy">{active.craft}</p>
-          <div className="ornament-rule mt-5 justify-start">
-            <span className="ornament-diamond" />
-          </div>
-          <div className="relative mt-6 aspect-[4/3] overflow-hidden bg-beige">
-            <Image
-              src={active.image}
-              alt={active.craft}
-              fill
-              className="object-cover"
-              sizes="(max-width:1024px) 100vw, 40vw"
-            />
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">{active.summary}</p>
-          <p className="mt-4 text-sm leading-relaxed text-espresso/85 md:text-base">
-            <span className="tracking-[0.14em] uppercase text-gold text-[11px]">Signature · </span>
-            {active.characteristics}
-          </p>
-        </motion.article>
-      </AnimatePresence>
+      <article
+        key={active.id}
+        className="border border-gold/25 bg-beige/30 p-6 md:p-8"
+      >
+        <p className="text-[11px] tracking-[0.2em] uppercase text-gold">{active.region}</p>
+        <h3 className="mt-3 font-display text-3xl text-emerald md:text-4xl">{active.name}</h3>
+        <p className="mt-2 font-display text-lg italic text-burgundy">{active.craft}</p>
+        <div className="ornament-rule mt-5 justify-start">
+          <span className="ornament-diamond" />
+        </div>
+        <div className="relative mt-6 aspect-[4/3] overflow-hidden bg-beige">
+          <Image
+            src={active.image}
+            alt={active.craft}
+            fill
+            className="object-cover"
+            sizes="(max-width:1024px) 100vw, 40vw"
+          />
+        </div>
+        <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">{active.summary}</p>
+        <p className="mt-4 text-sm leading-relaxed text-espresso/85 md:text-base">
+          <span className="text-[11px] tracking-[0.14em] uppercase text-gold">Signature · </span>
+          {active.characteristics}
+        </p>
+      </article>
     </div>
   );
 }

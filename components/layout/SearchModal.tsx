@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useUiStore } from "@/store/ui-store";
 import { searchProducts } from "@/data/products";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
@@ -12,6 +12,7 @@ export function SearchModal() {
   const open = useUiStore((s) => s.isSearchOpen);
   const close = useUiStore((s) => s.closeSearch);
   const { formatMerchandisePrice } = useFormatPrice();
+  const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
   const activeQuery = open ? query : "";
 
@@ -34,10 +35,11 @@ export function SearchModal() {
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[75] bg-ivory"
-          initial={{ opacity: 0 }}
+          className="fixed inset-0 z-[75] overflow-y-auto bg-ivory"
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={reduce ? undefined : { opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="container-luxury py-8">
             <div className="flex items-center justify-between gap-4">

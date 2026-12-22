@@ -36,6 +36,7 @@ export default function AboutPage() {
               src={brandStory.image}
               alt="Silk loom craftsmanship at ACHRAA"
               fill
+              preload
               className="object-cover"
               sizes="(max-width:1024px) 100vw, 50vw"
             />

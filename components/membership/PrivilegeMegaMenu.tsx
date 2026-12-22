@@ -47,29 +47,24 @@ function megaBenefits(tier: MembershipTierConfig) {
 
 function PrivilegeMegaCard({
   tier,
-  index,
   onNavigate,
   compact = false,
 }: {
   tier: MembershipTierConfig;
-  index: number;
+  index?: number;
   onNavigate: () => void;
   compact?: boolean;
 }) {
-  const reduce = useReducedMotion();
   const { formatPrice, isIndicative, rateLabel } = useFormatPrice();
   const { join } = useJoinMembership();
   const theme = cardTheme[tier.theme];
   const benefits = megaBenefits(tier);
 
   return (
-    <motion.article
-      initial={reduce ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, delay: reduce ? 0 : 0.08 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+    <article
       className={cn(
-        "group flex h-full flex-col border p-5 transition duration-300 md:p-6",
-        "hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_12px_40px_rgba(45,27,20,0.12)]",
+        "group flex h-full flex-col border p-5 transition-colors duration-200 md:p-6",
+        "hover:border-gold",
         theme.shell,
         compact && "p-4",
       )}
@@ -117,7 +112,7 @@ function PrivilegeMegaCard({
           {tier.joinLabel}
         </Button>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -128,7 +123,6 @@ export function PrivilegeMegaMenuPanel({
   onClose: () => void;
   variant?: "desktop" | "mobile";
 }) {
-  const reduce = useReducedMotion();
   const titleId = useId();
   const isMobile = variant === "mobile";
 
@@ -165,12 +159,7 @@ export function PrivilegeMegaMenuPanel({
           </div>
         ) : null}
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-3xl text-center"
-        >
+        <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] tracking-[0.22em] uppercase text-gold">Privilege Programme</p>
           <h2
             id={titleId}
@@ -187,7 +176,7 @@ export function PrivilegeMegaMenuPanel({
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
             {MEGA_SUPPORTING}
           </p>
-        </motion.div>
+        </div>
 
         <div
           className={cn(

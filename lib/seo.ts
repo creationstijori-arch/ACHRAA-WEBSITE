@@ -21,7 +21,7 @@ export function createMetadata({
   const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     keywords: [
       "buy designer sarees online in India",

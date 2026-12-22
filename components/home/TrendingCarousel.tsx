@@ -12,12 +12,12 @@ export function TrendingCarousel() {
   const scrollBy = (direction: number) => {
     scroller.current?.scrollBy({
       left: direction * 320,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
   return (
-    <section className="bg-ivory py-20 text-espresso md:py-28">
+    <section className="bg-ivory section-y text-espresso">
       <div className="container-luxury">
         <div className="mb-10 flex items-end justify-between gap-4">
           <div>
@@ -31,7 +31,7 @@ export function TrendingCarousel() {
               type="button"
               aria-label="Scroll left"
               onClick={() => scrollBy(-1)}
-              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso"
+              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso transition-colors duration-200 hover:border-gold hover:text-gold"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -39,7 +39,7 @@ export function TrendingCarousel() {
               type="button"
               aria-label="Scroll right"
               onClick={() => scrollBy(1)}
-              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso"
+              className="flex h-10 w-10 items-center justify-center border border-gold/45 text-espresso transition-colors duration-200 hover:border-gold hover:text-gold"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -48,7 +48,7 @@ export function TrendingCarousel() {
 
         <div
           ref={scroller}
-          className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
+          className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2"
         >
           {products.map((product) => (
             <div key={product.id} className="w-[260px] shrink-0 snap-start md:w-[300px]">

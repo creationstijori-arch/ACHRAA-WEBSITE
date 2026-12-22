@@ -82,7 +82,7 @@ export const editorialNav: EditorialNavItem[] = [
     links: [
       { label: "Banarasi Sarees", href: "/collections/banarasi-heritage" },
       { label: "Kanjivaram Sarees", href: "/collections/royal-kanjivaram" },
-      { label: "Bengal Handloom", href: "/heritage" },
+      { label: "Bengal Handloom", href: "/collections/bengal-handloom" },
       { label: "Jamdani Sarees", href: "/collections/jamdani" },
       { label: "Other Regional Sarees", href: "/sarees" },
     ],

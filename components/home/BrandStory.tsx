@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 
 export function BrandStory() {
   return (
-    <section className="bg-ivory py-20 md:py-28">
+    <section className="bg-ivory section-y">
       <div className="container-luxury grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden bg-beige">

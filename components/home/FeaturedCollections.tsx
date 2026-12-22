@@ -8,7 +8,7 @@ export function FeaturedCollections() {
   const featured = collections.filter((c) => c.featured).slice(0, 6);
 
   return (
-    <section className="bg-ivory py-20 md:py-28">
+    <section className="bg-ivory section-y">
       <div className="container-luxury">
         <SectionHeading
           eyebrow="Featured Collections"

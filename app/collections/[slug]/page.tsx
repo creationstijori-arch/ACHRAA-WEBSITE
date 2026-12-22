@@ -46,15 +46,16 @@ export default async function CollectionPage({
           src={collection.image}
           alt={collection.name}
           fill
-          priority
+          preload
           className="z-0 object-cover"
+          style={collection.imagePosition ? { objectPosition: collection.imagePosition } : undefined}
           sizes="100vw"
         />
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-espresso/55 via-espresso/15 to-transparent" />
         <div className="absolute inset-0 z-[2] flex items-end">
           <div className="container-luxury pb-12 text-center md:pb-16">
             <p className="section-number">Collection</p>
-            <h1 className="mt-3 font-display text-4xl tracking-[0.06em] text-champagne md:text-6xl">
+            <h1 className="mt-3 font-display text-4xl uppercase tracking-[0.06em] text-champagne md:text-6xl">
               {collection.name}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-ivory/85 md:text-base">

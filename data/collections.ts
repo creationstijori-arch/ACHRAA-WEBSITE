@@ -10,6 +10,7 @@ export const collections: Collection[] = [
       "Discover premium Banarasi silk sarees woven with antique zari, floral butis and timeless brocade motifs for weddings and festive celebrations across India.",
     image: campaignImages.collectionBanarasi,
     featured: true,
+    fabrics: ["Banarasi Silk"],
   },
   {
     slug: "bridal-dreams",
@@ -28,6 +29,7 @@ export const collections: Collection[] = [
       "Shop Kanjivaram silk sarees with temple borders, contrast pallus and luminous mulberry silk—ideal for wedding rituals and grand festive evenings.",
     image: campaignImages.collectionKanjivaram,
     featured: true,
+    fabrics: ["Kanjivaram Silk"],
   },
   {
     slug: "contemporary-elegance",
@@ -57,6 +59,17 @@ export const collections: Collection[] = [
     featured: true,
   },
   {
+    slug: "bengal-handloom",
+    name: "Bengal Handloom",
+    tagline: "Woven poetry from the looms of Bengal",
+    description:
+      "Bengal's handloom tradition, gathered in one edit—the airy, hand-woven motifs of Jamdani and the crisp checks and geometric borders of Begumpuri. Sarees with a soft, breathable drape, made for refined everyday elegance and festive celebration.",
+    image: campaignImages.heritageBengal,
+    imagePosition: "center 12%",
+    featured: true,
+    fabrics: ["Begumpuri", "Jamdani"],
+  },
+  {
     slug: "begumpuri-sarees",
     name: "Begumpuri Sarees",
     tagline: "Checked handloom poetry from Bengal",
@@ -64,6 +77,7 @@ export const collections: Collection[] = [
       "Discover Begumpuri sarees at ACHRAA—refined check patterns, geometric borders and traditional tassel finishing presented as distinct colourways for everyday elegance and festive gatherings.",
     image: "/images/products/begumpuri/noir-ruby-01.jpg",
     featured: true,
+    fabrics: ["Begumpuri"],
   },
   {
     slug: "jamdani",
@@ -73,6 +87,7 @@ export const collections: Collection[] = [
       "Discover Jamdani sarees at ACHRAA—delicate motifs, botanical pallus and soft colour stories presented for intimate celebrations and refined everyday elegance.",
     image: campaignImages.heritageJamdani,
     featured: true,
+    fabrics: ["Jamdani"],
   },
   {
     slug: "new-arrivals",

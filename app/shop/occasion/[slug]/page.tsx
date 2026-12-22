@@ -60,7 +60,7 @@ export default async function OccasionPage({
             src={category.image}
             alt={occasion}
             fill
-            priority
+            preload
             className="object-cover"
             sizes="100vw"
           />

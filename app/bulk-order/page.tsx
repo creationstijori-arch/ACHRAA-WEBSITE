@@ -24,7 +24,7 @@ export default function BulkOrderPage() {
           src={campaignImages.signature}
           alt="ACHRAA bulk order atelier"
           fill
-          priority
+          preload
           className="object-cover opacity-55"
           sizes="100vw"
         />

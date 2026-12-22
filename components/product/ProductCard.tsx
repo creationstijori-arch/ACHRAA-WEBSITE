@@ -6,6 +6,7 @@ import { Heart, Eye } from "lucide-react";
 import type { Product } from "@/types";
 import { discountPercent, cn } from "@/lib/utils";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { useHydrated } from "@/hooks/useHydrated";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { useUiStore } from "@/store/ui-store";
 
@@ -16,8 +17,10 @@ export function ProductCard({
   product: Product;
   tone?: "light" | "dark";
 }) {
+  const hydrated = useHydrated();
   const toggleWishlist = useWishlistStore((s) => s.toggle);
-  const hasWishlist = useWishlistStore((s) => s.has(product.id));
+  const rawWishlist = useWishlistStore((s) => s.has(product.id));
+  const hasWishlist = hydrated && rawWishlist;
   const openQuickView = useUiStore((s) => s.openQuickView);
   const { formatMerchandisePrice } = useFormatPrice();
   const discount = discountPercent(product.price, product.originalPrice);
@@ -31,12 +34,12 @@ export function ProductCard({
           dark ? "editorial-rounded bg-warm-charcoal" : "bg-beige",
         )}
       >
-        <Link href={`/products/${product.slug}`} className="image-zoom block h-full">
+        <Link href={`/products/${product.slug}`} className="image-zoom relative block h-full">
           <Image
             src={product.images[0]}
             alt={`${product.name} — ${product.fabric} saree`}
             fill
-            sizes="(max-width:768px) 50vw, 33vw"
+            sizes="(max-width:768px) 50vw, (max-width:1440px) 33vw, 480px"
             className="object-cover"
           />
         </Link>
@@ -75,32 +78,35 @@ export function ProductCard({
 
         <Link
           href={`/products/${product.slug}`}
-          className="absolute inset-x-0 bottom-0 translate-y-full bg-espresso/95 py-3 text-center text-[11px] tracking-[0.2em] uppercase text-champagne transition duration-300 group-hover:translate-y-0"
+          className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-espresso/95 py-3 text-center text-[11px] font-medium tracking-[0.2em] uppercase text-champagne transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:hover)]:block"
         >
           View Product
         </Link>
       </div>
 
-      <div className="mt-4 space-y-2">
-        <p
-          className={cn(
-            "text-[10px] tracking-[0.2em] uppercase",
-            dark ? "text-gold" : "text-gold",
-          )}
-        >
+      <div className="mt-5 space-y-2">
+        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-gold">
           {product.fabric}
         </p>
         <h3
           className={cn(
-            "font-display text-xl leading-snug",
+            "font-display text-[1.3rem] leading-snug tracking-[0.01em]",
             dark ? "text-champagne" : "text-espresso",
           )}
         >
-          <Link href={`/products/${product.slug}`} className="hover:text-gold">
+          <Link
+            href={`/products/${product.slug}`}
+            className="transition-colors duration-200 hover:text-gold"
+          >
             {product.name}
           </Link>
         </h3>
-        <div className={cn("flex items-center gap-2 text-sm", dark ? "text-ivory/85" : "")}>
+        <div
+          className={cn(
+            "flex items-center gap-2 text-sm tabular-nums",
+            dark ? "text-ivory/85" : "",
+          )}
+        >
           <span className="font-medium">{formatMerchandisePrice(product.price)}</span>
           {product.originalPrice ? (
             <span className={cn("line-through", dark ? "text-muted-on-dark" : "text-muted")}>

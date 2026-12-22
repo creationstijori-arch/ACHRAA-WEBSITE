@@ -59,26 +59,29 @@ export const useRegionStore = create<RegionState>()(
           hasConfirmedRegion: stored.hasConfirmedRegion === true,
         };
       },
-      onRehydrateStorage: () => (state, error) => {
+      onRehydrateStorage: () => (_state, error) => {
         if (error) {
           console.warn("[achraa-region] rehydration failed", error);
         }
-        // Always release the entry gate resolver — never leave visitors on a blank shell.
-        useRegionStore.getState().setHasHydrated(true);
+        // Defer past React's synchronous hydrateRoot pass so SSR and initial
+        // client render match 100%, then unlock region state immediately.
+        if (typeof window !== "undefined") {
+          window.setTimeout(() => {
+            useRegionStore.setState({ hasHydrated: true });
+          }, 0);
+        }
       },
     },
   ),
 );
 
-// Safety: if persist never finishes (private mode quirks), unblock after a short wait.
+// Safety: if persist never finishes (private mode quirks), unblock promptly.
 if (typeof window !== "undefined") {
-  queueMicrotask(() => {
-    window.setTimeout(() => {
-      if (!useRegionStore.getState().hasHydrated) {
-        useRegionStore.getState().setHasHydrated(true);
-      }
-    }, 800);
-  });
+  window.setTimeout(() => {
+    if (!useRegionStore.getState().hasHydrated) {
+      useRegionStore.setState({ hasHydrated: true });
+    }
+  }, 150);
 }
 
 export function useActiveRegion() {

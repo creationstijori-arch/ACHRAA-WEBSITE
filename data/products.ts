@@ -1,4 +1,5 @@
-import type { Product } from "@/types";
+import type { Fabric, Product } from "@/types";
+import { getCollection } from "@/data/collections";
 
 /**
  * Active customer-facing catalogue.
@@ -590,7 +591,10 @@ export function getProductById(id: string) {
 }
 
 export function getProductsByCollection(slug: string) {
-  return products.filter((product) => product.collection === slug);
+  const fabrics: readonly Fabric[] = getCollection(slug)?.fabrics ?? [];
+  return products.filter(
+    (product) => product.collection === slug || fabrics.includes(product.fabric),
+  );
 }
 
 export function getFeaturedProducts() {

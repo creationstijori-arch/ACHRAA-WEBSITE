@@ -101,13 +101,13 @@ export const heritageCollections = [
   {
     name: "Bengal Handloom",
     tagline: "Ivory ceremony and crimson poetry",
-    href: "/shop/occasion/bridal",
+    href: "/collections/bengal-handloom",
     image: campaignImages.heritageBengal,
   },
   {
     name: "Jamdani Stories",
     tagline: "Airy motifs, whispered detail",
-    href: "/collections/festive-collection",
+    href: "/collections/jamdani",
     image: campaignImages.heritageJamdani,
   },
   {

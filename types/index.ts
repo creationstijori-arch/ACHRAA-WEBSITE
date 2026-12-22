@@ -32,6 +32,7 @@ export type CollectionSlug =
   | "new-arrivals"
   | "signature"
   | "begumpuri-sarees"
+  | "bengal-handloom"
   | "jamdani";
 
 export interface ProductColor {
@@ -70,7 +71,11 @@ export interface Collection {
   tagline: string;
   description: string;
   image: string;
+  /** CSS `object-position` for the collection banner crop. */
+  imagePosition?: string;
   featured?: boolean;
+  /** Products woven in these fabrics also belong here, in addition to their primary `collection`. */
+  fabrics?: Fabric[];
 }
 
 export interface Category {

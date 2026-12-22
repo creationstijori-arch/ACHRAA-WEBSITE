@@ -35,7 +35,7 @@ export function HeritageExperience() {
           src={heritageHero.image}
           alt={heritageHero.imageAlt}
           fill
-          priority
+          preload
           className="object-cover"
           sizes="100vw"
         />

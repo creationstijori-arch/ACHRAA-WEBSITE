@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useUiStore } from "@/store/ui-store";
 import { useCartStore } from "@/store/cart-store";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
@@ -15,6 +15,7 @@ export function QuickViewModal() {
   const close = useUiStore((s) => s.closeQuickView);
   const addItem = useCartStore((s) => s.addItem);
   const { formatMerchandisePrice } = useFormatPrice();
+  const reduce = useReducedMotion();
   const [colorOverride, setColorOverride] = useState<string | null>(null);
   const color = colorOverride ?? product?.colors[0]?.name ?? "";
 
@@ -36,9 +37,10 @@ export function QuickViewModal() {
       {product ? (
         <motion.div
           className="fixed inset-0 z-[80] flex items-center justify-center p-4"
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={reduce ? undefined : { opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
         >
           <button
             type="button"
@@ -53,9 +55,10 @@ export function QuickViewModal() {
             role="dialog"
             aria-modal="true"
             aria-label={`Quick view ${product.name}`}
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
+            exit={reduce ? undefined : { opacity: 0, y: 6 }}
+            transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="relative grid max-h-[90vh] w-full max-w-4xl overflow-hidden bg-ivory md:grid-cols-2"
           >
             <button

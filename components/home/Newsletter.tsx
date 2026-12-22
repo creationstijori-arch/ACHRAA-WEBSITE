@@ -20,7 +20,7 @@ export function Newsletter() {
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   return (
-    <section className="bg-emerald py-20 text-ivory md:py-24">
+    <section className="bg-emerald section-y text-ivory">
       <div className="container-narrow text-center">
         <p className="section-number text-champagne">10 — Private List</p>
         <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-champagne md:text-5xl">

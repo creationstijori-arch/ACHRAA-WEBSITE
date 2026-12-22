@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCartStore } from "@/store/cart-store";
 import { getProductById } from "@/data/products";
 import { useCartMerchandiseTotals } from "@/hooks/useCartMerchandiseTotals";
@@ -17,6 +17,7 @@ export function CartDrawer() {
   const removeItem = useCartStore((s) => s.removeItem);
   const { items, merchandiseSubtotalINR, catalogueDiscountINR } = useCartMerchandiseTotals();
   const { formatPrice, formatMerchandisePrice } = useFormatPrice();
+  const reduce = useReducedMotion();
 
   return (
     <AnimatePresence>
@@ -26,17 +27,18 @@ export function CartDrawer() {
             type="button"
             aria-label="Close bag"
             className="fixed inset-0 z-[80] bg-charcoal/45"
-            initial={{ opacity: 0 }}
+            initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={close}
           />
           <motion.aside
             className="fixed inset-y-0 right-0 z-[85] flex w-full max-w-md flex-col bg-ivory shadow-2xl"
-            initial={{ x: "100%" }}
+            initial={reduce ? false : { x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduce ? undefined : { x: "100%" }}
+            transition={{ type: "tween", duration: reduce ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between border-b border-charcoal/10 px-6 py-5">
               <h2 className="font-display text-2xl">Shopping Bag</h2>

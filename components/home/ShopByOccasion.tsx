@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { occasions } from "@/data/navigation";
-import { Reveal } from "@/components/ui/Reveal";
 
 const labels: Record<string, string> = {
   wedding: "Weddings",
@@ -21,7 +20,7 @@ export function ShopByOccasion() {
   ].filter(Boolean);
 
   return (
-    <section className="bg-burgundy py-20 text-ivory md:py-28">
+    <section className="bg-burgundy section-y text-ivory">
       <div className="container-luxury">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="section-number text-champagne">07 — Bridal & Occasion</p>
@@ -33,27 +32,25 @@ export function ShopByOccasion() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-5">
-          {items.map((occasion, index) =>
+          {items.map((occasion) =>
             occasion ? (
-              <Reveal key={occasion.slug} delay={index * 0.04}>
-                <Link href={occasion.href} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden editorial-rounded image-zoom">
-                    <Image
-                      src={occasion.image}
-                      alt={labels[occasion.slug] ?? occasion.name}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width:768px) 50vw, 20vw"
-                    />
-                    <div className="absolute inset-0 bg-espresso/35 transition group-hover:bg-espresso/15" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                      <h3 className="font-display text-xl text-champagne md:text-2xl">
-                        {labels[occasion.slug] ?? occasion.name}
-                      </h3>
-                    </div>
+              <Link key={occasion.slug} href={occasion.href} className="group block">
+                <div className="relative aspect-[3/4] overflow-hidden editorial-rounded image-zoom bg-espresso">
+                  <Image
+                    src={occasion.image}
+                    alt={labels[occasion.slug] ?? occasion.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:768px) 50vw, 20vw"
+                  />
+                  <div className="absolute inset-0 bg-espresso/35 transition-colors duration-300 group-hover:bg-espresso/15" />
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 min-[375px]:p-4 md:p-5">
+                    <h3 className="font-display text-lg leading-tight text-champagne min-[375px]:text-xl md:text-2xl">
+                      {labels[occasion.slug] ?? occasion.name}
+                    </h3>
                   </div>
-                </Link>
-              </Reveal>
+                </div>
+              </Link>
             ) : null,
           )}
         </div>

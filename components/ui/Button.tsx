@@ -35,7 +35,7 @@ export function Button({
   disabled,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 px-7 py-3 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300 disabled:opacity-50",
+    "inline-flex min-h-11 items-center justify-center gap-2 px-7 py-3 text-[11px] font-medium leading-none tracking-[0.24em] uppercase transition-[color,background-color,border-color] duration-[250ms] ease-out disabled:opacity-50",
     variants[variant],
     className,
   );

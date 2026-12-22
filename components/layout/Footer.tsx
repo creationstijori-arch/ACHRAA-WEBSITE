@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { footerLinks } from "@/data/navigation";
 import { privilegeFooterLinks } from "@/data/membership";
 import { Button } from "@/components/ui/Button";
+import { FooterSignature } from "@/components/layout/FooterSignature";
 import { useActiveRegion } from "@/store/region-store";
 import { useUiStore } from "@/store/ui-store";
 
@@ -123,6 +124,7 @@ export function Footer() {
       <div className="relative border-t border-gold/20 py-5 text-center text-xs text-muted-on-dark">
         © {new Date().getFullYear()} ACHRAA. {region.name} / {region.currency}
       </div>
+      <FooterSignature />
     </footer>
   );
 }

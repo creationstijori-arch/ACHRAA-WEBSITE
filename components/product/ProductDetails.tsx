@@ -19,6 +19,7 @@ import { galleryCaption, getProductStory } from "@/lib/product-story";
 import { formatShippingEstimate, getShippingQuoteINR } from "@/lib/commerce/shipping";
 import { merchandisePriceINR } from "@/lib/commerce/merchandise-pricing";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { useHydrated } from "@/hooks/useHydrated";
 import { useRecentlyViewed } from "@/hooks/useRecentlyViewed";
 import { useCartStore } from "@/store/cart-store";
 import { useWishlistStore } from "@/store/wishlist-store";
@@ -35,13 +36,14 @@ export function ProductDetails({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [postalCode, setPostalCode] = useState("");
   const [deliveryNote, setDeliveryNote] = useState("");
-  const [zoomed, setZoomed] = useState(false);
+  const hydrated = useHydrated();
   const reduce = useReducedMotion();
   const touchStartX = useRef<number | null>(null);
 
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
-  const wished = useWishlistStore((s) => s.has(product.id));
+  const rawWished = useWishlistStore((s) => s.has(product.id));
+  const wished = hydrated && rawWished;
   const { formatMerchandisePrice, isIndicative, rateLabel } = useFormatPrice();
   const region = useActiveRegion();
   const multiplier = useInternationalMultiplier();
@@ -168,28 +170,35 @@ export function ProductDetails({ product }: { product: Product }) {
           <button
             type="button"
             className="group relative block aspect-[3/4] w-full overflow-hidden bg-beige text-left touch-pan-y"
-            onMouseEnter={() => setZoomed(true)}
-            onMouseLeave={() => setZoomed(false)}
             onClick={() => setLightboxOpen(true)}
             onTouchStart={onGalleryTouchStart}
             onTouchEnd={onGalleryTouchEnd}
             aria-label="Open full-screen gallery"
           >
-            <Image
-              src={product.images[activeImage]}
-              alt={`${product.name} — ${galleryCaption(activeImage, product.images.length)}`}
-              fill
-              priority
-              className={cn(
-                "object-cover transition duration-700 ease-out",
-                zoomed ? "scale-125" : "scale-100",
-              )}
-              sizes="(max-width:1024px) 100vw, 55vw"
-            />
-            <span className="absolute bottom-4 left-4 rounded-sm bg-espresso/70 px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase text-champagne opacity-0 transition group-hover:opacity-100">
+            {product.images.map((image, index) => (
+              <Image
+                key={image}
+                src={image}
+                alt={
+                  index === activeImage
+                    ? `${product.name} — ${galleryCaption(index, product.images.length)}`
+                    : ""
+                }
+                aria-hidden={index !== activeImage}
+                fill
+                preload={index === 0}
+                loading={index === 0 ? undefined : "lazy"}
+                className={cn(
+                  "object-cover transition-[opacity,transform] duration-[400ms,600ms] ease-out md:group-hover:scale-[1.02]",
+                  index === activeImage ? "opacity-100" : "opacity-0",
+                )}
+                sizes="(max-width:1024px) 100vw, 55vw"
+              />
+            ))}
+            <span className="absolute bottom-4 left-4 rounded-sm bg-espresso/70 px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase text-champagne opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               {galleryCaption(activeImage, product.images.length)}
             </span>
-            <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center bg-ivory/90 text-espresso opacity-0 transition group-hover:opacity-100">
+            <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center bg-ivory/90 text-espresso opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <Expand className="h-4 w-4" strokeWidth={1.5} />
             </span>
           </button>
@@ -408,7 +417,7 @@ export function ProductDetails({ product }: { product: Product }) {
         </section>
       ) : null}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal/10 bg-ivory/95 p-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal/10 bg-ivory/[0.98] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <div className="flex gap-2">
           <Button className="flex-1" onClick={addToBag}>
             Add to Bag · {formatMerchandisePrice(product.price)}
@@ -458,9 +467,9 @@ export function ProductDetails({ product }: { product: Product }) {
               <motion.div
                 key={product.images[activeImage]}
                 className="relative mx-auto aspect-[3/4] w-full max-h-[78vh]"
-                initial={reduce ? false : { opacity: 0.4, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: reduce ? 0 : 0.35 }}
+                initial={reduce ? false : { opacity: 0.6 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Image
                   src={product.images[activeImage]}
@@ -468,7 +477,7 @@ export function ProductDetails({ product }: { product: Product }) {
                   fill
                   className="object-contain"
                   sizes="100vw"
-                  priority
+                  loading="eager"
                 />
               </motion.div>
             </div>
