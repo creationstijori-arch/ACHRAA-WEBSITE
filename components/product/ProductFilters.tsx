@@ -49,11 +49,13 @@ export function ProductFilters({
 }) {
   const [sort, setSort] = useState<SortKey>("popularity");
   const [fabric, setFabric] = useState<string[]>([]);
+  const [material, setMaterial] = useState<string[]>([]);
   const [occasion, setOccasion] = useState<string[]>([]);
   const [color, setColor] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(60000);
   const [open, setOpen] = useState(false);
   const dark = tone === "dark";
+  const curating = products.length === 0;
   const { formatMerchandisePrice } = useFormatPrice();
 
   const colors = useMemo(() => {
@@ -62,9 +64,16 @@ export function ProductFilters({
     return Array.from(map.entries());
   }, [products]);
 
+  const materials = useMemo(
+    () => Array.from(new Set(products.flatMap((p) => (p.material ? [p.material] : [])))),
+    [products],
+  );
+
   const filtered = useMemo(() => {
     let list = products.filter((p) => p.price <= maxPrice);
     if (fabric.length) list = list.filter((p) => fabric.includes(p.fabric));
+    if (material.length)
+      list = list.filter((p) => p.material !== undefined && material.includes(p.material));
     if (occasion.length)
       list = list.filter((p) => p.occasion.some((o) => occasion.includes(o)));
     if (color.length)
@@ -76,7 +85,7 @@ export function ProductFilters({
       if (sort === "price-desc") return b.price - a.price;
       return b.popularity - a.popularity;
     });
-  }, [products, fabric, occasion, color, maxPrice, sort]);
+  }, [products, fabric, material, occasion, color, maxPrice, sort]);
 
   const toggle = (
     value: string,
@@ -105,7 +114,7 @@ export function ProductFilters({
       </div>
 
       <div>
-        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Fabric</h3>
+        <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Weave</h3>
         <div className="mt-3 space-y-2">
           {fabrics.map((item) => (
             <label
@@ -123,6 +132,28 @@ export function ProductFilters({
           ))}
         </div>
       </div>
+
+      {materials.length ? (
+        <div>
+          <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Fabric</h3>
+          <div className="mt-3 space-y-2">
+            {materials.map((item) => (
+              <label
+                key={item}
+                className={cn("flex items-center gap-3 text-sm", dark ? "text-champagne" : "")}
+              >
+                <input
+                  type="checkbox"
+                  checked={material.includes(item)}
+                  onChange={() => toggle(item, material, setMaterial)}
+                  className="accent-gold"
+                />
+                {item}
+              </label>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div>
         <h3 className="text-[11px] tracking-[0.22em] uppercase text-gold">Occasion</h3>
@@ -182,11 +213,13 @@ export function ProductFilters({
               {subtitle}
             </p>
           ) : null}
-          <p className="mt-3 text-[11px] tracking-[0.18em] uppercase text-gold">
-            {filtered.length} pieces
-          </p>
+          {curating ? null : (
+            <p className="mt-3 text-[11px] tracking-[0.18em] uppercase text-gold">
+              {filtered.length} pieces
+            </p>
+          )}
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={cn("flex flex-wrap items-center gap-3", curating && "hidden")}>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -223,9 +256,28 @@ export function ProductFilters({
         </div>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
-        <aside className="hidden lg:block">{FilterPanel}</aside>
-        {filtered.length === 0 ? (
+      <div className={cn("grid gap-10", !curating && "lg:grid-cols-[220px_1fr]")}>
+        {curating ? null : <aside className="hidden lg:block">{FilterPanel}</aside>}
+        {curating ? (
+          <div
+            className={cn(
+              "flex min-h-[280px] flex-col items-center justify-center border px-6 py-16 text-center md:py-20",
+              dark ? "border-gold/25" : "border-gold/30",
+            )}
+          >
+            <p className="section-number">Coming Soon</p>
+            <p className={cn("mt-4 type-heading", dark ? "text-champagne" : "text-espresso")}>
+              This collection is being curated
+            </p>
+            <p className={cn("mt-3 max-w-md text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
+              New pieces are being selected for this edit. In the meantime, explore ACHRAA&apos;s
+              handloom sarees.
+            </p>
+            <Button href="/sarees" variant="secondary" className="mt-8">
+              Explore All Sarees
+            </Button>
+          </div>
+        ) : filtered.length === 0 ? (
           <div
             className={cn(
               "flex min-h-[240px] flex-col items-center justify-center border border-dashed px-6 py-16 text-center",
@@ -234,16 +286,15 @@ export function ProductFilters({
           >
             <p
               className={cn(
-                "font-display text-2xl tracking-[0.04em]",
+                "type-heading",
                 dark ? "text-champagne" : "text-espresso",
               )}
             >
               No sarees to display
             </p>
             <p className={cn("mt-3 max-w-md text-sm", dark ? "text-muted-on-dark" : "text-muted")}>
-              {products.length === 0
-                ? "This collection is being curated. Please explore other ACHRAA weaves or return soon."
-                : "No pieces match the selected filters. Adjust colour, price or fabric to continue browsing."}
+              No pieces match the selected filters. Adjust colour, price, weave or fabric to
+              continue browsing.
             </p>
           </div>
         ) : (
@@ -265,7 +316,7 @@ export function ProductFilters({
           />
           <div className="absolute inset-y-0 left-0 w-[86%] max-w-sm overflow-y-auto bg-espresso p-6 text-ivory">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-display text-2xl text-champagne">Filters</h2>
+              <h2 className="type-heading text-champagne">Filters</h2>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close">
                 <X className="h-5 w-5" />
               </button>

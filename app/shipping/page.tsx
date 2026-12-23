@@ -28,7 +28,7 @@ function Policy({ title, body }: { title: string; body: string[] }) {
   return (
     <div className="container-narrow py-10 md:py-14">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title }]} />
-      <h1 className="font-display text-4xl md:text-5xl">{title}</h1>
+      <h1 className="type-title">{title}</h1>
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted md:text-base">
         {body.map((paragraph) => (
           <p key={paragraph.slice(0, 24)}>{paragraph}</p>

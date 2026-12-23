@@ -17,6 +17,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree with a fine windowpane check across the body, geometric ruby border detailing, temple-motif pallu bands and knotted tassel finishing.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5100,
@@ -48,6 +49,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree featuring a golden check field, geometric border weave, horizontal pallu bands and knotted olive tassels.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5100,
@@ -79,6 +81,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree with rose-pink windowpane checks, geometric rose border, temple-motif pallu stripes and knotted ivory tassels.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5100,
@@ -110,6 +113,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree with golden-yellow checks on a teal ground, geometric border detailing, temple-motif pallu bands and knotted teal tassels.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5100,
@@ -141,6 +145,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree with a sand-beige body, magenta border bands, multicolor woven geometric accents and knotted tassel finishing.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5999,
@@ -172,6 +177,7 @@ export const products: Product[] = [
     craftsmanship:
       "Begumpuri saree with a sea-green body, sparse geometric accents, olive-gold border bands, striped pallu and knotted tassel finishing.",
     fabric: "Begumpuri",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "begumpuri-sarees",
     price: 5999,
@@ -203,6 +209,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a soft blush-pink ground, scattered floral motifs, botanical pallu design and subtle border detailing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 2200,
@@ -233,6 +240,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with an ivory ground, scattered champagne-gold motifs, a broad gold-patterned pallu, delicate gold border and traditional tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 3499,
@@ -263,6 +271,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a crimson ground, scattered traditional motifs, gold-toned border, multicolor floral pallu and traditional tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "jamdani",
     price: 5100,
@@ -293,6 +302,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a deep ruby-red ground, scattered gold motifs, gold-toned border, gold-and-ivory floral pallu and traditional tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "jamdani",
     price: 3799,
@@ -323,6 +333,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with an ivory ground, delicate scattered motifs, rose-pink border with sage-green accents, patterned pallu and traditional tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 3699,
@@ -354,6 +365,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a deep mocha ground, small ivory woven motifs, geometric ivory and gold-toned border detailing, an elaborate patterned pallu and traditional tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "jamdani",
     price: 9299,
@@ -384,6 +396,7 @@ export const products: Product[] = [
     craftsmanship:
       "Heritage saree with a deep midnight ground, small red and gold traditional motifs, antique-gold and red border detailing, an elaborate decorative pallu and dark tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "festive-collection",
     price: 6999,
@@ -418,6 +431,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with an ivory ground, small black floral motifs, a bold black border with fine parallel lines, traditional geometric and floral pallu detailing and decorative black tassels.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 7500,
@@ -452,6 +466,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a deep emerald ground, small floral motifs, fine silver-toned border, repeating bird motifs on the pallu with horizontal decorative bands and dark tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 4199,
@@ -486,6 +501,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a midnight black ground, scattered silver floral motifs, fine silver-toned border, large tree-inspired pallu motifs with geometric bands and black tassel finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "jamdani",
     price: 5799,
@@ -520,6 +536,7 @@ export const products: Product[] = [
     craftsmanship:
       "Saree with a mustard-gold ground, small scattered geometric motifs, a fine multi-line brown border, large floral vine pallu detailing and traditional finishing.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "festive-collection",
     price: 5999,
@@ -553,6 +570,7 @@ export const products: Product[] = [
     craftsmanship:
       "Jamdani saree with a light champagne-beige ground, small multicolored floral motifs in muted green, dusty rose and earthy tones, a fine muted dusty-rose border, and a botanical floral vine pallu.",
     fabric: "Jamdani",
+    material: "100% Pure Cotton",
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 4599,
@@ -620,6 +638,7 @@ export function searchProducts(query: string) {
     [
       product.name,
       product.fabric,
+      product.material ?? "",
       product.shortDescription,
       product.collection,
       ...product.occasion,

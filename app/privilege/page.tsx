@@ -25,7 +25,7 @@ export default function PrivilegePage() {
 
           <div className="mx-auto max-w-3xl text-center">
             <p className="section-number">Privilege Programme</p>
-            <h1 className="mt-4 font-display text-4xl tracking-[0.06em] text-emerald md:text-6xl">
+            <h1 className="mt-4 type-hero text-emerald">
               {privilegeProgramme.name}
             </h1>
             <p className="mt-4 font-display text-lg italic text-gold md:text-xl">
@@ -53,7 +53,7 @@ export default function PrivilegePage() {
             className="mx-auto mt-16 max-w-3xl border border-gold/25 bg-rose-gold/40 p-6 text-center md:p-10"
           >
             <p className="section-number">Reward Wallet</p>
-            <h2 className="mt-3 font-display text-3xl text-emerald md:text-4xl">
+            <h2 className="mt-3 type-title text-emerald">
               Points with lasting value
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
@@ -65,7 +65,7 @@ export default function PrivilegePage() {
           </div>
 
           <div id="faq" className="mx-auto mt-16 max-w-3xl">
-            <h2 className="text-center font-display text-3xl text-emerald md:text-4xl">
+            <h2 className="text-center type-title text-emerald">
               Membership FAQ
             </h2>
             <div className="ornament-rule mt-5">
@@ -74,7 +74,7 @@ export default function PrivilegePage() {
             <div className="mt-10 space-y-6">
               {privilegeProgramme.faqs.map((item) => (
                 <div key={item.question} className="border-b border-gold/20 pb-6">
-                  <h3 className="font-display text-2xl text-espresso">{item.question}</h3>
+                  <h3 className="text-base font-medium text-espresso md:text-lg">{item.question}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
                     {item.answer}
                   </p>

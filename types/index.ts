@@ -13,6 +13,9 @@ export type Fabric =
   | "Jamdani"
   | "Handloom";
 
+/** Verified fibre content. `Fabric` names the weave or textile tradition, not the fibre. */
+export type Material = "100% Pure Cotton";
+
 export type Occasion =
   | "Wedding"
   | "Bridal"
@@ -31,6 +34,7 @@ export type CollectionSlug =
   | "designer-sarees"
   | "new-arrivals"
   | "signature"
+  | "signature-silks"
   | "begumpuri-sarees"
   | "bengal-handloom"
   | "jamdani";
@@ -48,6 +52,8 @@ export interface Product {
   description: string;
   craftsmanship: string;
   fabric: Fabric;
+  /** Omit unless the fibre content has been supplied for this product. */
+  material?: Material;
   occasion: Occasion[];
   collection: CollectionSlug;
   price: number;

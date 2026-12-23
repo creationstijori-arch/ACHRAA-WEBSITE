@@ -15,7 +15,7 @@ export default function ReturnsPage() {
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Returns & Exchange" }]}
         />
-        <h1 className="font-display text-4xl md:text-5xl">Returns & Exchange</h1>
+        <h1 className="type-title">Returns & Exchange</h1>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             We offer an easy 7-day exchange on unused sarees returned with original tags and

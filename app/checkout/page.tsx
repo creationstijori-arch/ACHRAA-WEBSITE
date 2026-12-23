@@ -166,7 +166,7 @@ export default function CheckoutPage() {
       <SiteShell>
         <div className="container-narrow py-20 text-center">
           <p className="text-[11px] tracking-[0.24em] uppercase text-gold">Order received</p>
-          <h1 className="mt-4 font-display text-4xl md:text-5xl">Thank you for choosing ACHRAA</h1>
+          <h1 className="mt-4 type-title">Thank you for choosing ACHRAA</h1>
           <p className="mx-auto mt-4 max-w-lg text-muted">
             Order {placedOrder.id} was validated server-side and saved with a locked pricing
             snapshot ({placedOrder.pricing.formattedGrandTotal}). No live payment gateway charge
@@ -195,7 +195,7 @@ export default function CheckoutPage() {
             { label: "Checkout" },
           ]}
         />
-        <h1 className="font-display text-4xl md:text-5xl">Checkout</h1>
+        <h1 className="type-title">Checkout</h1>
         <p className="mt-3 text-sm text-muted">
           Shipping destination: {region.flag} {region.name} · Display currency {region.currency}
           {isIndicative ? ` · ${rateLabel}` : ""}
@@ -213,7 +213,7 @@ export default function CheckoutPage() {
           <form className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]" onSubmit={onPlaceOrder}>
             <div className="space-y-8">
               <section>
-                <h2 className="font-display text-2xl">Customer Information</h2>
+                <h2 className="type-heading">Customer Information</h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                   <Field label="Full name" error={errors.fullName?.message}>
                     <input
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
               </section>
 
               <section>
-                <h2 className="font-display text-2xl">Delivery Address</h2>
+                <h2 className="type-heading">Delivery Address</h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                   <Field label="Address" error={errors.address?.message} className="md:col-span-2">
                     <textarea
@@ -291,7 +291,7 @@ export default function CheckoutPage() {
               </section>
 
               <section>
-                <h2 className="font-display text-2xl">Payment Method</h2>
+                <h2 className="type-heading">Payment Method</h2>
                 <p className="mt-2 text-sm text-muted">
                   Methods shown are configured for {region.name}. Totals are recalculated on the
                   server before the order is accepted. No live payment gateway is connected.
@@ -311,7 +311,7 @@ export default function CheckoutPage() {
             </div>
 
             <aside className="h-fit border border-charcoal/10 bg-beige/30 p-6">
-              <h2 className="font-display text-2xl">Order Summary</h2>
+              <h2 className="type-heading">Order Summary</h2>
               <p className="mt-2 text-xs tracking-[0.14em] uppercase text-gold">
                 {region.flag} {region.name} · {region.currency}
               </p>

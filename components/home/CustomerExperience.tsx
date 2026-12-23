@@ -34,7 +34,7 @@ export function CustomerExperience() {
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {brandHighlights.map((item) => (
             <div key={item.title} className="border border-gold/20 p-6">
-              <h3 className="font-display text-2xl text-espresso">{item.title}</h3>
+              <h3 className="type-heading text-espresso">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
             </div>
           ))}

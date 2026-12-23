@@ -15,7 +15,7 @@ export default function FaqPage() {
     <SiteShell>
       <div className="container-narrow py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
-        <h1 className="font-display text-4xl md:text-5xl">Frequently Asked Questions</h1>
+        <h1 className="type-title">Frequently Asked Questions</h1>
         <p className="mt-4 text-muted">
           Helpful guidance for choosing premium Banarasi, bridal and festive sarees online.
         </p>

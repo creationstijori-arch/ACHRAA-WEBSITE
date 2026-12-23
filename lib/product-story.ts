@@ -23,7 +23,8 @@ export function getProductStory(product: Product) {
     lead: product.shortDescription,
     paragraphs: [product.description, product.craftsmanship].filter(Boolean),
     facts: [
-      { label: "Fabric composition", value: product.fabric },
+      product.material ? { label: "Fabric composition", value: product.material } : null,
+      { label: "Weave", value: product.fabric },
       { label: "Craftsmanship", value: product.craftsmanship },
       origin ? { label: "Regional tradition", value: origin } : null,
       { label: "Collection", value: product.collection.replace(/-/g, " ") },

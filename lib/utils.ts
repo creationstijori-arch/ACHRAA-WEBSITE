@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { Product } from "@/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -10,6 +11,11 @@ export { formatINR } from "@/lib/commerce/currency";
 export function discountPercent(price: number, originalPrice?: number): number | null {
   if (!originalPrice || originalPrice <= price) return null;
   return Math.round(((originalPrice - price) / originalPrice) * 100);
+}
+
+/** Weave and, when supplied, fibre content — e.g. "Jamdani · 100% Pure Cotton". */
+export function textileLabel(product: Pick<Product, "fabric" | "material">): string {
+  return product.material ? `${product.fabric} · ${product.material}` : product.fabric;
 }
 
 export function slugify(value: string): string {

@@ -15,6 +15,7 @@ import { getMembershipTierById } from "@/data/membership";
 import { useMembershipStore } from "@/store/membership-store";
 import type { RegionCode } from "@/types/commerce";
 import { Minus, Plus } from "lucide-react";
+import { textileLabel } from "@/lib/utils";
 
 export default function BagPage() {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
@@ -46,7 +47,7 @@ export default function BagPage() {
     <SiteShell>
       <div className="container-luxury py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shopping Bag" }]} />
-        <h1 className="font-display text-4xl md:text-5xl">Shopping Bag</h1>
+        <h1 className="type-title">Shopping Bag</h1>
         <p className="mt-2 text-xs tracking-[0.14em] uppercase text-gold">
           {region.flag} {region.name} · {region.currency}
           {!region.domestic ? " · International merchandise pricing" : ""}
@@ -54,7 +55,7 @@ export default function BagPage() {
 
         {items.length === 0 ? (
           <div className="mt-16 max-w-lg">
-            <p className="font-display text-3xl">Your bag awaits its first drape.</p>
+            <p className="type-heading">Your bag awaits its first drape.</p>
             <p className="mt-4 text-muted">
               Explore Banarasi heritage, bridal silks and contemporary elegance.
             </p>
@@ -87,12 +88,12 @@ export default function BagPage() {
                         <div>
                           <Link
                             href={`/products/${product.slug}`}
-                            className="font-display text-2xl hover:text-emerald"
+                            className="type-product text-base transition-colors hover:text-emerald"
                           >
                             {product.name}
                           </Link>
                           <p className="mt-1 text-sm text-muted">
-                            {product.fabric} · {item.color}
+                            {textileLabel(product)} · {item.color}
                           </p>
                         </div>
                         <p>{formatMerchandisePrice(product.price * item.quantity)}</p>
@@ -136,7 +137,7 @@ export default function BagPage() {
             </ul>
 
             <aside className="h-fit border border-charcoal/10 bg-beige/30 p-6">
-              <h2 className="font-display text-2xl">Order Summary</h2>
+              <h2 className="type-heading">Order Summary</h2>
               <div className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted">Subtotal</span>

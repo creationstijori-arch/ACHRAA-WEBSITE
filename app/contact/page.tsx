@@ -33,7 +33,7 @@ export default function ContactPage() {
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h1 className="font-display text-4xl md:text-5xl">Contact Us</h1>
+            <h1 className="type-title">Contact Us</h1>
             <p className="mt-4 max-w-md text-muted">
               Speak with our styling concierge for bridal edits, fabric guidance and festive
               wardrobe recommendations.

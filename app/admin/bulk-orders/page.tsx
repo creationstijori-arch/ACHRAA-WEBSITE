@@ -233,7 +233,7 @@ export default function AdminBulkOrdersPage() {
       <div className="flex min-h-screen items-center justify-center bg-espresso px-5 text-champagne">
         <div className="w-full max-w-md border border-gold/30 bg-[#1b1411] p-8">
           <p className="text-[11px] tracking-[0.28em] uppercase text-gold">ACHRAA Atelier</p>
-          <h1 className="mt-3 font-display text-4xl">Bulk Orders Admin</h1>
+          <h1 className="mt-3 type-title">Bulk Orders Admin</h1>
           <p className="mt-3 text-sm text-champagne/65">
             Protected workspace for enquiry review and quotations. Default prototype password:
             achraa-admin
@@ -267,7 +267,7 @@ export default function AdminBulkOrdersPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.24em] uppercase text-gold">Admin</p>
-            <h1 className="font-display text-3xl">Bulk Orders</h1>
+            <h1 className="type-title">Bulk Orders</h1>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/admin/pricing" className="text-xs tracking-[0.16em] uppercase text-champagne/70">
@@ -361,7 +361,7 @@ export default function AdminBulkOrdersPage() {
                     <p className="text-[11px] tracking-[0.2em] uppercase text-gold">
                       {selected.enquiry.id}
                     </p>
-                    <h2 className="mt-2 font-display text-3xl">{selected.enquiry.fullName}</h2>
+                    <h2 className="mt-2 text-2xl font-normal">{selected.enquiry.fullName}</h2>
                     <p className="mt-1 text-sm text-muted">
                       {selected.enquiry.email} · {selected.enquiry.phone}
                     </p>
@@ -412,7 +412,7 @@ export default function AdminBulkOrdersPage() {
               </section>
 
               <section className="border border-gold/30 bg-white/60 p-6">
-                <h3 className="font-display text-2xl">Internal Notes</h3>
+                <h3 className="type-heading">Internal Notes</h3>
                 <div className="mt-3 space-y-2">
                   {selected.notes.map((note) => (
                     <p key={note.id} className="border border-espresso/10 px-3 py-2 text-sm">
@@ -440,7 +440,7 @@ export default function AdminBulkOrdersPage() {
               </section>
 
               <section className="border border-gold/30 bg-white/60 p-6">
-                <h3 className="font-display text-2xl">Quotation Builder</h3>
+                <h3 className="type-heading">Quotation Builder</h3>
                 <div className="mt-4 space-y-4">
                   {quoteItems.map((item, index) => (
                     <div key={item.id} className="grid gap-2 border border-espresso/10 p-3 md:grid-cols-4">
@@ -607,7 +607,7 @@ export default function AdminBulkOrdersPage() {
               </section>
 
               <section className="border border-gold/30 bg-white/60 p-6">
-                <h3 className="font-display text-2xl">Payment & Order Conversion</h3>
+                <h3 className="type-heading">Payment & Order Conversion</h3>
                 <p className="mt-2 text-sm text-muted">
                   Payment is requested only after customer approval. No automatic charging.
                 </p>

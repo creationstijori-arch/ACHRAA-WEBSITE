@@ -31,7 +31,7 @@ export function MegaMenu({
           <div className="container-luxury grid gap-8 py-10 md:grid-cols-[1fr_1fr_1fr]">
             <div>
               <p className="section-number">{item.label}</p>
-              <h3 className="mt-3 font-display text-3xl text-champagne">Curated Worlds</h3>
+              <h3 className="mt-3 type-title text-champagne">Curated Worlds</h3>
               <div className="ornament-rule mt-5 justify-start">
                 <span className="ornament-diamond" />
               </div>

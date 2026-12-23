@@ -23,7 +23,7 @@ function EditorialPreview({
     <div className="flex h-full min-h-0 flex-col">
       <div className="mb-6 md:mb-8">
         <p className="text-[10px] tracking-[0.28em] uppercase opacity-60">{item.caption}</p>
-        <h3 className="mt-3 font-display text-2xl tracking-[0.08em] uppercase md:text-3xl">
+        <h3 className="mt-3 type-title">
           {item.label}
         </h3>
         <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{item.description}</p>
@@ -187,7 +187,7 @@ export function MobileNav() {
                         }}
                         onFocusCapture={() => setActiveId(item.id)}
                       >
-                        <div className="flex items-baseline gap-4 py-3 xl:gap-5 xl:py-3.5">
+                        <div className="flex items-baseline gap-4 py-3.5 xl:gap-5 xl:py-4">
                           <span
                             className={cn(
                               "shrink-0 text-[10px] tracking-[0.28em] uppercase transition-opacity duration-200 xl:text-[11px]",
@@ -201,7 +201,7 @@ export function MobileNav() {
                             onClick={close}
                             onFocus={() => setActiveId(item.id)}
                             className={cn(
-                              "group relative font-display text-[1.65rem] tracking-[0.08em] uppercase transition-colors duration-200 xl:text-3xl 2xl:text-4xl",
+                              "group relative text-[1.05rem] font-medium tracking-[0.22em] uppercase transition-colors duration-200 xl:text-[1.15rem] 2xl:text-[1.25rem]",
                               isActive ? "text-ivory" : "hover:text-ivory/90",
                             )}
                             aria-describedby="atelier-editorial-preview"
@@ -255,7 +255,7 @@ export function MobileNav() {
                               setExpandedId((current) => (current === item.id ? null : item.id))
                             }
                           >
-                            <span className="font-display text-2xl tracking-[0.08em] uppercase sm:text-3xl">
+                            <span className="text-[1.05rem] font-medium tracking-[0.2em] uppercase sm:text-lg">
                               {item.label}
                             </span>
                             <ChevronRight

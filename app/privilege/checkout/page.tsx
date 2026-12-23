@@ -29,7 +29,7 @@ function CheckoutContent() {
   if (!isLoggedIn) {
     return (
       <div className="mx-auto max-w-lg text-center">
-        <h1 className="font-display text-4xl text-emerald">Sign in required</h1>
+        <h1 className="type-title text-emerald">Sign in required</h1>
         <p className="mt-4 text-sm text-muted">
           Please sign in to continue with {tier.name} membership checkout.
         </p>
@@ -45,7 +45,7 @@ function CheckoutContent() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-4xl text-emerald md:text-5xl">Membership Checkout</h1>
+      <h1 className="type-title text-emerald">Membership Checkout</h1>
       <p className="mt-3 text-sm text-muted">
         Prototype checkout for {tier.name}. No real payment is processed and membership is not
         activated through a verified payment gateway.
@@ -53,7 +53,7 @@ function CheckoutContent() {
 
       <div className="mt-8 border border-gold/30 bg-rose-gold/35 p-6">
         <p className="text-[11px] tracking-[0.2em] uppercase text-gold">{tier.name}</p>
-        <p className="mt-3 font-display text-3xl text-espresso">
+        <p className="mt-3 text-[1.75rem] font-normal tabular-nums tracking-[0.01em] md:text-[2rem] text-espresso">
           {formatPrice(tier.monthlyPriceINR)}
           <span className="ml-2 text-sm tracking-[0.12em] uppercase text-muted">/ month</span>
         </p>

@@ -30,7 +30,7 @@ export default function InternationalShoppingPage() {
 
           <div className="mx-auto max-w-3xl text-center">
             <p className="section-number">International Atelier</p>
-            <h1 className="mt-4 font-display text-4xl tracking-[0.06em] text-emerald md:text-6xl">
+            <h1 className="mt-4 type-hero text-emerald">
               SHOP ACHRAA WORLDWIDE
             </h1>
             <div className="ornament-rule mt-6">
@@ -46,7 +46,7 @@ export default function InternationalShoppingPage() {
             <p className="text-[11px] tracking-[0.22em] uppercase text-gold">Current Region</p>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-display text-3xl text-espresso md:text-4xl">
+                <p className="text-2xl font-normal text-espresso md:text-[1.75rem]">
                   {region.flag} {region.name}
                 </p>
                 <p className="mt-2 text-sm text-muted">
@@ -99,7 +99,7 @@ export default function InternationalShoppingPage() {
           </div>
 
           <div className="mt-14">
-            <h2 className="text-center font-display text-3xl tracking-[0.05em] text-emerald md:text-4xl">
+            <h2 className="text-center type-title text-emerald">
               Supported Destinations
             </h2>
             <div className="ornament-rule mt-5">
@@ -115,7 +115,7 @@ export default function InternationalShoppingPage() {
                     onClick={() => setRegion(item.code as RegionCode)}
                     className="border border-gold/25 bg-white/40 p-5 text-left transition hover:border-gold/50 hover:bg-rose-gold/30"
                   >
-                    <p className="font-display text-2xl text-espresso">
+                    <p className="text-base font-medium text-espresso">
                       {item.flag} {item.name}
                     </p>
                     <p className="mt-2 text-xs tracking-[0.16em] uppercase text-gold">

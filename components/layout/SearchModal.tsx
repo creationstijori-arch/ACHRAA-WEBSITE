@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useUiStore } from "@/store/ui-store";
 import { searchProducts } from "@/data/products";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { textileLabel } from "@/lib/utils";
 
 export function SearchModal() {
   const open = useUiStore((s) => s.isSearchOpen);
@@ -81,8 +82,8 @@ export function SearchModal() {
                   className="flex items-center justify-between border-b border-charcoal/10 py-4 transition hover:text-emerald"
                 >
                   <div>
-                    <p className="font-display text-xl">{product.name}</p>
-                    <p className="mt-1 text-sm text-muted">{product.fabric}</p>
+                    <p className="type-product text-base">{product.name}</p>
+                    <p className="mt-1 text-sm text-muted">{textileLabel(product)}</p>
                   </div>
                   <p className="text-sm">{formatMerchandisePrice(product.price)}</p>
                 </Link>

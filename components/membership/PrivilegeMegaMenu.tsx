@@ -70,7 +70,7 @@ function PrivilegeMegaCard({
       )}
     >
       <p className={cn("text-[11px] tracking-[0.24em] uppercase", theme.title)}>{tier.name}</p>
-      <p className={cn("mt-3 font-display text-3xl tracking-[0.04em]", theme.price)}>
+      <p className={cn("mt-3 text-[1.75rem] font-normal tabular-nums tracking-[0.01em]", theme.price)}>
         {formatPrice(tier.monthlyPriceINR)}
         <span className={cn("ml-2 text-xs tracking-[0.14em] uppercase", theme.muted)}>/ month</span>
       </p>
@@ -163,7 +163,7 @@ export function PrivilegeMegaMenuPanel({
           <p className="text-[11px] tracking-[0.22em] uppercase text-gold">Privilege Programme</p>
           <h2
             id={titleId}
-            className="mt-3 font-display text-3xl tracking-[0.08em] text-emerald md:text-5xl"
+            className="mt-3 type-hero text-emerald"
           >
             THE ACHRAA PRIVILEGE
           </h2>

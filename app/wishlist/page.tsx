@@ -15,14 +15,14 @@ export default function WishlistPage() {
     <SiteShell>
       <div className="container-luxury py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Wishlist" }]} />
-        <h1 className="font-display text-4xl md:text-5xl">Wishlist</h1>
+        <h1 className="type-title">Wishlist</h1>
         <p className="mt-3 text-[11px] tracking-[0.18em] uppercase text-gold">
           {products.length} saved pieces
         </p>
 
         {products.length === 0 ? (
           <div className="mt-14 max-w-lg">
-            <p className="font-display text-3xl">No favourites yet</p>
+            <p className="type-heading">No favourites yet</p>
             <p className="mt-4 text-muted">
               Save bridal, Banarasi and contemporary silks to revisit later.
             </p>

@@ -32,6 +32,16 @@ export const collections: Collection[] = [
     fabrics: ["Kanjivaram Silk"],
   },
   {
+    slug: "signature-silks",
+    name: "Signature Silks",
+    tagline: "Lustre, zari and the quiet authority of silk",
+    description:
+      "ACHRAA's edit of silk sarees—Banarasi brocade, Kanjivaram temple borders, Tussar, tissue and raw silk—chosen for weddings, ceremonies and festive evenings.",
+    image: campaignImages.navSignature,
+    imagePosition: "center 18%",
+    fabrics: ["Banarasi Silk", "Kanjivaram Silk", "Tussar Silk", "Tissue Silk", "Raw Silk"],
+  },
+  {
     slug: "contemporary-elegance",
     name: "Contemporary Heirlooms",
     tagline: "Modern courts. Enduring craft.",
@@ -94,7 +104,7 @@ export const collections: Collection[] = [
     name: "New Arrivals",
     tagline: "Fresh weaves for the season",
     description:
-      "Browse the latest luxury sarees at ACHRAA—new Banarasi, Kanjivaram, bridal and contemporary pieces curated for Indian fashion lovers.",
+      "Browse the latest sarees at ACHRAA—newly arrived Jamdani and Begumpuri handloom pieces in pure cotton, curated for festive gatherings and refined everyday elegance.",
     image: campaignImages.collectionNew,
   },
   {

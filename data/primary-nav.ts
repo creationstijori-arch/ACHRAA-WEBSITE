@@ -58,13 +58,13 @@ export const editorialNav: EditorialNavItem[] = [
     label: "New Arrivals",
     href: "/collections/new-arrivals",
     description:
-      "Fresh weaves for the season—newly curated Banarasi, Kanjivaram and contemporary silks.",
+      "Fresh weaves for the season—newly curated Jamdani and Begumpuri handloom sarees in pure cotton.",
     image: campaignImages.collectionNew,
     imageAlt: "New season ACHRAA saree campaign",
     caption: "Season Edit",
     links: [
       { label: "Latest Arrivals", href: "/collections/new-arrivals" },
-      { label: "Signature Silks", href: "/collections/signature" },
+      { label: "Signature Silks", href: "/collections/signature-silks" },
       { label: "Festive Collection", href: "/collections/festive-collection" },
       { label: "Contemporary Heirlooms", href: "/collections/contemporary-elegance" },
     ],
@@ -93,7 +93,7 @@ export const editorialNav: EditorialNavItem[] = [
     label: "Collections",
     href: "/collections",
     description:
-      "Curated worlds of Indian silk—heritage, bridal, festive and contemporary house codes.",
+      "Curated worlds of Indian textiles—handloom, silk, bridal, festive and contemporary house codes.",
     image: campaignImages.collectionSignature,
     imageAlt: "Premium fashion campaign featuring an elegant handloom saree",
     caption: "The Royal Collection",
@@ -150,6 +150,8 @@ export const editorialNav: EditorialNavItem[] = [
       { label: "Prints & Motifs", href: "/heritage#pattern" },
       { label: "Traditional Borders", href: "/heritage#garad-korial" },
       { label: "History & Origins", href: "/heritage#silk-muslin" },
+      { label: "Textile Map of India", href: "/about/craftsmanship#textile-map" },
+      { label: "The ACHRAA Journal", href: "/journal" },
     ],
   },
   {
@@ -175,10 +177,10 @@ export const editorialNav: EditorialNavItem[] = [
     imageAlt: "Artisan weaving traditional Indian textiles",
     caption: "Our House",
     links: [
-      { label: "Our Story", href: "/about" },
-      { label: "Our Craftsmanship", href: "/heritage" },
-      { label: "Our Artisans", href: "/heritage#artisans" },
-      { label: "Our Philosophy", href: "/about" },
+      { label: "Our Story", href: "/about/story" },
+      { label: "Our Craftsmanship", href: "/about/craftsmanship" },
+      { label: "Our Artisans", href: "/about/artisans" },
+      { label: "Our Philosophy", href: "/about/philosophy" },
     ],
   },
 ];

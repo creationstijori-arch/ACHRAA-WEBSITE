@@ -156,7 +156,7 @@ export default function MyBulkEnquiriesPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="section-number">Account</p>
-            <h1 className="mt-2 font-display text-4xl text-emerald md:text-5xl">
+            <h1 className="mt-2 type-title text-emerald">
               My Bulk Enquiries
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted">
@@ -209,7 +209,7 @@ export default function MyBulkEnquiriesPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-[11px] tracking-[0.2em] uppercase text-gold">{enquiry.id}</p>
-                    <h2 className="mt-2 font-display text-3xl text-espresso">
+                    <h2 className="mt-2 type-heading text-espresso">
                       {BULK_STATUS_LABELS[enquiry.status]}
                     </h2>
                     <p className="mt-2 text-sm text-muted">

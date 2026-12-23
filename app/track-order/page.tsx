@@ -13,7 +13,7 @@ export default function TrackOrderPage() {
     <SiteShell>
       <div className="container-narrow py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Track Order" }]} />
-        <h1 className="font-display text-4xl md:text-5xl">Track Order</h1>
+        <h1 className="type-title">Track Order</h1>
         <p className="mt-4 text-muted">
           Enter your order reference to view a mock delivery status for this frontend phase.
         </p>

@@ -14,7 +14,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Product } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
-import { discountPercent } from "@/lib/utils";
+import { discountPercent, textileLabel } from "@/lib/utils";
 import { galleryCaption, getProductStory } from "@/lib/product-story";
 import { formatShippingEstimate, getShippingQuoteINR } from "@/lib/commerce/shipping";
 import { merchandisePriceINR } from "@/lib/commerce/merchandise-pricing";
@@ -230,8 +230,10 @@ export function ProductDetails({ product }: { product: Product }) {
         </div>
 
         <div>
-          <p className="text-[11px] tracking-[0.22em] uppercase text-gold">{product.fabric}</p>
-          <h1 className="mt-3 font-display text-4xl md:text-5xl">{product.name}</h1>
+          <p className="text-[11px] tracking-[0.22em] uppercase text-gold">{textileLabel(product)}</p>
+          <h1 className="mt-3 text-[1.625rem] leading-tight font-normal tracking-[0.01em] md:text-[2rem]">
+            {product.name}
+          </h1>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <p className="text-xl">{formatMerchandisePrice(product.price)}</p>
             {product.originalPrice ? (
@@ -347,7 +349,8 @@ export function ProductDetails({ product }: { product: Product }) {
               <ul className="mt-3 space-y-2 text-muted">
                 <li>Length: {product.length}</li>
                 <li>Blouse: {product.blouse}</li>
-                <li>Fabric: {product.fabric}</li>
+                <li>Weave: {product.fabric}</li>
+                {product.material ? <li>Fabric: {product.material}</li> : null}
                 <li>Category: {product.collection.replace(/-/g, " ")}</li>
                 <li>Occasions: {product.occasion.join(", ")}</li>
                 <li>Care: {product.care}</li>
@@ -398,7 +401,7 @@ export function ProductDetails({ product }: { product: Product }) {
       </section>
 
       <section className="mt-20">
-        <h2 className="font-display text-3xl">You May Also Like</h2>
+        <h2 className="type-heading">You May Also Like</h2>
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {recommendations.map((item) => (
             <ProductCard key={item.id} product={item} />
@@ -408,7 +411,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
       {recentlyViewed.length > 0 ? (
         <section className="mt-16 pb-24 md:pb-0">
-          <h2 className="font-display text-3xl">Recently Viewed</h2>
+          <h2 className="type-heading">Recently Viewed</h2>
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {recentlyViewed.map((item) => (
               <ProductCard key={item.id} product={item} />

@@ -96,10 +96,17 @@
     color: var(--espresso);
   }
 
+  /* Sans is the house voice; the editorial serif is opt-in via `.font-display`. */
   h1,
   h2,
   h3,
-  h4,
+  h4 {
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
   .font-display {
     font-family: var(--font-cormorant), Georgia, serif;
     font-weight: 500;
@@ -109,8 +116,6 @@
   }
 
   /* Large editorial headlines read finer at a lighter weight */
-  h1,
-  h2,
   h1.font-display,
   h2.font-display {
     font-weight: 400;
@@ -132,6 +137,37 @@
 
 @utility section-y {
   padding-block: clamp(5rem, 4rem + 4vw, 8rem);
+}
+
+/* Sans hierarchy for commerce, account and utility surfaces */
+@utility type-hero {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility type-title {
+  font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility type-heading {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility type-product {
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 
 .container-luxury {
@@ -200,9 +236,9 @@
 }
 
 .section-number {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -268,6 +304,33 @@
   opacity: 1;
   transform: none;
   transition: none;
+}
+
+@keyframes achraa-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.achraa-fade-in {
+  animation: achraa-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Image variant: a slow curtain-lift instead of movement, so tall imagery never shifts layout. */
+.achraa-reveal.achraa-reveal--image {
+  transform: none;
+  clip-path: inset(7% 0 0 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.achraa-reveal.achraa-reveal--image[data-visible="true"],
+.achraa-reveal.achraa-reveal--image[data-instant="true"] {
+  clip-path: inset(0 0 0 0);
 }
 
 /* ---------- Static Footer Brand Signature ---------- */
@@ -406,9 +469,11 @@
     transition-duration: 0.01ms !important;
   }
 
-  .achraa-reveal {
+  .achraa-reveal,
+  .achraa-reveal.achraa-reveal--image {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
 

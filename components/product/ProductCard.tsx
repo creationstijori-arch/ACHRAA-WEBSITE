@@ -86,11 +86,20 @@ export function ProductCard({
 
       <div className="mt-5 space-y-2">
         <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-gold">
-          {product.fabric}
+          <span className="whitespace-nowrap">
+            {product.fabric}
+            {product.material ? " ·" : null}
+          </span>
+          {product.material ? (
+            <>
+              {" "}
+              <span className="whitespace-nowrap">{product.material}</span>
+            </>
+          ) : null}
         </p>
         <h3
           className={cn(
-            "font-display text-[1.3rem] leading-snug tracking-[0.01em]",
+            "type-product text-[0.95rem] md:text-base",
             dark ? "text-champagne" : "text-espresso",
           )}
         >

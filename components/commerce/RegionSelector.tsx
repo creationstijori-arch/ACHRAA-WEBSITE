@@ -103,7 +103,7 @@ export function RegionSelector() {
                   </p>
                   <h2
                     id="region-selector-title"
-                    className="mt-2 font-display text-3xl tracking-[0.06em] text-emerald md:text-4xl"
+                    className="mt-2 type-title text-emerald"
                   >
                     SELECT YOUR SHOPPING REGION
                   </h2>
@@ -140,7 +140,7 @@ export function RegionSelector() {
 
             {pendingRegion ? (
               <div className="border-b border-gold/20 bg-rose-gold/35 px-6 py-5 md:px-8">
-                <p className="font-display text-2xl text-emerald">Confirm region change</p>
+                <p className="type-heading text-emerald">Confirm region change</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
                   Switching to {pendingRegion.flag} {pendingRegion.name} ({pendingRegion.currency})
                   will update displayed prices and shipping eligibility. Your cart (
@@ -195,7 +195,7 @@ export function RegionSelector() {
                             {region.flag}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block font-display text-xl text-espresso">
+                            <span className="block text-base font-medium text-espresso">
                               {region.name}
                             </span>
                             <span className="mt-1 block text-xs tracking-[0.14em] uppercase text-muted">

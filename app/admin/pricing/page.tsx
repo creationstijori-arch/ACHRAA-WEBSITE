@@ -134,7 +134,7 @@ export default function AdminPricingPage() {
       <div className="flex min-h-screen items-center justify-center bg-ivory px-6">
         <div className="w-full max-w-md border border-charcoal/10 bg-white p-8 shadow-sm">
           <p className="text-[11px] tracking-[0.22em] uppercase text-gold">ACHRAA Admin</p>
-          <h1 className="mt-3 font-display text-3xl">International Pricing</h1>
+          <h1 className="mt-3 type-title">International Pricing</h1>
           <p className="mt-3 text-sm text-muted">
             Sign in with the existing admin password to edit the merchandise multiplier.
           </p>
@@ -167,7 +167,7 @@ export default function AdminPricingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <div>
             <p className="text-[11px] tracking-[0.22em] uppercase text-gold">Admin</p>
-            <h1 className="font-display text-3xl">International Pricing</h1>
+            <h1 className="type-title">International Pricing</h1>
           </div>
           <div className="flex gap-4 text-xs tracking-[0.14em] uppercase">
             <Link href="/admin/bulk-orders" className="text-muted hover:text-espresso">
@@ -189,7 +189,7 @@ export default function AdminPricingPage() {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[0.9fr_1.1fr]">
         <section className="border border-charcoal/10 bg-white p-6">
-          <h2 className="font-display text-2xl">Merchandise multiplier</h2>
+          <h2 className="type-heading">Merchandise multiplier</h2>
           <p className="mt-3 text-sm text-muted">
             India always uses catalogue INR (1×). Outside India, product prices use catalogue INR ×
             this multiplier, then currency conversion. Shipping and taxes are never multiplied.
@@ -224,7 +224,7 @@ export default function AdminPricingPage() {
           </button>
 
           <div className="mt-10 border-t border-charcoal/10 pt-6">
-            <h3 className="font-display text-xl">Recent validated orders</h3>
+            <h3 className="type-heading">Recent validated orders</h3>
             <ul className="mt-4 space-y-3 text-sm">
               {orders.length === 0 ? (
                 <li className="text-muted">No retail orders saved yet.</li>
@@ -246,7 +246,7 @@ export default function AdminPricingPage() {
         </section>
 
         <section className="border border-charcoal/10 bg-white p-6">
-          <h2 className="font-display text-2xl">Product price preview</h2>
+          <h2 className="type-heading">Product price preview</h2>
           <p className="mt-3 text-sm text-muted">
             Catalogue INR remains unchanged in product records. International INR is calculated live
             from the multiplier above.

@@ -201,7 +201,7 @@ export function BulkEnquiryForm() {
     return (
       <div className="border border-gold/35 bg-ivory px-6 py-10 text-center md:px-10">
         <p className="text-[11px] tracking-[0.28em] uppercase text-gold">Enquiry Received</p>
-        <h3 className="mt-4 font-display text-3xl text-emerald">Thank you</h3>
+        <h3 className="mt-4 type-title text-emerald">Thank you</h3>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted">
           {success.message}
         </p>

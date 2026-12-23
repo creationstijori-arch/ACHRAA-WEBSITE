@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { collections } from "@/data/collections";
 import { products } from "@/data/products";
 import { occasions } from "@/data/navigation";
+import { aboutChapters } from "@/data/about";
+import { journalArticles, journalCategories } from "@/data/journal";
 import { SITE } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sarees",
     "/collections",
     "/about",
+    ...aboutChapters.map((chapter) => chapter.href),
+    "/journal",
+    ...journalCategories.map((category) => `/journal/category/${category.slug}`),
+    ...journalArticles.map((article) => `/journal/${article.slug}`),
     "/heritage",
     "/contact",
     "/faq",

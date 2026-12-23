@@ -8,6 +8,7 @@ import { useUiStore } from "@/store/ui-store";
 import { useCartStore } from "@/store/cart-store";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { Button } from "@/components/ui/Button";
+import { textileLabel } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 export function QuickViewModal() {
@@ -83,9 +84,11 @@ export function QuickViewModal() {
             </div>
             <div className="overflow-y-auto p-6 md:p-10">
               <p className="text-[11px] tracking-[0.22em] uppercase text-gold">
-                {product.fabric}
+                {textileLabel(product)}
               </p>
-              <h2 className="mt-2 font-display text-3xl">{product.name}</h2>
+              <h2 className="mt-2 text-2xl leading-tight font-normal tracking-[0.01em]">
+                {product.name}
+              </h2>
               <p className="mt-3 text-lg">{formatMerchandisePrice(product.price)}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {product.shortDescription}

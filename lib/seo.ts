@@ -4,18 +4,33 @@ import type { Collection, Product } from "@/types";
 
 const defaultOgImage = `${SITE.url}/images/campaign/hero-banarasi-palace-v2.jpg`;
 
+const siteKeywords = [
+  "buy designer sarees online in India",
+  "premium silk sarees",
+  "Banarasi sarees online",
+  "bridal sarees",
+  "wedding sarees",
+  "traditional Indian sarees",
+  "designer sarees for women",
+  "Kanjivaram silk sarees",
+  "luxury saree collections",
+];
+
 export function createMetadata({
   title,
   description,
   path = "/",
   image = defaultOgImage,
   keywords = [],
+  includeSiteKeywords = true,
 }: {
   title: string;
   description: string;
   path?: string;
   image?: string;
   keywords?: string[];
+  /** Product and collection pages opt out so cotton pieces are never tagged with the house's silk keywords. */
+  includeSiteKeywords?: boolean;
 }): Metadata {
   const url = `${SITE.url}${path}`;
   const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
@@ -23,18 +38,7 @@ export function createMetadata({
   return {
     title: { absolute: fullTitle },
     description,
-    keywords: [
-      "buy designer sarees online in India",
-      "premium silk sarees",
-      "Banarasi sarees online",
-      "bridal sarees",
-      "wedding sarees",
-      "traditional Indian sarees",
-      "designer sarees for women",
-      "Kanjivaram silk sarees",
-      "luxury saree collections",
-      ...keywords,
-    ],
+    keywords: [...(includeSiteKeywords ? siteKeywords : []), ...keywords],
     alternates: {
       canonical: url,
     },
@@ -62,7 +66,13 @@ export function productMetadata(product: Product): Metadata {
     description: product.shortDescription,
     path: `/products/${product.slug}`,
     image: `${SITE.url}${product.images[0]}`,
-    keywords: [product.fabric, ...product.occasion, ...product.tags],
+    keywords: [
+      product.fabric,
+      ...(product.material ? [product.material] : []),
+      ...product.occasion,
+      ...product.tags,
+    ],
+    includeSiteKeywords: false,
   });
 }
 
@@ -73,6 +83,7 @@ export function collectionMetadata(collection: Collection): Metadata {
     path: `/collections/${collection.slug}`,
     image: `${SITE.url}${collection.image}`,
     keywords: [collection.name, "luxury saree collection"],
+    includeSiteKeywords: false,
   });
 }
 
@@ -125,7 +136,7 @@ export function productJsonLd(product: Product) {
       "@type": "Brand",
       name: SITE.name,
     },
-    material: product.fabric,
+    material: product.material ?? product.fabric,
     offers: {
       "@type": "Offer",
       url: `${SITE.url}/products/${product.slug}`,

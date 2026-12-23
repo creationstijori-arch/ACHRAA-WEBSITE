@@ -36,7 +36,7 @@ export function MembershipTierCard({ tier }: { tier: MembershipTierConfig }) {
       </p>
       <h3
         className={cn(
-          "mt-3 font-display text-3xl tracking-[0.04em] md:text-4xl",
+          "mt-3 text-[1.75rem] font-normal tabular-nums tracking-[0.01em] md:text-[2rem]",
           dark ? "text-champagne" : "text-emerald",
         )}
       >

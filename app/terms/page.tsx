@@ -15,7 +15,7 @@ export default function TermsPage() {
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
         />
-        <h1 className="font-display text-4xl md:text-5xl">Terms & Conditions</h1>
+        <h1 className="type-title">Terms & Conditions</h1>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             By browsing ACHRAA you agree to use the website for personal, non-commercial

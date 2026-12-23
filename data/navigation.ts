@@ -16,7 +16,7 @@ export const navigation: NavItem[] = [
       },
       {
         title: "Signature Silks",
-        href: "/collections/signature",
+        href: "/collections/signature-silks",
         image: campaignImages.navSignature,
       },
     ],
@@ -205,6 +205,8 @@ export const occasions: Category[] = [
 export const footerLinks = {
   about: [
     { label: "About Us", href: "/about" },
+    { label: "Our Story", href: "/about/story" },
+    { label: "The Journal", href: "/journal" },
     { label: "Contact Us", href: "/contact" },
     { label: "FAQ", href: "/faq" },
     { label: "Track Order", href: "/track-order" },

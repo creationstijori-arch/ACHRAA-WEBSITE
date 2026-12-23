@@ -69,7 +69,7 @@ export default function BulkOrderPage() {
                 className="border border-gold/30 bg-rose-gold/20 px-6 py-8 transition hover:border-gold"
               >
                 <p className="font-display text-4xl text-gold">{step.step}</p>
-                <h3 className="mt-5 font-display text-2xl text-espresso">{step.title}</h3>
+                <h3 className="mt-5 type-heading text-espresso">{step.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p>
               </article>
             ))}
@@ -116,7 +116,7 @@ export default function BulkOrderPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {bulkBenefits.map((benefit) => (
               <article key={benefit.title} className="border border-gold/25 px-5 py-7">
-                <h3 className="font-display text-2xl text-champagne">{benefit.title}</h3>
+                <h3 className="type-heading text-champagne">{benefit.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-champagne/70">{benefit.body}</p>
               </article>
             ))}

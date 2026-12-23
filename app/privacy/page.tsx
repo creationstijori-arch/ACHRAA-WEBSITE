@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <SiteShell>
       <div className="container-narrow py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
-        <h1 className="font-display text-4xl md:text-5xl">Privacy Policy</h1>
+        <h1 className="type-title">Privacy Policy</h1>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             ACHRAA respects your privacy. Contact details shared through newsletter, account
