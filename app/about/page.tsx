@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata = createMetadata({
   title: "About ACHRAA | Royal Indian Luxury Saree House",
   description:
-    "ACHRAA is a royal Indian luxury saree house celebrating Banarasi, Kanjivaram and heritage silk craftsmanship through an international editorial experience.",
+    "ACHRAA is a royal Indian luxury saree house celebrating India's handloom heritage—beginning with Bengal's Jamdani and Begumpuri—through an international editorial experience.",
   path: "/about",
 });
 

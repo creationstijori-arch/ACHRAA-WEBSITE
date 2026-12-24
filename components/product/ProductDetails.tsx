@@ -14,7 +14,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Product } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
-import { discountPercent, textileLabel } from "@/lib/utils";
+import { discountPercent, imagesForColor, purchasableColors, textileLabel } from "@/lib/utils";
 import { galleryCaption, getProductStory } from "@/lib/product-story";
 import { formatShippingEstimate, getShippingQuoteINR } from "@/lib/commerce/shipping";
 import { merchandisePriceINR } from "@/lib/commerce/merchandise-pricing";
@@ -32,7 +32,9 @@ import { cn } from "@/lib/utils";
 export function ProductDetails({ product }: { product: Product }) {
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [color, setColor] = useState(product.colors[0]?.name ?? "");
+  const colorOptions = useMemo(() => purchasableColors(product), [product]);
+  const [color, setColor] = useState(colorOptions[0]?.name ?? "");
+  const gallery = useMemo(() => imagesForColor(product, color), [product, color]);
   const [quantity, setQuantity] = useState(1);
   const [postalCode, setPostalCode] = useState("");
   const [deliveryNote, setDeliveryNote] = useState("");
@@ -79,12 +81,12 @@ export function ProductDetails({ product }: { product: Product }) {
 
   useEffect(() => {
     setActiveImage(0);
-    setColor(product.colors[0]?.name ?? "");
+    setColor(colorOptions[0]?.name ?? "");
     setQuantity(1);
     setPostalCode("");
     setDeliveryNote("");
     setLightboxOpen(false);
-  }, [product.id, product.colors]);
+  }, [product.id, colorOptions]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -93,10 +95,10 @@ export function ProductDetails({ product }: { product: Product }) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setLightboxOpen(false);
       if (event.key === "ArrowRight") {
-        setActiveImage((index) => (index + 1) % product.images.length);
+        setActiveImage((index) => (index + 1) % gallery.length);
       }
       if (event.key === "ArrowLeft") {
-        setActiveImage((index) => (index - 1 + product.images.length) % product.images.length);
+        setActiveImage((index) => (index - 1 + gallery.length) % gallery.length);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -104,7 +106,7 @@ export function ProductDetails({ product }: { product: Product }) {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [lightboxOpen, product.images.length]);
+  }, [lightboxOpen, gallery.length]);
 
   const checkDelivery = useCallback(() => {
     if (!shippingPreview.supported) {
@@ -144,7 +146,12 @@ export function ProductDetails({ product }: { product: Product }) {
     );
   }, [postalCode, region.domestic, region.name, shippingPreview]);
 
-  const addToBag = () => addItem(product.id, color || product.colors[0]?.name || "Default", quantity);
+  const addToBag = () => addItem(product.id, color || colorOptions[0]?.name || "Default", quantity);
+
+  const selectColor = (name: string) => {
+    setColor(name);
+    setActiveImage(0);
+  };
 
   const onGalleryTouchStart = (event: TouchEvent) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
@@ -153,13 +160,13 @@ export function ProductDetails({ product }: { product: Product }) {
   const onGalleryTouchEnd = (event: TouchEvent) => {
     const start = touchStartX.current;
     touchStartX.current = null;
-    if (start == null || product.images.length < 2) return;
+    if (start == null || gallery.length < 2) return;
     const delta = (event.changedTouches[0]?.clientX ?? start) - start;
     if (Math.abs(delta) < 48) return;
     setActiveImage((index) =>
       delta < 0
-        ? (index + 1) % product.images.length
-        : (index - 1 + product.images.length) % product.images.length,
+        ? (index + 1) % gallery.length
+        : (index - 1 + gallery.length) % gallery.length,
     );
   };
 
@@ -175,13 +182,13 @@ export function ProductDetails({ product }: { product: Product }) {
             onTouchEnd={onGalleryTouchEnd}
             aria-label="Open full-screen gallery"
           >
-            {product.images.map((image, index) => (
+            {gallery.map((image, index) => (
               <Image
                 key={image}
                 src={image}
                 alt={
                   index === activeImage
-                    ? `${product.name} — ${galleryCaption(index, product.images.length)}`
+                    ? `${product.name} — ${galleryCaption(index, gallery.length)}`
                     : ""
                 }
                 aria-hidden={index !== activeImage}
@@ -196,7 +203,7 @@ export function ProductDetails({ product }: { product: Product }) {
               />
             ))}
             <span className="absolute bottom-4 left-4 rounded-sm bg-espresso/70 px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase text-champagne opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              {galleryCaption(activeImage, product.images.length)}
+              {galleryCaption(activeImage, gallery.length)}
             </span>
             <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center bg-ivory/90 text-espresso opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <Expand className="h-4 w-4" strokeWidth={1.5} />
@@ -204,12 +211,12 @@ export function ProductDetails({ product }: { product: Product }) {
           </button>
 
           <div className="mt-3 grid grid-cols-4 gap-3">
-            {product.images.map((image, index) => (
+            {gallery.map((image, index) => (
               <button
                 key={image}
                 type="button"
                 onClick={() => setActiveImage(index)}
-                aria-label={galleryCaption(index, product.images.length)}
+                aria-label={galleryCaption(index, gallery.length)}
                 aria-current={activeImage === index}
                 className={cn(
                   "relative aspect-square overflow-hidden border transition",
@@ -258,21 +265,25 @@ export function ProductDetails({ product }: { product: Product }) {
           <div className="mt-8 space-y-6 border-y border-charcoal/10 py-6 text-sm">
             <div>
               <p className="text-[11px] tracking-[0.18em] uppercase text-muted">Colour — {color}</p>
-              <div className="mt-3 flex gap-2">
-                {product.colors.map((swatch) => (
-                  <button
-                    key={swatch.name}
-                    type="button"
-                    aria-label={swatch.name}
-                    onClick={() => setColor(swatch.name)}
-                    className={cn(
-                      "h-8 w-8 rounded-full border-2",
-                      color === swatch.name ? "border-charcoal" : "border-transparent",
-                    )}
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                ))}
-              </div>
+              {colorOptions.length > 1 ? (
+                <div className="mt-3 flex gap-2" role="radiogroup" aria-label="Colour">
+                  {colorOptions.map((swatch) => (
+                    <button
+                      key={swatch.name}
+                      type="button"
+                      role="radio"
+                      aria-checked={color === swatch.name}
+                      aria-label={swatch.name}
+                      onClick={() => selectColor(swatch.name)}
+                      className={cn(
+                        "h-8 w-8 rounded-full border-2",
+                        color === swatch.name ? "border-charcoal" : "border-transparent",
+                      )}
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             <div>
@@ -450,8 +461,8 @@ export function ProductDetails({ product }: { product: Product }) {
           >
             <div className="flex items-center justify-between px-5 py-4 md:px-8">
               <p className="text-[11px] tracking-[0.2em] uppercase">
-                {galleryCaption(activeImage, product.images.length)} · {activeImage + 1} /{" "}
-                {product.images.length}
+                {galleryCaption(activeImage, gallery.length)} · {activeImage + 1} /{" "}
+                {gallery.length}
               </p>
               <button
                 type="button"
@@ -468,14 +479,14 @@ export function ProductDetails({ product }: { product: Product }) {
               onTouchEnd={onGalleryTouchEnd}
             >
               <motion.div
-                key={product.images[activeImage]}
+                key={gallery[activeImage]}
                 className="relative mx-auto aspect-[3/4] w-full max-h-[78vh]"
                 initial={reduce ? false : { opacity: 0.6 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Image
-                  src={product.images[activeImage]}
+                  src={gallery[activeImage]}
                   alt={`${product.name} fullscreen`}
                   fill
                   className="object-contain"
@@ -485,7 +496,7 @@ export function ProductDetails({ product }: { product: Product }) {
               </motion.div>
             </div>
             <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pb-6">
-              {product.images.map((image, index) => (
+              {gallery.map((image, index) => (
                 <button
                   key={image}
                   type="button"

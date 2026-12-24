@@ -11,6 +11,7 @@ import {
 } from "@/lib/commerce/merchandise-pricing";
 import { readPricingSettings } from "@/lib/commerce/pricing-settings";
 import { getShippingQuoteINR } from "@/lib/commerce/shipping";
+import { purchasableColors } from "@/lib/utils";
 import { MOCK_EXCHANGE_RATES, convertINR, getRate } from "@/lib/commerce/exchange-rates";
 import type { RegionCode } from "@/types/commerce";
 import type {
@@ -91,6 +92,13 @@ export async function placeRetailOrder(input: PlaceOrderInput): Promise<PlaceOrd
     const product = getProductById(line.productId);
     if (!product) {
       return { ok: false, error: `Unknown product: ${line.productId}`, status: 400 };
+    }
+    if (!purchasableColors(product).some((color) => color.name === line.color)) {
+      return {
+        ok: false,
+        error: `${product.name} is not available in ${line.color}.`,
+        status: 400,
+      };
     }
     const merchandiseUnitINR = merchandisePriceINR(product.price, pricingContext);
     const lineMerchandiseINR = merchandiseUnitINR * line.quantity;

@@ -8,7 +8,7 @@ import { useUiStore } from "@/store/ui-store";
 import { useCartStore } from "@/store/cart-store";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { Button } from "@/components/ui/Button";
-import { textileLabel } from "@/lib/utils";
+import { imagesForColor, purchasableColors, textileLabel } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 export function QuickViewModal() {
@@ -18,7 +18,8 @@ export function QuickViewModal() {
   const { formatMerchandisePrice } = useFormatPrice();
   const reduce = useReducedMotion();
   const [colorOverride, setColorOverride] = useState<string | null>(null);
-  const color = colorOverride ?? product?.colors[0]?.name ?? "";
+  const colorOptions = product ? purchasableColors(product) : [];
+  const color = colorOverride ?? colorOptions[0]?.name ?? "";
 
   useEffect(() => {
     if (!product) return;
@@ -75,7 +76,7 @@ export function QuickViewModal() {
             </button>
             <div className="relative min-h-[320px] bg-beige">
               <Image
-                src={product.images[0]}
+                src={imagesForColor(product, color)[0]}
                 alt={product.name}
                 fill
                 className="object-cover"
@@ -98,26 +99,30 @@ export function QuickViewModal() {
                 <p className="text-[11px] tracking-[0.18em] uppercase text-muted">
                   Colour — {color}
                 </p>
-                <div className="mt-3 flex gap-2">
-                  {product.colors.map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      aria-label={c.name}
-                      onClick={() => setColorOverride(c.name)}
-                      className={`h-7 w-7 rounded-full border-2 ${
-                        color === c.name ? "border-charcoal" : "border-transparent"
-                      }`}
-                      style={{ backgroundColor: c.hex }}
-                    />
-                  ))}
-                </div>
+                {colorOptions.length > 1 ? (
+                  <div className="mt-3 flex gap-2" role="radiogroup" aria-label="Colour">
+                    {colorOptions.map((c) => (
+                      <button
+                        key={c.name}
+                        type="button"
+                        role="radio"
+                        aria-checked={color === c.name}
+                        aria-label={c.name}
+                        onClick={() => setColorOverride(c.name)}
+                        className={`h-7 w-7 rounded-full border-2 ${
+                          color === c.name ? "border-charcoal" : "border-transparent"
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                      />
+                    ))}
+                  </div>
+                ) : null}
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button
                   onClick={() => {
-                    addItem(product.id, color || product.colors[0].name);
+                    addItem(product.id, color || colorOptions[0]?.name || "Default");
                     setColorOverride(null);
                     close();
                   }}

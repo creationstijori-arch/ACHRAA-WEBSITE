@@ -16,7 +16,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "The Art of Indian Heritage | Royal Luxury Sarees",
   description:
-    "ACHRAA is an Indian luxury fashion house presenting Banarasi, Kanjivaram, bridal and contemporary heirloom silks through cinematic royal storytelling.",
+    "ACHRAA is an Indian luxury fashion house presenting Bengal handloom—Jamdani and Begumpuri sarees—through cinematic royal storytelling, with Banarasi, Kanjivaram and more regional weaves coming soon.",
   path: "/",
   keywords: [
     "luxury saree brand India",

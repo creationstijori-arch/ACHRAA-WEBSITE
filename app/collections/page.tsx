@@ -3,12 +3,14 @@ import Link from "next/link";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { collections } from "@/data/collections";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
+import { isComingSoon } from "@/lib/availability";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Luxury Saree Collections",
   description:
-    "Explore ACHRAA collections—Banarasi Heritage, Bridal Dreams, Royal Kanjivaram, Contemporary Heirlooms and festive designer edits.",
+    "Explore ACHRAA collections—Bengal handloom Jamdani and Begumpuri sarees today, with Banarasi, Kanjivaram, bridal and contemporary edits coming soon.",
   path: "/collections",
 });
 
@@ -32,8 +34,8 @@ export default function CollectionsPage() {
               <span className="ornament-diamond" />
             </div>
             <p className="mt-5 text-warm-charcoal/80">
-              Editorial worlds of Indian silk—heritage weaves, bridal couture and contemporary
-              heirlooms.
+              Bengal handloom today—Jamdani and Begumpuri. Banarasi, Kanjivaram, bridal and
+              contemporary edits are coming soon.
             </p>
           </div>
 
@@ -49,6 +51,9 @@ export default function CollectionsPage() {
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
+                  {isComingSoon(`/collections/${collection.slug}`) ? (
+                    <ComingSoonBadge className="absolute left-4 top-4 border-champagne/70 bg-espresso/70 text-champagne backdrop-blur-sm" />
+                  ) : null}
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <h2 className="font-display text-2xl text-champagne md:text-3xl">
                       {collection.name}

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { heritageCollections } from "@/data/campaigns";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
+import { isComingSoon } from "@/lib/availability";
 
 export function ShopByHeritage() {
   return (
@@ -31,13 +33,16 @@ export function ShopByHeritage() {
                   sizes="(max-width:768px) 100vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
+                {isComingSoon(collection.href) ? (
+                  <ComingSoonBadge className="absolute left-4 top-4 border-champagne/70 bg-espresso/70 text-champagne backdrop-blur-sm" />
+                ) : null}
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <h3 className="font-display text-2xl text-champagne md:text-3xl">
                     {collection.name}
                   </h3>
                   <p className="mt-2 text-sm text-muted-on-dark">{collection.tagline}</p>
                   <span className="mt-4 inline-block text-[11px] tracking-[0.2em] uppercase text-gold transition-colors duration-200 group-hover:text-champagne">
-                    Explore
+                    {isComingSoon(collection.href) ? "Preview" : "Explore"}
                   </span>
                 </div>
               </div>
@@ -57,13 +62,16 @@ export function ShopByHeritage() {
                   sizes="(max-width:768px) 100vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
+                {isComingSoon(collection.href) ? (
+                  <ComingSoonBadge className="absolute left-4 top-4 border-champagne/70 bg-espresso/70 text-champagne backdrop-blur-sm" />
+                ) : null}
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <h3 className="font-display text-2xl text-champagne md:text-3xl">
                     {collection.name}
                   </h3>
                   <p className="mt-2 text-sm text-muted-on-dark">{collection.tagline}</p>
                   <span className="mt-4 inline-block text-[11px] tracking-[0.2em] uppercase text-gold transition-colors duration-200 group-hover:text-champagne">
-                    Explore
+                    {isComingSoon(collection.href) ? "Preview" : "Explore"}
                   </span>
                 </div>
               </div>

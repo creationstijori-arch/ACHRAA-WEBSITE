@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "FAQ | Choosing Luxury Sarees in India",
   description:
-    "Answers about Banarasi sarees, Kanjivaram silk, bridal saree selection, festive styling and shopping premium sarees online in India.",
+    "Answers about Jamdani and Begumpuri handloom, Banarasi and Kanjivaram silk, bridal saree selection, festive styling and shopping sarees online in India.",
   path: "/faq",
 });
 
@@ -17,7 +17,7 @@ export default function FaqPage() {
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
         <h1 className="type-title">Frequently Asked Questions</h1>
         <p className="mt-4 text-muted">
-          Helpful guidance for choosing premium Banarasi, bridal and festive sarees online.
+          Helpful guidance for choosing handloom, bridal and festive sarees online.
         </p>
         <div className="mt-10 space-y-4">
           {faqItems.map((item) => (

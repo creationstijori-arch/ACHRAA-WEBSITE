@@ -5,16 +5,20 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutChapterNav, AboutNextChapter } from "@/components/about/AboutChapterNav";
 import { SignatureClosing } from "@/components/about/SignatureClosing";
-import { TextileMapIndia } from "@/components/about/TextileMapIndia";
+import { TextileAtlasBengal } from "@/components/about/TextileAtlasBengal";
+import { AtlasGallery, BengalWeavingArt } from "@/components/about/BengalWeavingArt";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { craftContent } from "@/data/about";
+import { atlasIntro } from "@/data/bengal-atlas";
+import { isComingSoon } from "@/lib/availability";
 import { createMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = createMetadata({
   title: "Our Craftsmanship | ACHRAA",
   description:
-    "Jamdani, Banarasi, Begumpuri and Kanjivaram—how India's great weaving traditions are made, how fabric differs from weave, and the Textile Map of India.",
+    "Jamdani, Banarasi, Begumpuri and Kanjivaram—how India's great weaving traditions are made, how fabric differs from weave, and the Textile Atlas of Bengal: its weaving regions, techniques and heritage.",
   path: "/about/craftsmanship",
   image: craftContent.hero.image,
 });
@@ -172,6 +176,7 @@ export default function CraftsmanshipPage() {
                       className="group mt-8 inline-flex min-h-11 items-center gap-3 text-[12px] tracking-[0.16em] uppercase text-emerald transition-colors hover:text-gold"
                     >
                       <span className="border-b border-gold/50 pb-1 group-hover:border-gold">{tradition.link.label}</span>
+                      {isComingSoon(tradition.link.href) ? <ComingSoonBadge className="text-[#7a6126]" /> : null}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                     </Link>
                   ) : null}
@@ -240,23 +245,26 @@ export default function CraftsmanshipPage() {
         </div>
       </section>
 
-      {/* Textile Map of India */}
+      {/* Textile Atlas of Bengal */}
       <section id="textile-map" aria-labelledby="textile-map-title" className="scroll-mt-28 border-t border-gold/20 bg-beige/25 section-y">
         <div className="container-luxury">
-          <Reveal className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <Reveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="section-number">An editorial atlas</p>
+              <p className="section-number">{atlasIntro.eyebrow}</p>
               <h2 id="textile-map-title" className="mt-5 font-display text-[clamp(2.5rem,1.6rem+3.2vw,4.75rem)] leading-[1.04] text-emerald">
-                The Textile Map of India
+                {atlasIntro.title}
               </h2>
             </div>
-            <p className="text-[15px] leading-[1.85] text-espresso/80 lg:col-span-4 lg:col-start-9">
-              Select a region to discover the weaving traditions historically associated with it.
+            <p className="font-display text-xl italic leading-relaxed text-espresso/80 lg:col-span-4 lg:col-start-9 md:text-[1.4rem]">
+              {atlasIntro.subtitle}
             </p>
           </Reveal>
-          <TextileMapIndia />
+          <TextileAtlasBengal />
         </div>
       </section>
+
+      <BengalWeavingArt />
+      <AtlasGallery />
 
       <AboutNextChapter current="craftsmanship" />
       <SignatureClosing />

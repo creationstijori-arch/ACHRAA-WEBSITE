@@ -16,6 +16,9 @@ export function CustomerExperience() {
           <div className="ornament-rule mt-6">
             <span className="ornament-diamond" />
           </div>
+          <p className="mt-6 font-display text-xl italic text-muted md:text-2xl">
+            Stories woven around Bengal’s timeless craftsmanship.
+          </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -30,6 +33,11 @@ export function CustomerExperience() {
             </blockquote>
           ))}
         </div>
+        {testimonials.some((item) => !item.verified) ? (
+          <p className="mt-4 text-center text-xs text-muted">
+            Sample testimonials, shown as placeholder copy until verified customer feedback is available.
+          </p>
+        ) : null}
 
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {brandHighlights.map((item) => (

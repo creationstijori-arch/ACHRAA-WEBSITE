@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Eye } from "lucide-react";
 import type { Product } from "@/types";
-import { discountPercent, cn } from "@/lib/utils";
+import { discountPercent, cn, purchasableColors } from "@/lib/utils";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useHydrated } from "@/hooks/useHydrated";
 import { useWishlistStore } from "@/store/wishlist-store";
@@ -25,6 +25,7 @@ export function ProductCard({
   const { formatMerchandisePrice } = useFormatPrice();
   const discount = discountPercent(product.price, product.originalPrice);
   const dark = tone === "dark";
+  const colorOptions = purchasableColors(product);
 
   return (
     <article className="group relative flex flex-col">
@@ -123,16 +124,18 @@ export function ProductCard({
             </span>
           ) : null}
         </div>
-        <div className="flex items-center gap-2 pt-1">
-          {product.colors.map((color) => (
-            <span
-              key={color.name}
-              title={color.name}
-              className="h-3.5 w-3.5 rounded-full border border-white/20"
-              style={{ backgroundColor: color.hex }}
-            />
-          ))}
-        </div>
+        {colorOptions.length > 1 ? (
+          <div className="flex items-center gap-2 pt-1">
+            {colorOptions.map((color) => (
+              <span
+                key={color.name}
+                title={color.name}
+                className="h-3.5 w-3.5 rounded-full border border-white/20"
+                style={{ backgroundColor: color.hex }}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
     </article>
   );

@@ -75,7 +75,7 @@ export const editorialNav: EditorialNavItem[] = [
     label: "Sarees",
     href: "/sarees",
     description:
-      "Explore regional weaving traditions—Banarasi brocade, temple-border Kanjivaram and Bengal handloom poetry.",
+      "Bengal handloom first—Jamdani and Begumpuri today, with Banarasi, Kanjivaram and more regional weaves coming soon.",
     image: campaignImages.heritageBanarasi,
     imageAlt: "Model wearing an exquisite handloom Banarasi saree",
     caption: "Handloom Atelier",
@@ -84,7 +84,7 @@ export const editorialNav: EditorialNavItem[] = [
       { label: "Kanjivaram Sarees", href: "/collections/royal-kanjivaram" },
       { label: "Bengal Handloom", href: "/collections/bengal-handloom" },
       { label: "Jamdani Sarees", href: "/collections/jamdani" },
-      { label: "Other Regional Sarees", href: "/sarees" },
+      { label: "All Sarees", href: "/sarees" },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const editorialNav: EditorialNavItem[] = [
     label: "Bridal",
     href: "/collections/bridal-dreams",
     description:
-      "Ceremony-ready drapes of devotion—Banarasi and Kanjivaram silks for bridal nights.",
+      "Ceremony-ready drapes of devotion—a bridal edit of Banarasi and Kanjivaram silks, coming soon.",
     image: campaignImages.bridal,
     imageAlt: "Bridal model in a richly detailed Banarasi saree with traditional jewellery",
     caption: "Bridal Dreams",
@@ -150,7 +150,7 @@ export const editorialNav: EditorialNavItem[] = [
       { label: "Prints & Motifs", href: "/heritage#pattern" },
       { label: "Traditional Borders", href: "/heritage#garad-korial" },
       { label: "History & Origins", href: "/heritage#silk-muslin" },
-      { label: "Textile Map of India", href: "/about/craftsmanship#textile-map" },
+      { label: "Textile Atlas of Bengal", href: "/about/craftsmanship#textile-map" },
       { label: "The ACHRAA Journal", href: "/journal" },
     ],
   },

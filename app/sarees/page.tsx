@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Buy Designer Sarees Online in India",
   description:
-    "Browse premium designer sarees for women—Banarasi silk, Kanjivaram, bridal and contemporary luxury sarees with editorial presentation.",
+    "Browse ACHRAA's handloom sarees—Jamdani and Begumpuri from Bengal—with Banarasi, Kanjivaram and more regional weaves coming soon.",
   path: "/sarees",
 });
 

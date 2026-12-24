@@ -57,7 +57,7 @@ export default function BagPage() {
           <div className="mt-16 max-w-lg">
             <p className="type-heading">Your bag awaits its first drape.</p>
             <p className="mt-4 text-muted">
-              Explore Banarasi heritage, bridal silks and contemporary elegance.
+              Explore Jamdani and Begumpuri handloom sarees from Bengal.
             </p>
             <Button href="/sarees" className="mt-8">
               Continue Shopping

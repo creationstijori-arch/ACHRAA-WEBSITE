@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { footerLinks } from "@/data/navigation";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
+import { isComingSoon } from "@/lib/availability";
 import { privilegeFooterLinks } from "@/data/membership";
 import { Button } from "@/components/ui/Button";
 import { FooterSignature } from "@/components/layout/FooterSignature";
@@ -74,8 +76,9 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-muted-on-dark">
               {links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-champagne">
+                  <Link href={link.href} className="inline-flex items-center gap-2 hover:text-champagne">
                     {link.label}
+                    {isComingSoon(link.href) ? <ComingSoonBadge /> : null}
                   </Link>
                 </li>
               ))}

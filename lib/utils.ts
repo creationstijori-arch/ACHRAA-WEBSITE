@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { Product } from "@/types";
+import type { Product, ProductColor } from "@/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -16,6 +16,24 @@ export function discountPercent(price: number, originalPrice?: number): number |
 /** Weave and, when supplied, fibre content — e.g. "Jamdani · 100% Pure Cotton". */
 export function textileLabel(product: Pick<Product, "fabric" | "material">): string {
   return product.material ? `${product.fabric} · ${product.material}` : product.fabric;
+}
+
+/** Colours a customer can actually choose and buy. */
+export function purchasableColors(product: Pick<Product, "colors">): ProductColor[] {
+  const [primary, ...variants] = product.colors;
+  if (!primary) return [];
+  return [
+    primary,
+    ...variants.filter(
+      (variant) => Boolean(variant.sku) && Boolean(variant.images?.length) && variant.available === true,
+    ),
+  ];
+}
+
+/** Photographs for the chosen colour; the primary colour uses the product gallery. */
+export function imagesForColor(product: Pick<Product, "colors" | "images">, colorName?: string): string[] {
+  const variant = purchasableColors(product).find((color) => color.name === colorName);
+  return variant?.images?.length ? variant.images : product.images;
 }
 
 export function slugify(value: string): string {

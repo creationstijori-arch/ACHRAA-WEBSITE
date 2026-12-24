@@ -7,7 +7,7 @@ export const collections: Collection[] = [
     name: "Banarasi Heritage",
     tagline: "Gold-threaded legends from Varanasi",
     description:
-      "Discover premium Banarasi silk sarees woven with antique zari, floral butis and timeless brocade motifs for weddings and festive celebrations across India.",
+      "Coming soon to ACHRAA—Banarasi silk sarees woven with antique zari, floral butis and timeless brocade motifs for weddings and festive celebrations.",
     image: campaignImages.collectionBanarasi,
     featured: true,
     fabrics: ["Banarasi Silk"],
@@ -17,7 +17,7 @@ export const collections: Collection[] = [
     name: "Bridal Dreams",
     tagline: "Ceremony-ready drapes of devotion",
     description:
-      "Explore bridal sarees crafted for Indian weddings—rich silks, ornate borders and heirloom jewellery-ready styling for the modern bride.",
+      "Coming soon to ACHRAA—bridal sarees for Indian weddings, with rich silks, ornate borders and heirloom jewellery-ready styling for the modern bride.",
     image: campaignImages.collectionBridal,
     featured: true,
   },
@@ -26,7 +26,7 @@ export const collections: Collection[] = [
     name: "Royal Kanjivaram",
     tagline: "Temple borders. Pure South silk.",
     description:
-      "Shop Kanjivaram silk sarees with temple borders, contrast pallus and luminous mulberry silk—ideal for wedding rituals and grand festive evenings.",
+      "Coming soon to ACHRAA—Kanjivaram silk sarees with temple borders, contrast pallus and luminous mulberry silk for wedding rituals and grand festive evenings.",
     image: campaignImages.collectionKanjivaram,
     featured: true,
     fabrics: ["Kanjivaram Silk"],
@@ -36,7 +36,7 @@ export const collections: Collection[] = [
     name: "Signature Silks",
     tagline: "Lustre, zari and the quiet authority of silk",
     description:
-      "ACHRAA's edit of silk sarees—Banarasi brocade, Kanjivaram temple borders, Tussar, tissue and raw silk—chosen for weddings, ceremonies and festive evenings.",
+      "Coming soon to ACHRAA—an edit of silk sarees in Banarasi brocade, Kanjivaram temple borders, Tussar, tissue and raw silk for weddings, ceremonies and festive evenings.",
     image: campaignImages.navSignature,
     imagePosition: "center 18%",
     fabrics: ["Banarasi Silk", "Kanjivaram Silk", "Tussar Silk", "Tissue Silk", "Raw Silk"],
@@ -46,7 +46,7 @@ export const collections: Collection[] = [
     name: "Contemporary Heirlooms",
     tagline: "Modern courts. Enduring craft.",
     description:
-      "A curated edit of contemporary luxury sarees in pastel silks, soft organza and refined drapes for cocktail evenings and elevated everyday wear.",
+      "Coming soon to ACHRAA—contemporary luxury sarees in pastel silks, soft organza and refined drapes for cocktail evenings and elevated everyday wear.",
     image: campaignImages.collectionContemporary,
     featured: true,
   },
@@ -64,7 +64,7 @@ export const collections: Collection[] = [
     name: "Designer Sarees",
     tagline: "Artisan couture for the modern woman",
     description:
-      "Designer sarees that blend Indian craftsmanship with editorial fashion—statement pallus, couture embellishment and runway-inspired drapes.",
+      "Coming soon to ACHRAA—designer sarees that blend Indian craftsmanship with editorial fashion: statement pallus, couture embellishment and runway-inspired drapes.",
     image: campaignImages.collectionDesigner,
     featured: true,
   },

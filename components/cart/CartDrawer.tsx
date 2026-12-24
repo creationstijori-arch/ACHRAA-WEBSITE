@@ -52,7 +52,7 @@ export function CartDrawer() {
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <p className="type-heading">Your bag is empty</p>
                   <p className="mt-3 max-w-xs text-sm text-muted">
-                    Discover Banarasi, bridal and contemporary silks crafted for Indian elegance.
+                    Discover Jamdani and Begumpuri handloom sarees from Bengal.
                   </p>
                   <Button href="/sarees" className="mt-8" onClick={close}>
                     Explore Sarees

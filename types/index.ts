@@ -39,9 +39,17 @@ export type CollectionSlug =
   | "bengal-handloom"
   | "jamdani";
 
+/**
+ * The first colour is the product as photographed in `Product.images`.
+ * Any further colour is offered to customers only once it is a genuine
+ * variant with its own `sku`, its own `images` and `available: true`.
+ */
 export interface ProductColor {
   name: string;
   hex: string;
+  sku?: string;
+  images?: string[];
+  available?: boolean;
 }
 
 export interface Product {
@@ -119,6 +127,11 @@ export interface Testimonial {
   location: string;
   quote: string;
   rating: number;
+  /**
+   * `true` only for feedback received from a real, consenting customer.
+   * Anything else is placeholder copy and is labelled as a sample on the site.
+   */
+  verified: boolean;
 }
 
 export interface CartItem {

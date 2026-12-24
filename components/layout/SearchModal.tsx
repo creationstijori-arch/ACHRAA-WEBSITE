@@ -65,7 +65,7 @@ export function SearchModal() {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Banarasi, bridal, silk..."
+                placeholder="Search Jamdani, Begumpuri, colours..."
                 className="w-full bg-transparent text-2xl outline-none placeholder:text-muted/60 md:text-3xl"
               />
             </div>

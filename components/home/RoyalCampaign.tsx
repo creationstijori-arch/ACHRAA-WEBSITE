@@ -29,7 +29,7 @@ export function RoyalCampaign() {
         </p>
         <div className="mt-8">
           <Button href={royalCampaign.href} variant="gold">
-            Explore Bridal
+            Explore the Wedding Edit
           </Button>
         </div>
       </Reveal>

@@ -5,7 +5,7 @@ import { ProductFilters } from "@/components/product/ProductFilters";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { collections, getCollection } from "@/data/collections";
-import { getProductsByCollection, products } from "@/data/products";
+import { getCollectionPageProducts } from "@/lib/availability";
 import { breadcrumbJsonLd, collectionMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -32,12 +32,7 @@ export default async function CollectionPage({
   const collection = getCollection(slug);
   if (!collection) notFound();
 
-  const list =
-    slug === "new-arrivals"
-      ? products.filter((p) => p.isNew)
-      : slug === "signature"
-        ? products.filter((p) => p.isFeatured)
-        : getProductsByCollection(slug);
+  const list = getCollectionPageProducts(slug);
 
   return (
     <SiteShell>
@@ -54,7 +49,7 @@ export default async function CollectionPage({
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-espresso/55 via-espresso/15 to-transparent" />
         <div className="absolute inset-0 z-[2] flex items-end">
           <div className="container-luxury pb-12 text-center md:pb-16">
-            <p className="section-number">Collection</p>
+            <p className="section-number">{list.length === 0 ? "Coming soon" : "Collection"}</p>
             <h1 className="mt-3 font-display text-4xl uppercase tracking-[0.06em] text-champagne md:text-6xl">
               {collection.name}
             </h1>

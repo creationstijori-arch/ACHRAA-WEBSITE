@@ -2,22 +2,8 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ProductFilters } from "@/components/product/ProductFilters";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { products } from "@/data/products";
+import { fabricPages as fabrics, getFabricPageProducts } from "@/lib/availability";
 import { createMetadata } from "@/lib/seo";
-
-const fabrics: Record<string, string> = {
-  silk: "Silk",
-  banarasi: "Banarasi Silk",
-  kanjivaram: "Kanjivaram Silk",
-  begumpuri: "Begumpuri",
-  jamdani: "Jamdani",
-  handloom: "Handloom",
-  linen: "Linen",
-  organza: "Organza",
-  georgette: "Georgette",
-  chanderi: "Chanderi",
-  tussar: "Tussar Silk",
-};
 
 export function generateStaticParams() {
   return Object.keys(fabrics).map((slug) => ({ slug }));
@@ -47,10 +33,7 @@ export default async function FabricPage({
   const fabric = fabrics[slug];
   if (!fabric) notFound();
 
-  const list =
-    slug === "silk"
-      ? products.filter((p) => p.fabric.toLowerCase().includes("silk"))
-      : products.filter((p) => p.fabric === fabric);
+  const list = getFabricPageProducts(slug);
 
   return (
     <SiteShell>

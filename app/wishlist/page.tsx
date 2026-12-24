@@ -24,7 +24,7 @@ export default function WishlistPage() {
           <div className="mt-14 max-w-lg">
             <p className="type-heading">No favourites yet</p>
             <p className="mt-4 text-muted">
-              Save bridal, Banarasi and contemporary silks to revisit later.
+              Save Jamdani and Begumpuri sarees to revisit later.
             </p>
             <Button href="/sarees" className="mt-8">
               Discover Sarees

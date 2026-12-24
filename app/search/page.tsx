@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Search Sarees",
-  description: "Search ACHRAA for Banarasi, bridal, Kanjivaram and contemporary luxury sarees.",
+  description: "Search ACHRAA for Jamdani and Begumpuri handloom sarees by colour, occasion and weave.",
   path: "/search",
 });
 

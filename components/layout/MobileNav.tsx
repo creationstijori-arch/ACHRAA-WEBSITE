@@ -7,6 +7,8 @@ import { ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { editorialNav, type EditorialNavItem } from "@/data/primary-nav";
 import { useUiStore } from "@/store/ui-store";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
+import { isComingSoon } from "@/lib/availability";
 import { cn } from "@/lib/utils";
 
 const EMERALD = "#123C35";
@@ -38,7 +40,10 @@ function EditorialPreview({
               className="group flex items-center justify-between gap-4 border-b py-3.5 text-[12px] tracking-[0.18em] uppercase transition-colors duration-200 hover:text-ivory"
               style={{ borderColor: `${GOLD}28` }}
             >
-              <span className="relative">{link.label}</span>
+              <span className="relative flex items-center gap-3">
+                {link.label}
+                {isComingSoon(link.href) ? <ComingSoonBadge /> : null}
+              </span>
               <ChevronRight
                 className="h-3.5 w-3.5 opacity-45 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:opacity-100"
                 strokeWidth={1.25}

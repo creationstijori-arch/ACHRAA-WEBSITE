@@ -400,10 +400,7 @@ export const products: Product[] = [
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "festive-collection",
     price: 6999,
-    colors: [
-      { name: "Midnight Navy", hex: "#0B1220" },
-      { name: "Black", hex: "#111111" },
-    ],
+    colors: [{ name: "Midnight Navy", hex: "#0B1220" }],
     images: [
       "/images/products/heritage/midnight-heritage-01.jpg",
       "/images/products/heritage/midnight-heritage-02.jpg",
@@ -435,10 +432,7 @@ export const products: Product[] = [
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 7500,
-    colors: [
-      { name: "Ivory", hex: "#F5F0E6" },
-      { name: "Black", hex: "#111111" },
-    ],
+    colors: [{ name: "Ivory", hex: "#F5F0E6" }],
     images: [
       "/images/products/jamdani/ivory-noir-01.jpg",
       "/images/products/jamdani/ivory-noir-02.jpg",
@@ -470,10 +464,7 @@ export const products: Product[] = [
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "jamdani",
     price: 4199,
-    colors: [
-      { name: "Emerald Green", hex: "#0B5C4A" },
-      { name: "Silver", hex: "#C0C0C0" },
-    ],
+    colors: [{ name: "Emerald Green", hex: "#0B5C4A" }],
     images: [
       "/images/products/jamdani/emerald-bird-01.jpg",
       "/images/products/jamdani/emerald-bird-02.jpg",
@@ -505,10 +496,7 @@ export const products: Product[] = [
     occasion: ["Festive", "Special Occasion", "Wedding"],
     collection: "jamdani",
     price: 5799,
-    colors: [
-      { name: "Midnight Black", hex: "#0A0A0A" },
-      { name: "Silver", hex: "#C0C0C0" },
-    ],
+    colors: [{ name: "Midnight Black", hex: "#0A0A0A" }],
     images: [
       "/images/products/jamdani/midnight-black-01.jpg",
       "/images/products/jamdani/midnight-black-02.jpg",
@@ -540,10 +528,7 @@ export const products: Product[] = [
     occasion: ["Festive", "Everyday Elegance", "Special Occasion"],
     collection: "festive-collection",
     price: 5999,
-    colors: [
-      { name: "Mustard Yellow", hex: "#C4A035" },
-      { name: "Brown", hex: "#5C3A21" },
-    ],
+    colors: [{ name: "Mustard Yellow", hex: "#C4A035" }],
     images: [
       "/images/products/heritage/mustard-bloom-01.jpg",
       "/images/products/heritage/mustard-bloom-02.jpg",

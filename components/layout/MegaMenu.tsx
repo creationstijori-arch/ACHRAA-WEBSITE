@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { navigation } from "@/data/navigation";
+import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
+import { isComingSoon } from "@/lib/availability";
 
 export function MegaMenu({
   active,
@@ -36,8 +38,8 @@ export function MegaMenu({
                 <span className="ornament-diamond" />
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-on-dark">
-                Explore royal Banarasi, bridal and contemporary heirloom sarees presented as
-                cinematic fashion campaigns.
+                Bengal handloom—Jamdani and Begumpuri—is available now. Banarasi, Kanjivaram
+                and more regional weaves are coming soon.
               </p>
               <Link
                 href={item.href}
@@ -59,8 +61,9 @@ export function MegaMenu({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent" />
                 </div>
-                <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-champagne transition-colors duration-200 group-hover:text-gold">
+                <p className="mt-4 flex flex-wrap items-center gap-3 text-[11px] tracking-[0.2em] uppercase text-champagne transition-colors duration-200 group-hover:text-gold">
                   {feature.title}
+                  {isComingSoon(feature.href) ? <ComingSoonBadge /> : null}
                 </p>
               </Link>
             ))}

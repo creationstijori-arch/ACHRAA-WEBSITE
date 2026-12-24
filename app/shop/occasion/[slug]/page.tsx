@@ -4,19 +4,8 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { ProductFilters } from "@/components/product/ProductFilters";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { occasions } from "@/data/navigation";
-import { products } from "@/data/products";
+import { getOccasionPageProducts, occasionPages as map } from "@/lib/availability";
 import { createMetadata } from "@/lib/seo";
-import type { Occasion } from "@/types";
-
-const map: Record<string, Occasion> = {
-  wedding: "Wedding",
-  bridal: "Bridal",
-  festive: "Festive",
-  "party-wear": "Party Wear",
-  "office-wear": "Office Wear",
-  "everyday-elegance": "Everyday Elegance",
-  "special-occasion": "Special Occasion",
-};
 
 export function generateStaticParams() {
   return Object.keys(map).map((slug) => ({ slug }));
@@ -50,7 +39,7 @@ export default async function OccasionPage({
   const category = occasions.find((item) => item.slug === slug);
   if (!occasion) notFound();
 
-  const list = products.filter((product) => product.occasion.includes(occasion));
+  const list = getOccasionPageProducts(slug);
 
   return (
     <SiteShell>
@@ -67,7 +56,7 @@ export default async function OccasionPage({
           <div className="absolute inset-0 z-[1] bg-gradient-to-t from-espresso/55 via-espresso/15 to-transparent" />
           <div className="absolute inset-0 z-[2] flex items-end">
             <div className="container-luxury pb-10 text-center">
-              <p className="section-number">Occasion</p>
+              <p className="section-number">{list.length === 0 ? "Coming soon" : "Occasion"}</p>
               <h1 className="mt-3 font-display text-4xl tracking-[0.06em] text-champagne md:text-5xl">
                 {occasion} Sarees
               </h1>

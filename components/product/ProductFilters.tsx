@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { Product } from "@/types";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { cn, purchasableColors } from "@/lib/utils";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { SlidersHorizontal, X } from "lucide-react";
 
@@ -60,7 +60,7 @@ export function ProductFilters({
 
   const colors = useMemo(() => {
     const map = new Map<string, string>();
-    products.forEach((p) => p.colors.forEach((c) => map.set(c.name, c.hex)));
+    products.forEach((p) => purchasableColors(p).forEach((c) => map.set(c.name, c.hex)));
     return Array.from(map.entries());
   }, [products]);
 
@@ -77,7 +77,7 @@ export function ProductFilters({
     if (occasion.length)
       list = list.filter((p) => p.occasion.some((o) => occasion.includes(o)));
     if (color.length)
-      list = list.filter((p) => p.colors.some((c) => color.includes(c.name)));
+      list = list.filter((p) => purchasableColors(p).some((c) => color.includes(c.name)));
 
     return [...list].sort((a, b) => {
       if (sort === "newest") return b.createdAt.localeCompare(a.createdAt);
